@@ -30,6 +30,7 @@ export function DoorsSection() {
   };
 
   return (
+    <>
     <section id="doors" aria-labelledby="doors-title" className="bg-sand/35 py-20 md:py-28">
       <div className="container">
         <SectionTitle id="doors-title" className="text-center">
@@ -61,11 +62,10 @@ export function DoorsSection() {
                 aria-label={`${d.title}${d.latin ? ` ${d.latin}` : ""} – ${d.cta}`}
                 className="door-link group block w-full rounded-t-full focus-visible:outline-none"
               >
-                <Door title={d.title} latin={d.latin} tone={d.key} open={opening === d.key} titleAs="h3" />
+                <Door title={d.title} latin={d.latin} tagline={d.tagline} tone={d.key} open={opening === d.key} titleAs="h3" />
               </Link>
 
               <div className="mt-10 max-w-[34ch] space-y-3 text-[17px] leading-relaxed">
-                <p className="text-xl font-semibold leading-snug md:text-[1.375rem]">{noOrphan(d.tagline)}</p>
                 <p className="text-foreground/75">{noOrphan(d.topics)}</p>
                 <p>{noOrphan(d.text)}</p>
               </div>
@@ -82,10 +82,15 @@ export function DoorsSection() {
           ))}
         </ul>
 
-        {/* "מתלבטים בין טיפול לאימון?" – a pinned note under the doors */}
-        <div className="mx-auto mt-20 grid max-w-5xl items-center gap-12 md:mt-24 md:grid-cols-[1.35fr_0.65fr] md:gap-12 lg:gap-16">
+      </div>
+    </section>
+
+    {/* "מתלבטים בין טיפול לאימון?" – its own white band under the doors */}
+    <section id="undecided" aria-label={undecided.title} className="bg-background py-20 md:py-28">
+      <div className="container">
+        <div className="mx-auto grid max-w-5xl items-center gap-12 md:grid-cols-[1.35fr_0.65fr] md:gap-12 lg:gap-16">
           <div className="reveal">
-          <Note tilt={-0.8} className="bg-background px-6 pb-9 pt-12 md:px-12 md:pb-11 md:pt-14">
+          <Note tilt={-0.8} className="bg-peach/60 px-6 pb-9 pt-12 md:px-12 md:pb-11 md:pt-14">
             <Pin className="left-1/2 top-4 -translate-x-1/2" />
             <h3 className="font-hand text-[clamp(2rem,4vw,3rem)] leading-tight text-primary">{undecided.title}</h3>
             <p className="mt-1 text-xl font-semibold md:text-2xl">{undecided.subtitle}</p>
@@ -109,5 +114,6 @@ export function DoorsSection() {
         </div>
       </div>
     </section>
+    </>
   );
 }

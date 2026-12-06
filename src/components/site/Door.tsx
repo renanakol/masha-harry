@@ -1,5 +1,6 @@
 import { cn } from "@/lib/utils";
 import { Pin } from "./Paper";
+import { noOrphan } from "@/lib/typography";
 
 /**
  * An arched door in the brand palette with a pinned paper sign.
@@ -9,6 +10,7 @@ import { Pin } from "./Paper";
 export function Door({
   title,
   latin,
+  tagline,
   tone,
   open = false,
   className,
@@ -16,6 +18,7 @@ export function Door({
 }: {
   title: string;
   latin?: string;
+  tagline?: string;
   tone: "therapy" | "coaching";
   open?: boolean;
   className?: string;
@@ -45,7 +48,7 @@ export function Door({
           {/* knob */}
           <span aria-hidden className="absolute left-[10%] top-[56%] h-4 w-4 rounded-full bg-[radial-gradient(circle_at_35%_30%,hsl(40_80%_92%),hsl(30_35%_62%))] shadow-[0_2px_3px_hsl(20_30%_20%/0.35)]" />
           {/* pinned paper sign */}
-          <div className="absolute inset-x-[9%] top-[30%] -rotate-3 rounded-[3px] bg-background px-3 pb-4 pt-6 text-center shadow-[0_10px_20px_-10px_hsl(20_30%_20%/0.5)]">
+          <div className="absolute inset-x-[9%] top-[24%] -rotate-3 rounded-[3px] bg-background px-3 pb-4 pt-6 text-center shadow-[0_10px_20px_-10px_hsl(20_30%_20%/0.5)]">
             <Pin className="left-1/2 top-1.5 h-4 w-4 -translate-x-1/2" />
             <TitleTag className="block font-hand text-[2rem] leading-none text-foreground">{title}</TitleTag>
             {latin && (
@@ -53,6 +56,7 @@ export function Door({
                 {latin}
               </bdi>
             )}
+            {tagline && <span className="mt-3 block border-t border-dashed border-foreground/15 pt-3 text-[0.9375rem] font-semibold leading-snug text-foreground/85">{noOrphan(tagline)}</span>}
           </div>
         </div>
       </div>
