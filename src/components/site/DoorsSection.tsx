@@ -29,7 +29,6 @@ export function DoorsSection() {
       <div className="container">
         <div className="mx-auto max-w-[62ch] text-center">
           <SectionTitle id="doors-title">{doors.title}</SectionTitle>
-          <p className="reveal mt-3 text-xl font-medium text-sage-deep md:text-2xl">{doors.subtitle}</p>
           <div className="mt-8 space-y-4 text-[17px] leading-relaxed text-foreground/85 md:text-lg">
             {doors.paragraphs.map((p, i) => (
               <p key={p} className={i === 1 ? "reveal font-semibold text-foreground" : "reveal text-pretty"}>
