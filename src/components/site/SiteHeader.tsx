@@ -5,7 +5,8 @@ import { nav } from "@/content/site";
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 
-export function SiteHeader({ home = true }: { home?: boolean }) {
+/** `localIds`: sections that exist on the current (non-home) page, e.g. ["contact"]. */
+export function SiteHeader({ home = true, localIds = [] }: { home?: boolean; localIds?: string[] }) {
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
 
@@ -16,7 +17,17 @@ export function SiteHeader({ home = true }: { home?: boolean }) {
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
-  const href = (h: string) => (home ? h : `/${h}`);
+  // "/page" → route; "#section" → that section on the home page
+  const NavLink = ({ to, className, children, onClick }: { to: string; className?: string; children: React.ReactNode; onClick?: () => void }) =>
+    to.startsWith("/") || !(home || localIds.includes(to.slice(1))) ? (
+      <Link to={to.startsWith("/") ? to : { pathname: "/", hash: to }} className={className} onClick={onClick}>
+        {children}
+      </Link>
+    ) : (
+      <a href={to} className={className} onClick={onClick}>
+        {children}
+      </a>
+    );
 
   return (
     <header
@@ -36,9 +47,9 @@ export function SiteHeader({ home = true }: { home?: boolean }) {
           <ul className="flex items-center gap-8 text-[15px] font-medium">
             {nav.slice(0, -1).map((item) => (
               <li key={item.href}>
-                <a href={href(item.href)} className="relative py-2 text-foreground/80 transition-colors hover:text-foreground after:absolute after:inset-x-0 after:-bottom-0.5 after:h-px after:origin-right after:scale-x-0 after:bg-primary after:transition-transform hover:after:scale-x-100">
+                <NavLink to={item.href} className="relative py-2 text-foreground/80 transition-colors hover:text-foreground after:absolute after:inset-x-0 after:-bottom-0.5 after:h-px after:origin-right after:scale-x-0 after:bg-primary after:transition-transform hover:after:scale-x-100">
                   {item.label}
-                </a>
+                </NavLink>
               </li>
             ))}
           </ul>
@@ -46,7 +57,7 @@ export function SiteHeader({ home = true }: { home?: boolean }) {
 
         <div className="flex items-center gap-2">
           <Button asChild size="sm" className="hidden sm:inline-flex">
-            <a href={href(nav[nav.length - 1].href)}>{nav[nav.length - 1].label}</a>
+            <NavLink to={nav[nav.length - 1].href}>{nav[nav.length - 1].label}</NavLink>
           </Button>
           <button
             type="button"
@@ -65,9 +76,9 @@ export function SiteHeader({ home = true }: { home?: boolean }) {
           <ul className="container flex flex-col py-3">
             {nav.map((item) => (
               <li key={item.href}>
-                <a href={href(item.href)} onClick={() => setOpen(false)} className="block py-3 text-lg font-medium">
+                <NavLink to={item.href} onClick={() => setOpen(false)} className="block py-3 text-lg font-medium">
                   {item.label}
-                </a>
+                </NavLink>
               </li>
             ))}
           </ul>

@@ -15,8 +15,8 @@ export const contact = {
 // Main menu (new copy). The logo is the "מאשה הארי" home link; the last item is shown as a button.
 // TODO: point "אימון מנטלי" at its own section once the new copy for it arrives.
 export const nav = [
-  { href: "#intro", label: "טיפול" },
-  { href: "#topics", label: "אימון מנטלי" },
+  { href: "/טיפול", label: "טיפול" },
+  { href: "/אימון-מנטלי", label: "אימון מנטלי" },
   { href: "#about", label: "בואו נכיר" },
   { href: "#contact", label: "צור קשר" },
 ];
@@ -92,6 +92,44 @@ export const credo = {
     last: "המטרה היא שהם לא יהיו אלה שמחליטים איך לחיות.",
   },
 };
+
+// Service pages (the two doors open to these)
+export const serviceRoutes = { therapy: "/טיפול", coaching: "/אימון-מנטלי" } as const;
+
+// "שתי דלתות. אותה מטרה" (new copy) – DoorsSection.tsx and the service pages
+export const doors = {
+  title: "שתי דלתות. אותה מטרה",
+  subtitle: "שתי דלתות של טיפול ואימון",
+  paragraphs: [
+    "לפעמים מה שמביא אותנו לתהליך הוא קושי רגשי שמצמצם את החיים שלנו. לפעמים זו החלטה שלא מצליחים לקבל, תחושת חוסר מיצוי או פער בין המקום שבו אנחנו נמצאים למקום שבו היינו רוצים להיות.",
+    "נקודת הכניסה שונה, אבל הכיוון משותף: להרחיב את היכולת לבחור, להתמודד ולפעול בהתאם למה שחשוב לנו.",
+    "שני התהליכים משלבים עומק, כלים פרקטיים והתנסות בחיים עצמם. הבחירה ביניהם תלויה במה שמעסיק אתכם היום ובסוג השינוי שאתם מבקשים.",
+  ],
+  items: [
+    {
+      key: "therapy",
+      href: serviceRoutes.therapy,
+      title: "טיפול",
+      latin: "LI-CBT & ACT",
+      tagline: "כשהקושי הרגשי מנהל את החיים.",
+      topics:
+        "התמודדות עם חרדה, דיכאון, הימנעות, התקפי זעם, מחשבות מטרידות, קשיי ויסות רגשי ודפוסים מגבילים.",
+      text: "תהליך טיפולי ממוקד שמטרתו לפתח גמישות פסיכולוגית ולהרחיב את היכולת לחיות ולפעול גם בנוכחות קושי.",
+      cta: "להכיר את התהליך הטיפולי",
+    },
+    {
+      key: "coaching",
+      href: serviceRoutes.coaching,
+      title: "אימון מנטלי",
+      latin: "",
+      tagline: "כשרוצים משהו אחר, אבל לא מצליחים להגיע אליו.",
+      topics: "קבלת החלטות, צמתי קריירה וחיים, התפתחות אישית וניהולית, מימוש יכולות ויצירת שינוי.",
+      text: "תהליך ממוקד שמתרגם רצונות, התלבטויות ושאיפות לבחירות ברורות ולתוכנית פעולה ישימה.",
+      cta: "להכיר את מסלולי האימון",
+    },
+  ],
+} as const;
+export type DoorKey = (typeof doors.items)[number]["key"];
 
 export const includes = {
   title: "מה האימון כולל",

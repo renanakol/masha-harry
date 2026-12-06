@@ -82,10 +82,19 @@
   }
   /* hero name: starts as the preloader fades, a little slower */
   html[data-loaded] .letters-load .ch { animation-duration: .75s; animation-delay: calc(var(--i) * 95ms + 380ms); }
+  /* doors (components/site/Door.tsx) */
+  .door-leaf { transition: transform .9s cubic-bezier(.3,.7,.2,1), box-shadow .9s; }
+  .door-glow { opacity: 0; transition: opacity .9s; }
+  .door-link:hover .door-leaf, .door-link:focus-visible .door-leaf { transform: rotateY(-24deg); box-shadow: 12px 0 24px -12px hsl(20 30% 20% / .35); }
+  .door-link:hover .door-glow, .door-link:focus-visible .door-glow { opacity: .55; }
+  .door-link:focus-visible .door { outline: 3px solid hsl(var(--ring)); outline-offset: 6px; border-radius: 999px 999px 8px 8px; }
+  .door.is-open .door-leaf { transform: rotateY(-100deg) !important; }
+  .door.is-open .door-glow { opacity: 1; }
   @keyframes ch-in { to { opacity: 1; transform: none; } }
   @media (prefers-reduced-motion: reduce) {
     .reveal { opacity: 1 !important; transform: none !important; transition: none !important; }
     .ch { opacity: 1 !important; transform: none !important; animation: none !important; }
+    .door-leaf, .door-glow { transition: none !important; }
   }
 }
 
