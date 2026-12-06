@@ -11,7 +11,6 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
 import { SectionTitle } from "./SectionTitle";
-import { noOrphan } from "@/lib/typography";
 
 type Status = "idle" | "sending" | "sent";
 
@@ -51,13 +50,7 @@ export function ContactSection() {
     <section id="contact" aria-labelledby="contact-title" className="relative overflow-hidden bg-sand/70 py-20 md:py-28">
       <div className="container grid items-center gap-12 md:grid-cols-[1.2fr_0.8fr] md:gap-16">
         <div>
-          <SectionTitle id="contact-title" className="text-balance text-[clamp(2.25rem,4.5vw,3.5rem)]">{c.title}</SectionTitle>
-          <div className="reveal mt-6 space-y-2 text-[17px] leading-[1.8] text-foreground/80 md:text-lg">
-            {c.paragraphs.map((p) => (
-              <p key={p} className="text-pretty">{noOrphan(p)}</p>
-            ))}
-          </div>
-          <p className="reveal mt-5 border-r-4 border-primary pr-4 text-lg font-semibold leading-relaxed md:text-xl">{noOrphan(c.invite)}</p>
+          <SectionTitle id="contact-title">{c.title}</SectionTitle>
 
           <div className="reveal mt-8 rounded-[2rem] bg-background p-6 shadow-xl md:p-8">
             {status === "sent" ? (

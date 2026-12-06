@@ -256,8 +256,8 @@ export const topics = {
   quoteRest: ["וכששואלים אותן באמת, מתבהר מה חשוב לך.", "ומשם אפשר לבחור – ולתכנן את המסלול."],
 };
 
-export const contactSection = {
-  // closing invitation (new copy)
+// closing invitation (new copy) – ClosingSection.tsx
+export const closing = {
   title: "מה הייתם רוצים שיראה אחרת בחיים שלכם?",
   paragraphs: [
     "אתם לא חייבים לדעת עדיין איך להגיע לשם.",
@@ -265,6 +265,11 @@ export const contactSection = {
     "מספיק להיות סקרנים לגבי האפשרות שאפשר להתמודד אחרת, לבחור אחרת ולחיות קצת יותר בהתאם למה שחשוב לכם.",
   ],
   invite: "מוזמנים לשיחת היכרות, שבה נבדוק יחד אם ואיך אפשר לעבוד על זה.",
+  cta: "דברו איתי",
+};
+
+export const contactSection = {
+  title: "דברו איתי",
   fields: { name: "שם מלא", phone: "טלפון", email: "אי מייל", message: "כאן המקום לכתוב לי..." },
   consent: "קראתי ואני מאשר/ת את",
   consentLink: "מדיניות הפרטיות",

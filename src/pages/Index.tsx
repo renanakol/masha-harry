@@ -5,6 +5,7 @@ import { CredoSection } from "@/components/site/CredoSection";
 import { DoorsSection } from "@/components/site/DoorsSection";
 import { HowIWorkSection } from "@/components/site/HowIWorkSection";
 import { PrinciplesSection } from "@/components/site/PrinciplesSection";
+import { ClosingSection } from "@/components/site/ClosingSection";
 import { ContactSection } from "@/components/site/ContactSection";
 import { SiteFooter } from "@/components/site/SiteFooter";
 import { CookieBanner } from "@/components/site/CookieBanner";
@@ -25,6 +26,7 @@ export default function Index() {
         <DoorsSection />
         <HowIWorkSection />
         <PrinciplesSection />
+        <ClosingSection />
         <ContactSection />
       </main>
       <SiteFooter />

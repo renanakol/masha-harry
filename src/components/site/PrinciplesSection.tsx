@@ -12,7 +12,7 @@ const tilts = [-1.2, 1, -0.8, 1.3];
 /** "ארבעה עקרונות" – four paper cards, each with its own icon. */
 export function PrinciplesSection() {
   return (
-    <section id="principles" aria-labelledby="principles-title" className="bg-sage/35 py-20 md:py-28">
+    <section id="principles" aria-labelledby="principles-title" className="fit-content bg-sage/35 py-16 md:py-20">
       <div className="container">
         <SectionTitle id="principles-title" className="mx-auto max-w-3xl text-center">
           {principles.title}
