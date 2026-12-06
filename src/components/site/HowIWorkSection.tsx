@@ -1,4 +1,4 @@
-import { Plus } from "lucide-react";
+import { Handshake, Lightbulb, MessageCircleQuestion, Plus, Route, Users } from "lucide-react";
 import { howIWork } from "@/content/site";
 import { noOrphan } from "@/lib/typography";
 import { Lead, SectionTitle } from "./SectionTitle";
@@ -6,11 +6,17 @@ import { Note, Pin, Tape } from "./Paper";
 
 /**
  * "איך אני עובדת – שני מומחים בחדר אחד": the two experts as two paper notes
- * (what I bring + what you bring), then the rest of the text in two columns.
+ * (what I bring + what you bring), then the rest of the text as an icon list.
  */
+const icons = [
+  { Icon: MessageCircleQuestion, bg: "text-primary" },
+  { Icon: Users, bg: "text-sage-deep" },
+  { Icon: Route, bg: "text-rose" },
+  { Icon: Lightbulb, bg: "text-primary" },
+  { Icon: Handshake, bg: "text-sage-deep" },
+];
+
 export function HowIWorkSection() {
-  const half = Math.ceil(howIWork.paragraphs.length / 2);
-  const cols = [howIWork.paragraphs.slice(0, half), howIWork.paragraphs.slice(half)];
   return (
     <section id="how" aria-labelledby="how-title" className="bg-peach/50 py-20 md:py-28">
       <div className="container">
@@ -41,17 +47,21 @@ export function HowIWorkSection() {
           </div>
         </div>
 
-        <div className="mx-auto mt-16 grid max-w-5xl gap-6 text-[17px] leading-[1.8] text-foreground/80 md:grid-cols-2 md:gap-14 md:text-lg">
-          {cols.map((col, i) => (
-            <div key={i} className="space-y-6">
-              {col.map((p) => (
-                <p key={p} className="reveal text-pretty">
+        <ul className="mx-auto mt-16 max-w-3xl divide-y-2 divide-dashed divide-foreground/10 text-[17px] leading-[1.8] text-foreground/80 md:text-lg">
+          {howIWork.paragraphs.map((p, i) => {
+            const { Icon, bg } = icons[i % icons.length];
+            return (
+              <li key={p} className="reveal flex items-start gap-5 py-6 md:gap-7" style={{ "--d": `${i * 80}ms` } as React.CSSProperties}>
+                <span aria-hidden className={`mt-1 flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-background shadow-sm ring-1 ring-foreground/5 md:h-14 md:w-14 ${bg}`}>
+                  <Icon className="h-6 w-6 md:h-7 md:w-7" strokeWidth={1.5} />
+                </span>
+                <p className="text-pretty">
                   <Lead text={p} />
                 </p>
-              ))}
-            </div>
-          ))}
-        </div>
+              </li>
+            );
+          })}
+        </ul>
       </div>
     </section>
   );
