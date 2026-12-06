@@ -4,7 +4,7 @@ import { CheckCircle2, Loader2 } from "lucide-react";
 import { EnvelopeIcon, FacebookIcon, GlobeIcon, InstagramIcon, MapMarkerAltIcon, PhoneAltIcon, WhatsappIcon } from "./SiteIcons";
 import { Note, Tape } from "./Paper";
 import { contact, contactSection as c, legalRoutes } from "@/content/site";
-import { submitContact } from "@/lib/contact";
+import { submitContact, whatsappUrl } from "@/lib/contact";
 import { Button } from "@/components/ui/button";
 import { Checkbox } from "@/components/ui/checkbox";
 import { Input } from "@/components/ui/input";
@@ -20,14 +20,17 @@ export function ContactSection() {
   async function onSubmit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
     const fd = new FormData(e.currentTarget);
+    const payload = {
+      name: String(fd.get("name") ?? "").trim(),
+      phone: String(fd.get("phone") ?? "").trim(),
+      email: String(fd.get("email") ?? "").trim(),
+      message: String(fd.get("message") ?? "").trim(),
+    };
+    // open WhatsApp right away (inside the click, so it isn't blocked as a popup)
+    window.open(whatsappUrl(payload), "_blank", "noopener");
     setStatus("sending");
     try {
-      await submitContact({
-        name: String(fd.get("name") ?? ""),
-        phone: String(fd.get("phone") ?? ""),
-        email: String(fd.get("email") ?? ""),
-        message: String(fd.get("message") ?? ""),
-      });
+      await submitContact(payload);
       setStatus("sent");
     } catch {
       setStatus("idle");
