@@ -21,9 +21,14 @@ export const nav = [
   { href: "#contact", label: "צור קשר" },
 ];
 
+// Big title in the hero (new copy)
+export const brand = {
+  name: "מאשה הארי",
+  tagline: "טיפול ואימון מנטלי",
+};
+
 // Opening message under the testimonials hero (new copy) – components/site/IntroSection.tsx
 export const hero = {
-  eyebrow: "מאשה הארי | טיפול ואימון מנטלי",
   title: "לא צריך לפתור הכל כדי להתחיל לשנות משהו",
   lead: "טיפול ואימון לאנשים שרוצים לשנות את הדרך שבה הם מתמודדים, בוחרים ופועלים בחיים.",
   steps: ["לעבוד עם מה שיש.", "לשנות את מה שאפשר.", "ולהתקדם לעבר מה שבאמת חשוב."],

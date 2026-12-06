@@ -23,9 +23,7 @@ export function IntroSection() {
         />
 
         <div className="max-w-[62ch] space-y-6 text-[17px] leading-relaxed md:text-lg">
-          <p className="reveal text-[15px] font-medium tracking-wide text-sage-deep md:text-base">{hero.eyebrow}</p>
-
-          <SectionTitle id="intro-title" className="!mt-3 text-[clamp(2.5rem,5vw,4.25rem)] leading-[1.1]">
+          <SectionTitle id="intro-title" className="text-[clamp(2.5rem,5vw,4.25rem)] leading-[1.1]">
             {noOrphan(hero.title)}
           </SectionTitle>
 
