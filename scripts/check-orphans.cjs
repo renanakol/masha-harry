@@ -13,15 +13,26 @@ for (const w of [390,768,1024,1440]) {
       // only leaf-ish text blocks
       if([...el.children].some(c=>c.matches('span.block,p,li'))) continue;
       const words=[];
-      const walker=document.createTreeWalker(el,NodeFilter.SHOW_TEXT);
-      let n; while(n=walker.nextNode()){
-        const re=/[^\s]+/g; let m; while(m=re.exec(n.data)){const r=document.createRange();r.setStart(n,m.index);r.setEnd(n,m.index+m[0].length);const rc=r.getClientRects();if(rc.length)words.push({t:m[0],y:Math.round(rc[rc.length-1].top)});}
+      // letter-by-letter titles: every word is one nowrap span of letters
+      const wordSpans=[...el.querySelectorAll('[aria-hidden] > span > span.whitespace-nowrap')];
+      if(wordSpans.length){
+        for(const ws of wordSpans){const rc=ws.getClientRects();if(rc.length)words.push({t:ws.textContent,y:rc[rc.length-1].top});}
+      } else {
+        const walker=document.createTreeWalker(el,NodeFilter.SHOW_TEXT);
+        let n; while(n=walker.nextNode()){
+          if(n.parentElement.closest('.sr-only')) continue;
+          const re=/[^\s]+/g; let m; while(m=re.exec(n.data)){const r=document.createRange();r.setStart(n,m.index);r.setEnd(n,m.index+m[0].length);const rc=r.getClientRects();if(rc.length)words.push({t:m[0],y:rc[rc.length-1].top});}
+        }
       }
       if(words.length<2) continue;
-      const lines=[...new Set(words.map(x=>x.y))];
-      if(lines.length<2) continue;
-      const last=lines[lines.length-1];
-      const onLast=words.filter(x=>x.y===last);
+      // group into lines with a tolerance, so slightly tilted notes still read as straight lines
+      const lh=parseFloat(getComputedStyle(el).lineHeight)||parseFloat(getComputedStyle(el).fontSize)*1.4;
+      const ys=[...words.map(x=>x.y)].sort((a,b)=>a-b);
+      const lineTops=[];for(const y of ys){if(!lineTops.length||y-lineTops[lineTops.length-1]>lh*0.6)lineTops.push(y);}
+      const lineOf=y=>{let k=0;for(let j=0;j<lineTops.length;j++)if(y>=lineTops[j]-lh*0.6)k=j;return k;};
+      if(lineTops.length<2) continue;
+      const last=lineTops.length-1;
+      const onLast=words.filter(x=>lineOf(x.y)===last);
       // a word joined by nbsp counts as one token; check token count on last line
       if(onLast.length===1 && !/ /.test(onLast[0].t)) out.push(onLast[0].t+'  <=  '+el.textContent.trim().slice(0,60));
     }

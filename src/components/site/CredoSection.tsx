@@ -2,6 +2,7 @@ import { credo } from "@/content/site";
 import { noOrphan } from "@/lib/typography";
 import { SectionTitle } from "./SectionTitle";
 import { Note, Pin } from "./Paper";
+import { FlameBadge } from "./SiteIcons";
 
 /**
  * "האני מאמין שלי" (new copy). No photo – it sits between two sections that
@@ -17,10 +18,8 @@ export function CredoSection() {
             {credo.title}
           </SectionTitle>
           <p className="reveal text-lg leading-relaxed text-foreground/85 md:text-xl">{noOrphan(credo.opening)}</p>
-          <blockquote className="reveal relative pr-8 text-[clamp(1.5rem,2.6vw,2.125rem)] font-semibold leading-snug text-foreground">
-            <span aria-hidden className="absolute -top-3 right-0 font-hand text-6xl leading-none text-primary/70">
-              ״
-            </span>
+          <blockquote className="reveal relative pr-12 text-[clamp(1.5rem,2.6vw,2.125rem)] font-semibold leading-snug text-foreground md:pr-14">
+            <FlameBadge className="absolute right-0 top-1 h-9 w-9 bg-primary/90 md:h-10 md:w-10" />
             {noOrphan(credo.question)}
           </blockquote>
         </div>
