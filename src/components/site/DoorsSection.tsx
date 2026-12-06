@@ -12,6 +12,9 @@ import { Door } from "./Door";
  * with its title; the explanation sits underneath. Hovering opens the door a
  * little; clicking swings it open and then goes to that service's page.
  */
+// the first paragraph names two entry points ("לפעמים… לפעמים…"): one per door
+const entryPoints = doors.paragraphs[0].split(/(?<=\.) (?=לפעמים)/);
+
 export function DoorsSection() {
   const navigate = useNavigate();
   const [opening, setOpening] = useState<string | null>(null);
@@ -27,14 +30,23 @@ export function DoorsSection() {
   return (
     <section id="doors" aria-labelledby="doors-title" className="bg-sand/35 py-20 md:py-28">
       <div className="container">
-        <div className="mx-auto max-w-[62ch] text-center">
-          <SectionTitle id="doors-title">{doors.title}</SectionTitle>
-          <div className="mt-8 space-y-4 text-[17px] leading-relaxed text-foreground/85 md:text-lg">
-            {doors.paragraphs.map((p, i) => (
-              <p key={p} className={i === 1 ? "reveal font-semibold text-foreground" : "reveal text-pretty"}>
-                {noOrphan(p)}
-              </p>
+        <SectionTitle id="doors-title" className="text-center">
+          {doors.title}
+        </SectionTitle>
+
+        {/* intro: the two entry points (each with its door's color) beside the shared direction */}
+        <div className="mx-auto mt-10 grid max-w-5xl gap-8 text-[17px] leading-relaxed md:mt-14 md:grid-cols-2 md:gap-14 md:text-lg lg:gap-20">
+          <ul className="space-y-5">
+            {entryPoints.map((t, i) => (
+              <li key={t} className="reveal flex gap-4">
+                <span aria-hidden className={`mt-2.5 h-3 w-3 shrink-0 rounded-full ${i === 0 ? "bg-blush" : "bg-sage"}`} />
+                <span className="text-pretty text-foreground/85">{noOrphan(t)}</span>
+              </li>
             ))}
+          </ul>
+          <div className="space-y-5 md:border-r-2 md:border-foreground/10 md:pr-10 lg:pr-14">
+            <p className="reveal text-xl font-semibold leading-snug text-foreground md:text-[1.375rem]">{noOrphan(doors.paragraphs[1])}</p>
+            <p className="reveal text-pretty text-foreground/80">{noOrphan(doors.paragraphs[2])}</p>
           </div>
         </div>
 
