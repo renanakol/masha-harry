@@ -5,7 +5,7 @@ export default {
   darkMode: ["class"],
   content: ["./index.html", "./src/**/*.{ts,tsx}"],
   theme: {
-    container: { center: true, padding: "1.25rem", screens: { "2xl": "1200px" } },
+    container: { center: true, padding: "1.25rem", screens: { "2xl": "75rem" } },
     extend: {
       fontFamily: {
         sans: ["Heebo", "system-ui", "sans-serif"],
