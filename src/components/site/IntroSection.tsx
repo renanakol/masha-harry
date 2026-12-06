@@ -1,26 +1,28 @@
 import { BriefcaseBusiness, GraduationCap } from "lucide-react";
 import { hero } from "@/content/site";
 import { noOrphan } from "@/lib/typography";
-import { Photo, SectionTitle } from "./SectionTitle";
+import { SectionTitle } from "./SectionTitle";
+import { Note, Tape } from "./Paper";
 
 const credentialIcons = { degree: GraduationCap, experience: BriefcaseBusiness } as const;
 
 /**
  * Opening message (new copy), right after the testimonials hero.
- * Same look as the former "על התהליך" section: peach background, photo beside the text.
- * On phones the photo comes after the text, so two photos never follow each other.
+ * Peach background, the hills illustration (taped on) beside the text.
+ * On phones the illustration comes after the text.
  */
 export function IntroSection() {
   return (
     <section id="intro" aria-labelledby="intro-title" className="bg-peach/60 py-20 md:py-28">
       <div className="container grid items-center gap-12 md:grid-cols-[0.8fr_1.2fr] md:gap-16">
-        <Photo
-          src="/img/process.webp"
-          alt="מאשה הארי בז'קט בהיר"
-          w={1067}
-          h={1600}
-          className="order-last mx-auto w-full max-w-sm text-rose md:order-none"
-        />
+        {/* illustration (brand palette), taped on like a print */}
+        <div className="reveal relative order-last mx-auto w-full max-w-sm md:order-none">
+          <Note tilt={-2} className="bg-background p-3">
+            <img src="/img/illus-path.webp" alt="" width={900} height={1200} loading="lazy" className="aspect-[3/4] w-full object-cover" />
+          </Note>
+          <Tape className="-top-3 right-6 -rotate-[8deg]" />
+          <Tape className="-bottom-3 left-6 -rotate-[10deg]" />
+        </div>
 
         <div className="max-w-[62ch] space-y-6 text-[17px] leading-relaxed md:text-lg">
           <SectionTitle id="intro-title" className="text-[clamp(2.5rem,5vw,4.25rem)] leading-[1.1]">

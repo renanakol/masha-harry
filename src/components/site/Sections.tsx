@@ -1,58 +1,55 @@
 import { noOrphan } from "@/lib/typography";
-import * as AccordionPrimitive from "@radix-ui/react-accordion";
-import { BanIcon, DotCircleIcon, MinusIcon, PlusIcon, WhatsappIcon } from "./SiteIcons";
+import { BanIcon, FlameBadge, WhatsappIcon } from "./SiteIcons";
+import { Note, Pin, Tape } from "./Paper";
 import { about, contact, includes, topics } from "@/content/site";
-import { Accordion, AccordionContent, AccordionItem } from "@/components/ui/accordion";
 import { Button } from "@/components/ui/button";
 import { Lines, Photo, SectionTitle } from "./SectionTitle";
 
+/**
+ * "מה האימון כולל" – no photo: two paper notes from the brand book.
+ * The white sheet is taped on, the sand note is pinned beside it.
+ */
 export function IncludesSection() {
   return (
     <section id="includes" aria-labelledby="includes-title" className="bg-rose/80 py-20 md:py-28">
-      <div className="container grid items-center gap-12 md:grid-cols-[1.2fr_0.8fr] md:gap-16">
-        <div className="reveal rounded-[2rem] bg-background p-6 shadow-xl md:p-10">
-          <h2 id="includes-title" className="reveal font-hand text-[clamp(2.25rem,4.5vw,3.5rem)] leading-tight text-primary">
-            {includes.title}
-          </h2>
-          <ul className="mt-6 space-y-4 text-[17px] leading-relaxed">
-            {includes.items.map((it, i) => (
-              <li key={i} className="flex gap-3">
-                <DotCircleIcon className="mt-1.5 h-4 w-4 shrink-0 text-primary" />
-                <span>
-                  {it.strong && <strong className="font-semibold">{it.strong}</strong>}
-                  {it.strongEnd ? it.rest : noOrphan(it.rest)}
-                  {it.strongEnd && <strong className="font-semibold">{it.strongEnd}</strong>}
-                </span>
-              </li>
-            ))}
-          </ul>
-
-          <Accordion type="single" collapsible className="mt-8">
-            <AccordionItem value="not" className="rounded-2xl border border-border bg-muted/60 px-5">
-              {/* original: plus / minus toggle icons */}
-              <AccordionPrimitive.Header className="flex">
-                <AccordionPrimitive.Trigger className="group flex flex-1 items-center gap-3 py-4 text-right font-hand text-2xl text-foreground md:text-3xl">
-                  <PlusIcon className="h-5 w-5 shrink-0 text-primary group-data-[state=open]:hidden" />
-                  <MinusIcon className="hidden h-5 w-5 shrink-0 text-primary group-data-[state=open]:block" />
-                  {includes.notTitle}
-                </AccordionPrimitive.Trigger>
-              </AccordionPrimitive.Header>
-              <AccordionContent>
-                <ul className="space-y-4 text-[16px] leading-relaxed">
-                  {includes.notItems.map((it, i) => (
-                    <li key={i} className="flex gap-3">
-                      <BanIcon className="mt-1.5 h-4 w-4 shrink-0 text-primary" />
-                      <span>
-                        <strong className="font-semibold">{it.strong}</strong> {noOrphan(it.rest)}
-                      </span>
-                    </li>
-                  ))}
-                </ul>
-              </AccordionContent>
-            </AccordionItem>
-          </Accordion>
+      <div className="container grid items-start gap-14 md:grid-cols-[1.15fr_0.85fr] md:gap-12 lg:gap-16">
+        <div className="reveal">
+          <Note tilt={-1} className="bg-background px-6 pb-8 pt-10 md:px-10 md:pb-10 md:pt-12">
+            <Tape className="-top-4 right-1/2 translate-x-1/2 -rotate-[3deg]" />
+            <h2 id="includes-title" className="font-hand text-[clamp(2.25rem,4.5vw,3.5rem)] leading-tight text-primary">
+              {includes.title}
+            </h2>
+            <ul className="mt-6 space-y-4 text-[17px] leading-relaxed md:text-lg">
+              {includes.items.map((it, i) => (
+                <li key={i} className="flex gap-3">
+                  <FlameBadge className="mt-0.5 h-7 w-7 bg-primary/90" />
+                  <span>
+                    {it.strong && <strong className="font-semibold">{it.strong}</strong>}
+                    {it.strongEnd ? it.rest : noOrphan(it.rest)}
+                    {it.strongEnd && <strong className="font-semibold">{it.strongEnd}</strong>}
+                  </span>
+                </li>
+              ))}
+            </ul>
+          </Note>
         </div>
-        <Photo src="/img/includes.webp" alt="מאשה יושבת עם מחשב נייד" w={1066} h={1600} className="mx-auto w-full max-w-sm text-background" />
+
+        <div className="reveal md:mt-20">
+          <Note tilt={2} className="bg-sand px-6 pb-8 pt-12 md:px-8 md:pb-9 md:pt-14">
+            <Pin className="left-1/2 top-4 -translate-x-1/2" />
+            <h3 className="font-hand text-[clamp(1.875rem,3.2vw,2.5rem)] leading-tight text-foreground">{includes.notTitle}</h3>
+            <ul className="mt-5 space-y-4 text-[16px] leading-relaxed md:text-[17px]">
+              {includes.notItems.map((it, i) => (
+                <li key={i} className="flex gap-3">
+                  <BanIcon className="mt-1.5 h-4 w-4 shrink-0 text-sage-deep" />
+                  <span>
+                    <strong className="font-semibold">{it.strong}</strong> {noOrphan(it.rest)}
+                  </span>
+                </li>
+              ))}
+            </ul>
+          </Note>
+        </div>
       </div>
     </section>
   );

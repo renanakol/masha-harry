@@ -2,6 +2,7 @@ import { useState } from "react";
 import { Link } from "react-router-dom";
 import { CheckCircle2, Loader2 } from "lucide-react";
 import { EnvelopeIcon, FacebookIcon, GlobeIcon, InstagramIcon, MapMarkerAltIcon, PhoneAltIcon, WhatsappIcon } from "./SiteIcons";
+import { Note, Tape } from "./Paper";
 import { contact, contactSection as c, legalRoutes } from "@/content/site";
 import { submitContact } from "@/lib/contact";
 import { Button } from "@/components/ui/button";
@@ -129,11 +130,12 @@ export function ContactSection() {
           </div>
         </div>
 
+        {/* Masha's photo as a taped print */}
         <div className="reveal relative mx-auto w-full max-w-sm">
-          <div aria-hidden className="absolute -inset-3 -z-0 -rotate-3 rounded-[2.5rem] bg-blush/50" />
-          <div className="relative overflow-hidden rounded-[2rem] shadow-xl">
+          <Note tilt={2.5} className="bg-background p-3 pb-12">
             <img src="/img/contact.webp" alt="מאשה מחייכת" width={768} height={1152} loading="lazy" className="aspect-[3/4] w-full object-cover" />
-          </div>
+          </Note>
+          <Tape className="-top-3 left-1/2 -translate-x-1/2 rotate-[4deg]" />
         </div>
       </div>
     </section>

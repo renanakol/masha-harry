@@ -1,6 +1,7 @@
 import { credo } from "@/content/site";
 import { noOrphan } from "@/lib/typography";
 import { SectionTitle } from "./SectionTitle";
+import { Note, Pin } from "./Paper";
 
 /**
  * "האני מאמין שלי" (new copy). No photo – it sits between two sections that
@@ -38,10 +39,14 @@ export function CredoSection() {
 
           <p className="reveal text-pretty">{noOrphan(credo.why)}</p>
 
-          <div className="reveal space-y-2 rounded-[2rem] bg-peach/70 p-6 text-lg md:p-8 md:text-xl">
-            <p className="font-semibold">{noOrphan(credo.closing.first)}</p>
-            <p className="text-foreground/75">{noOrphan(credo.closing.aside)}</p>
-            <p className="border-r-4 border-primary pr-4 font-semibold">{noOrphan(credo.closing.last)}</p>
+          {/* closing lines on a pinned note, as in the brand book */}
+          <div className="reveal !mt-10">
+            <Note tilt={-1.2} className="space-y-2 bg-sand px-6 pb-7 pt-10 text-lg md:px-9 md:pb-9 md:pt-12 md:text-xl">
+              <Pin className="left-1/2 top-3 -translate-x-1/2" />
+              <p className="font-semibold">{noOrphan(credo.closing.first)}</p>
+              <p className="text-foreground/75">{noOrphan(credo.closing.aside)}</p>
+              <p className="font-semibold">{noOrphan(credo.closing.last)}</p>
+            </Note>
           </div>
         </div>
       </div>
