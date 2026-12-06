@@ -21,7 +21,7 @@ export const nav = [
   { href: "#contact", label: "צור קשר" },
 ];
 
-// Hero (new copy)
+// Opening message under the testimonials hero (new copy) – components/site/IntroSection.tsx
 export const hero = {
   eyebrow: "מאשה הארי | טיפול ואימון מנטלי",
   title: "לא צריך לפתור הכל כדי להתחיל לשנות משהו",
