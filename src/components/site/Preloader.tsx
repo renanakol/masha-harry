@@ -21,6 +21,8 @@ export function Preloader() {
       const wait = Math.max(0, (reduced ? 300 : MIN_MS) - (performance.now() - started));
       window.setTimeout(() => {
         setPhase("out");
+        // lets the hero title start its letter-by-letter opening
+        document.documentElement.dataset.loaded = "1";
         document.documentElement.style.overflow = "";
         window.setTimeout(() => setPhase("done"), 600);
       }, wait);

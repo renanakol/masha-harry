@@ -1,10 +1,11 @@
 import { noOrphan } from "@/lib/typography";
 import { cn } from "@/lib/utils";
+import { Letters } from "./Letters";
 
 export function SectionTitle({ children, className, id }: { children: React.ReactNode; className?: string; id?: string }) {
   return (
-    <h2 id={id} className={cn("reveal font-hand text-[clamp(2.5rem,5.5vw,4rem)] leading-tight", className)}>
-      {children}
+    <h2 id={id} className={cn("reveal letters font-hand text-[clamp(2.5rem,5.5vw,4rem)] leading-tight", className)}>
+      {typeof children === "string" ? <Letters text={children} /> : children}
     </h2>
   );
 }

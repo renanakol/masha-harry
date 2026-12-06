@@ -71,8 +71,21 @@
     transition-delay: var(--d, 0ms);
   }
   .reveal.is-visible { opacity: 1; transform: none; }
+
+  /* letter-by-letter titles (components/site/Letters.tsx) */
+  .reveal.letters { opacity: 1; transform: none; }
+  .ch { display: inline-block; opacity: 0; transform: translateY(.45em) rotate(6deg); }
+  .is-visible .ch,
+  html[data-loaded] .letters-load .ch {
+    animation: ch-in .6s cubic-bezier(.2,.8,.2,1) forwards;
+    animation-delay: calc(var(--i) * 45ms + var(--d, 0ms));
+  }
+  /* hero name: starts as the preloader fades, a little slower */
+  html[data-loaded] .letters-load .ch { animation-duration: .75s; animation-delay: calc(var(--i) * 95ms + 380ms); }
+  @keyframes ch-in { to { opacity: 1; transform: none; } }
   @media (prefers-reduced-motion: reduce) {
     .reveal { opacity: 1 !important; transform: none !important; transition: none !important; }
+    .ch { opacity: 1 !important; transform: none !important; animation: none !important; }
   }
 }
 

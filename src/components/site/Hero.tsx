@@ -3,6 +3,7 @@ import { useCallback, useEffect, useState } from "react";
 import { ChevronLeft, ChevronRight } from "lucide-react";
 import { brand, testimonials } from "@/content/site";
 import { cn } from "@/lib/utils";
+import { Letters } from "./Letters";
 
 /**
  * Hero – original garden photo; big brand title on the right with the
@@ -48,8 +49,8 @@ export function Hero() {
             id="brand-title"
             className="mb-8 animate-fade-up text-center md:mb-10 md:[@media(max-height:780px)]:mb-5"
           >
-            <span className="block font-hand text-[clamp(3.5rem,7vw,6rem)] leading-none md:[@media(max-height:780px)]:text-[4.25rem] text-foreground">
-              {brand.name}
+            <span className="letters-load block font-hand text-[clamp(3.5rem,7vw,6rem)] leading-none md:[@media(max-height:780px)]:text-[4.25rem] text-foreground">
+              <Letters text={brand.name} />
             </span>
             <span className="mt-3 block text-[clamp(1.125rem,1.8vw,1.5rem)] font-medium tracking-[0.04em] text-sage-deep">
               {brand.tagline}

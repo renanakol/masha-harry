@@ -1,6 +1,7 @@
 import { noOrphan } from "@/lib/typography";
 import { BanIcon, FlameBadge, WhatsappIcon } from "./SiteIcons";
 import { Note, Pin, Tape } from "./Paper";
+import { Letters } from "./Letters";
 import { about, contact, includes, topics } from "@/content/site";
 import { Button } from "@/components/ui/button";
 import { Lines, Photo, SectionTitle } from "./SectionTitle";
@@ -17,7 +18,7 @@ export function IncludesSection() {
           <Note tilt={-1} className="bg-background px-6 pb-8 pt-10 md:px-10 md:pb-10 md:pt-12">
             <Tape className="-top-4 right-1/2 translate-x-1/2 -rotate-[3deg]" />
             <h2 id="includes-title" className="font-hand text-[clamp(2.25rem,4.5vw,3.5rem)] leading-tight text-primary">
-              {includes.title}
+              <Letters text={includes.title} />
             </h2>
             <ul className="mt-6 space-y-4 text-[17px] leading-relaxed md:text-lg">
               {includes.items.map((it, i) => (
