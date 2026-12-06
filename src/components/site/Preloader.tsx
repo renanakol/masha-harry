@@ -1,10 +1,13 @@
 import { useEffect, useState } from "react";
+import logoSvg from "@/assets/logo-animated.svg?raw";
 
-const MIN_MS = 1700;
+const MIN_MS = 3100;
 
 /**
- * Logo preloader: the handwritten logo "writes itself" left-to-right like a
- * signature, then the screen fades into the site. Shown once per page load.
+ * Logo preloader: the signature is drawn like a pen stroke and fills with ink,
+ * the flame lights up and the tagline rises in, then the screen fades into
+ * the site. The animated SVG (src/assets/logo-animated.svg) is built from a
+ * vector trace of the original logo.
  */
 export function Preloader() {
   const [phase, setPhase] = useState<"in" | "out" | "done">("in");
@@ -25,7 +28,7 @@ export function Preloader() {
     if (document.readyState === "complete") finish();
     else window.addEventListener("load", finish, { once: true });
     // never block the site for long, even if an asset is slow
-    const failSafe = window.setTimeout(finish, 4000);
+    const failSafe = window.setTimeout(finish, 4500);
     return () => {
       window.removeEventListener("load", finish);
       window.clearTimeout(failSafe);
@@ -39,7 +42,7 @@ export function Preloader() {
       aria-hidden
       className={`fixed inset-0 z-[100] flex items-center justify-center bg-peach transition-opacity duration-500 ${phase === "out" ? "pointer-events-none opacity-0" : "opacity-100"}`}
     >
-      <img src="/img/logo.png" alt="" width={700} height={375} className="preloader-logo w-[min(70vw,300px)] h-auto" />
+      <div className="w-[min(78vw,340px)] text-foreground [&>svg]:block [&>svg]:h-auto [&>svg]:w-full" dangerouslySetInnerHTML={{ __html: logoSvg }} />
     </div>
   );
 }
