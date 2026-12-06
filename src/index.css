@@ -70,3 +70,17 @@
     .reveal { opacity: 1 !important; transform: none !important; transition: none !important; }
   }
 }
+
+/* ---------- Logo preloader (components/site/Preloader.tsx) ---------- */
+@layer components {
+  .preloader-logo {
+    clip-path: inset(0 100% 0 0);
+    animation: logo-write 1.3s cubic-bezier(.55,.1,.35,1) .15s forwards;
+  }
+  @keyframes logo-write {
+    to { clip-path: inset(0 0 0 0); }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .preloader-logo { clip-path: none; animation: none; }
+  }
+}

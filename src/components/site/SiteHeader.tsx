@@ -46,7 +46,7 @@ export function SiteHeader({ home = true }: { home?: boolean }) {
 
         <div className="flex items-center gap-2">
           <Button asChild size="sm" className="hidden sm:inline-flex">
-            <a href={href("#contact")}>דברו איתי</a>
+            <a href={href(nav[nav.length - 1].href)}>{nav[nav.length - 1].label}</a>
           </Button>
           <button
             type="button"

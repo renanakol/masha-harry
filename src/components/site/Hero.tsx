@@ -1,100 +1,71 @@
+import { BriefcaseBusiness, GraduationCap } from "lucide-react";
+import { hero } from "@/content/site";
 import { noOrphan } from "@/lib/typography";
-import { useCallback, useEffect, useState } from "react";
-import { ChevronLeft, ChevronRight } from "lucide-react";
-import { testimonials } from "@/content/site";
-import { cn } from "@/lib/utils";
+
+const credentialIcons = { degree: GraduationCap, experience: BriefcaseBusiness } as const;
 
 /**
- * Hero – kept as on the original site: full-screen garden photo,
- * testimonials carousel in a white box on the right, name and dots below it.
+ * Hero – the original garden photo with the new opening copy.
+ * Desktop: photo fills the screen, text on the right over a soft light veil.
+ * Mobile: photo on top, text below it, so the copy never covers Masha.
  */
 export function Hero() {
-  const [i, setI] = useState(0);
-  const [paused, setPaused] = useState(false);
-  const n = testimonials.length;
-  const go = useCallback((d: number) => setI((v) => (v + d + n) % n), [n]);
-
-  useEffect(() => {
-    if (paused || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    const t = window.setInterval(() => go(1), 6000);
-    return () => window.clearInterval(t);
-  }, [paused, go]);
-
   return (
-    <section
-      id="top"
-      aria-label="המלצות"
-      className="relative isolate flex min-h-[100dvh] items-end overflow-hidden md:items-center"
-    >
-      <img
-        src="/img/hero.webp"
-        alt=""
-        aria-hidden
-        width={964}
-        height={768}
-        fetchPriority="high"
-        className="absolute inset-0 -z-10 h-full w-full object-cover object-[30%_center] md:object-center"
-      />
-      {/* light veil so the quote stays readable on small screens */}
-      <div aria-hidden className="absolute inset-0 -z-10 bg-gradient-to-t from-background/70 via-transparent to-transparent md:hidden" />
+    <section id="top" aria-labelledby="hero-title" className="relative isolate overflow-hidden bg-peach/40 md:flex md:min-h-[100dvh] md:items-center">
+      <div className="relative aspect-[4/3] w-full md:absolute md:inset-0 md:-z-10 md:aspect-auto">
+        <img
+          src="/img/hero.webp"
+          alt="מאשה הארי"
+          width={964}
+          height={768}
+          fetchPriority="high"
+          className="h-full w-full object-cover object-[15%_30%] md:object-center"
+        />
+        {/* soft veil on the text side (right in RTL) */}
+        <div aria-hidden className="absolute inset-0 hidden bg-gradient-to-l from-background/95 via-background/70 to-transparent md:block" />
+        <div aria-hidden className="absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t from-background to-transparent md:hidden" />
+      </div>
 
-      <div className="container flex justify-start pb-10 pt-24 md:pb-0 md:pt-20">
-        <div
-          className="relative w-full md:w-[46%] lg:w-[38%]"
-          onMouseEnter={() => setPaused(true)}
-          onMouseLeave={() => setPaused(false)}
-          aria-roledescription="carousel"
-        >
-          <button
-            type="button"
-            onClick={() => go(-1)}
-            aria-label="ההמלצה הקודמת"
-            className="absolute -right-2 top-1/2 z-10 hidden -translate-y-1/2 translate-x-full rounded-full p-2 text-foreground/40 transition-colors hover:text-foreground md:block"
-          >
-            <ChevronRight className="h-6 w-6" />
-          </button>
-          <button
-            type="button"
-            onClick={() => go(1)}
-            aria-label="ההמלצה הבאה"
-            className="absolute -left-2 top-1/2 z-10 hidden -translate-x-full -translate-y-1/2 rounded-full p-2 text-foreground/40 transition-colors hover:text-foreground md:block"
-          >
-            <ChevronLeft className="h-6 w-6" />
-          </button>
+      <div className="container relative -mt-10 pb-14 md:mt-0 md:pb-0 md:pt-20">
+        <div className="max-w-[34rem] animate-fade-up lg:max-w-[38rem]">
+          <p className="text-[15px] font-medium tracking-wide text-sage-deep md:text-base">{hero.eyebrow}</p>
 
-          <div className="grid">
-            {testimonials.map((t, idx) => (
-              <figure
-                key={t.name}
-                aria-hidden={idx !== i}
-                className={cn(
-                  "col-start-1 row-start-1 transition-opacity duration-700",
-                  idx === i ? "opacity-100" : "pointer-events-none opacity-0"
-                )}
-              >
-                <blockquote className="rounded-sm bg-background/90 px-6 py-6 text-center text-[clamp(1.25rem,2.1vw,1.875rem)] italic leading-[1.5] text-foreground shadow-sm backdrop-blur-sm md:px-8">
-                  "{noOrphan(t.quote)}"
-                </blockquote>
-                <figcaption className="mt-6 text-center text-lg font-semibold text-foreground">{t.name}</figcaption>
-              </figure>
+          <h1 id="hero-title" className="mt-4 font-hand text-[clamp(2.6rem,5.6vw,4.6rem)] leading-[1.08] text-foreground">
+            {noOrphan(hero.title)}
+          </h1>
+
+          <p className="mt-6 text-lg leading-relaxed text-foreground/85 md:text-xl">{noOrphan(hero.lead)}</p>
+
+          <p className="mt-5 text-lg font-semibold leading-relaxed text-foreground md:text-xl">
+            {hero.steps.map((s) => (
+              <span key={s} className="block">
+                {noOrphan(s)}
+              </span>
             ))}
-          </div>
+          </p>
 
-          <div className="mt-6 flex justify-center gap-2">
-            {testimonials.map((t, idx) => (
-              <button
-                key={t.name}
-                type="button"
-                onClick={() => setI(idx)}
-                aria-label={`המלצה ${idx + 1}`}
-                aria-current={idx === i}
-                className={cn(
-                  "h-2 w-2 rounded-full transition-colors",
-                  idx === i ? "bg-foreground" : "bg-foreground/25 hover:bg-foreground/50"
-                )}
-              />
-            ))}
-          </div>
+          <p className="mt-5 leading-relaxed text-muted-foreground md:text-lg">{noOrphan(hero.note)}</p>
+
+          {/* credentials: present but quiet */}
+          <ul aria-label="השכלה וניסיון" className="mt-9 flex flex-wrap items-center gap-x-5 gap-y-3 border-t border-foreground/10 pt-5 text-[13px] text-muted-foreground md:text-sm">
+            {hero.credentials.map(({ icon, latin, label }) => {
+              const Icon = credentialIcons[icon];
+              return (
+                <li key={label} className="flex items-center gap-2">
+                  <Icon aria-hidden className="h-4 w-4 shrink-0 text-primary/80" strokeWidth={1.6} />
+                  <span>
+                    {/* Latin degree names keep their dots in place inside RTL text */}
+                    {latin && (
+                      <>
+                        <bdi dir="ltr">{latin}</bdi>{" "}
+                      </>
+                    )}
+                    {noOrphan(label)}
+                  </span>
+                </li>
+              );
+            })}
+          </ul>
         </div>
       </div>
     </section>

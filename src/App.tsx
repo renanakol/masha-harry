@@ -4,16 +4,20 @@ import LegalPage from "./pages/LegalPage";
 import NotFound from "./pages/NotFound";
 import { legalRoutes } from "@/content/site";
 import { ScrollToTop } from "@/components/site/ScrollToTop";
+import { Preloader } from "@/components/site/Preloader";
 
 export function AppRoutes() {
   return (
-    <Routes>
-      <Route path="/" element={<Index />} />
-      <Route path={legalRoutes.accessibility} element={<LegalPage doc="accessibility" />} />
-      <Route path={legalRoutes.privacy} element={<LegalPage doc="privacy" />} />
-      <Route path={legalRoutes.terms} element={<LegalPage doc="terms" />} />
-      <Route path="*" element={<NotFound />} />
-    </Routes>
+    <>
+      <Preloader />
+      <Routes>
+        <Route path="/" element={<Index />} />
+        <Route path={legalRoutes.accessibility} element={<LegalPage doc="accessibility" />} />
+        <Route path={legalRoutes.privacy} element={<LegalPage doc="privacy" />} />
+        <Route path={legalRoutes.terms} element={<LegalPage doc="terms" />} />
+        <Route path="*" element={<NotFound />} />
+      </Routes>
+    </>
   );
 }
 

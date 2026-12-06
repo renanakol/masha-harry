@@ -1,4 +1,5 @@
-// All copy migrated 1:1 from masharry-coaching.co.il (WordPress / Elementor).
+// Site copy. Sections still marked "original" were migrated 1:1 from the WordPress site;
+// the client is replacing them section by section.
 
 export const contact = {
   site: "Masharry-coaching.co.il",
@@ -11,13 +12,28 @@ export const contact = {
   instagram: "https://www.instagram.com/masharry.coaching?igsh=M2J4bGYyZW0xMjhw&utm_source=qr",
 };
 
+// Main menu (new copy). The logo is the "מאשה הארי" home link; the last item is shown as a button.
+// TODO: point "טיפול" / "אימון מנטלי" at their own sections once the new copy for them arrives.
 export const nav = [
-  { href: "#process", label: "על התהליך" },
-  { href: "#includes", label: "מה האימון כולל?" },
-  { href: "#about", label: "בואו נכיר :)" },
-  { href: "#topics", label: "על מה נעבוד" },
-  { href: "#contact", label: "דברו איתי" },
+  { href: "#process", label: "טיפול" },
+  { href: "#topics", label: "אימון מנטלי" },
+  { href: "#about", label: "בואו נכיר" },
+  { href: "#contact", label: "צור קשר" },
 ];
+
+// Hero (new copy)
+export const hero = {
+  eyebrow: "מאשה הארי | טיפול ואימון מנטלי",
+  title: "לא צריך לפתור הכל כדי להתחיל לשנות משהו",
+  lead: "טיפול ואימון לאנשים שרוצים לשנות את הדרך שבה הם מתמודדים, בוחרים ופועלים בחיים.",
+  steps: ["לעבוד עם מה שיש.", "לשנות את מה שאפשר.", "ולהתקדם לעבר מה שבאמת חשוב."],
+  note: "תהליכים ממוקדים, פרקטיים והתנסותיים, בקליניקה ביקנעם או אונליין.",
+  credentials: [
+    { icon: "degree", latin: "B.A.", label: "בפסיכולוגיה" },
+    { icon: "degree", latin: "M.A.", label: "בייעוץ ארגוני" },
+    { icon: "experience", label: "15 שנות ניסיון בעבודה עם אנשים ומנהלים בהייטק" },
+  ] as { icon: "degree" | "experience"; latin?: string; label: string }[],
+};
 
 export const testimonials = [
   {
