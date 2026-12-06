@@ -1,20 +1,24 @@
-import { Handshake, Lightbulb, MessageCircleQuestion, Plus, Route, Users } from "lucide-react";
+import { Plus } from "lucide-react";
+import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
+import { FlameIcon } from "./SiteIcons";
 import { howIWork } from "@/content/site";
 import { noOrphan } from "@/lib/typography";
-import { Lead, SectionTitle } from "./SectionTitle";
+import { SectionTitle } from "./SectionTitle";
 import { Note, Pin, Tape } from "./Paper";
 
 /**
  * "איך אני עובדת – שני מומחים בחדר אחד": the two experts as two paper notes
- * (what I bring + what you bring), then the rest of the text as an icon list.
+ * (what I bring + what you bring), then the rest of the text as an accordion with flames.
  */
-const icons = [
-  { Icon: MessageCircleQuestion, bg: "text-primary" },
-  { Icon: Users, bg: "text-sage-deep" },
-  { Icon: Route, bg: "text-rose" },
-  { Icon: Lightbulb, bg: "text-primary" },
-  { Icon: Handshake, bg: "text-sage-deep" },
-];
+const flameColors = ["text-primary", "text-sage-deep", "text-rose", "text-primary", "text-sage-deep"];
+
+// trigger = the first sentence (or, for a one-sentence paragraph, up to the first comma); the rest opens below
+function split(p: string) {
+  const dot = p.indexOf(". ");
+  if (dot > 0 && dot < p.length - 2) return [p.slice(0, dot + 1), p.slice(dot + 2)];
+  const comma = p.indexOf(", ");
+  return [p.slice(0, comma), p.slice(comma + 2)];
+}
 
 export function HowIWorkSection() {
   return (
@@ -47,21 +51,24 @@ export function HowIWorkSection() {
           </div>
         </div>
 
-        <ul className="mx-auto mt-16 max-w-3xl divide-y-2 divide-dashed divide-foreground/10 text-[17px] leading-[1.8] text-foreground/80 md:text-lg">
+        <Accordion type="single" collapsible defaultValue="p0" className="reveal mx-auto mt-16 max-w-3xl">
           {howIWork.paragraphs.map((p, i) => {
-            const { Icon, bg } = icons[i % icons.length];
+            const [head, rest] = split(p);
             return (
-              <li key={p} className="reveal flex items-start gap-5 py-6 md:gap-7" style={{ "--d": `${i * 80}ms` } as React.CSSProperties}>
-                <span aria-hidden className={`mt-1 flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-background shadow-sm ring-1 ring-foreground/5 md:h-14 md:w-14 ${bg}`}>
-                  <Icon className="h-6 w-6 md:h-7 md:w-7" strokeWidth={1.5} />
-                </span>
-                <p className="text-pretty">
-                  <Lead text={p} />
-                </p>
-              </li>
+              <AccordionItem key={p} value={`p${i}`} className="border-b-2 border-dashed border-foreground/10">
+                <AccordionTrigger className="gap-4 py-5 text-right text-lg font-semibold leading-snug hover:no-underline md:text-xl [&>svg]:shrink-0">
+                  <span className="flex items-center gap-4">
+                    <FlameIcon className={`h-8 w-6 shrink-0 md:h-9 md:w-7 ${flameColors[i % flameColors.length]}`} />
+                    <span className="text-pretty">{noOrphan(head)}</span>
+                  </span>
+                </AccordionTrigger>
+                <AccordionContent className="pb-6 pr-10 text-[17px] leading-[1.8] text-foreground/80 md:pr-11 md:text-lg">
+                  <p className="text-pretty">{noOrphan(rest)}</p>
+                </AccordionContent>
+              </AccordionItem>
             );
           })}
-        </ul>
+        </Accordion>
       </div>
     </section>
   );
