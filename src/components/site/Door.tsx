@@ -3,7 +3,7 @@ import { Pin } from "./Paper";
 
 /**
  * An arched door in the brand palette with a pinned paper sign.
- * Behind it you see the hills illustration. `state`: closed / ajar (hover) / open.
+ * Behind it you see that service's illustration (calm lake / steps with a flag). `state`: closed / ajar (hover) / open.
  * Visual only – the parent decides what clicking does.
  */
 export function Door({
@@ -29,7 +29,7 @@ export function Door({
       <div className="relative aspect-[5/8] rounded-t-full bg-background p-3 shadow-[0_24px_50px_-24px_hsl(20_30%_20%/0.45)] [perspective:1400px]">
         {/* what's behind the door */}
         <div aria-hidden className="door-room absolute inset-3 overflow-hidden rounded-t-full">
-          <img src="/img/illus-path.webp" alt="" loading="lazy" width={900} height={1200} className="h-full w-full object-cover" />
+          <img src={tone === "therapy" ? "/img/illus-therapy.webp" : "/img/illus-coaching.webp"} alt="" loading="lazy" width={900} height={1200} className="h-full w-full object-cover" />
           <span className="door-glow absolute inset-0 bg-[radial-gradient(circle_at_50%_70%,hsl(40_100%_96%/0.9),transparent_65%)]" />
         </div>
         {/* the door leaf, hinged on the right */}
