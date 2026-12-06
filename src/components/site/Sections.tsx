@@ -1,10 +1,9 @@
 import { noOrphan } from "@/lib/typography";
-import { BanIcon, FlameBadge, WhatsappIcon } from "./SiteIcons";
+import { BanIcon, FlameBadge } from "./SiteIcons";
 import { Note, Pin, Tape } from "./Paper";
 import { Letters } from "./Letters";
-import { about, contact, includes, topics } from "@/content/site";
-import { Button } from "@/components/ui/button";
-import { Lines, Photo, SectionTitle } from "./SectionTitle";
+import { includes, topics } from "@/content/site";
+import { Lines, SectionTitle } from "./SectionTitle";
 
 /**
  * "מה האימון כולל" – no photo: two paper notes from the brand book.
@@ -55,48 +54,6 @@ export function IncludesSection() {
     </section>
   );
 }
-
-export function AboutSection() {
-  return (
-    <section id="about" aria-labelledby="about-title" className="bg-sage/80 py-20 md:py-28">
-      <div className="container grid items-start gap-12 md:grid-cols-[0.8fr_1.2fr] md:gap-16">
-        <Photo src="/img/about.webp" alt="מאשה בז'קט ירוק" w={768} h={1152} className="order-last mx-auto w-full max-w-sm text-background md:order-none md:sticky md:top-28" />
-        <div className="max-w-[60ch] space-y-5 text-[17px] leading-relaxed text-accent-foreground md:text-lg">
-          <SectionTitle id="about-title">{about.title}</SectionTitle>
-          <p className="reveal text-2xl font-semibold">{about.hello}</p>
-          {about.paragraphs.map((p, i) => (
-            <Lines key={i} lines={p} className="reveal" />
-          ))}
-          <p className="reveal">
-            <span className="block">{noOrphan(about.choice[0])}</span>
-            {about.choice[1]} <strong className="font-semibold">{about.choiceStrong}</strong>
-          </p>
-          <Lines lines={about.sides} className="reveal" />
-          <Lines lines={about.living} className="reveal font-semibold" />
-
-          <div className="reveal rounded-2xl bg-background/80 p-6 md:p-8">
-            <p className="font-semibold">{about.dealTitle}</p>
-            <ul className="mt-4 flex flex-wrap gap-2">
-              {about.deal.map((d) => (
-                <li key={d} className="rounded-full bg-sage/30 px-4 py-2 text-[15px] font-medium">
-                  {d}
-                </li>
-              ))}
-            </ul>
-            <p className="mt-4">{noOrphan(about.dealEnd)}</p>
-          </div>
-
-          <Button asChild size="lg" className="reveal bg-sage-deep text-white hover:bg-sage-deep/90">
-            <a href={contact.whatsapp} target="_blank" rel="noopener noreferrer">
-              <WhatsappIcon /> {about.cta}
-            </a>
-          </Button>
-        </div>
-      </div>
-    </section>
-  );
-}
-
 
 export function TopicsSection() {
   return (

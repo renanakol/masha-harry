@@ -1,11 +1,13 @@
 import { useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { ArrowLeft } from "lucide-react";
-import { doors } from "@/content/site";
+import { doors, undecided } from "@/content/site";
 import { noOrphan } from "@/lib/typography";
 import { Button } from "@/components/ui/button";
 import { SectionTitle } from "./SectionTitle";
 import { Door } from "./Door";
+import { Note, Pin } from "./Paper";
+import { VideoPlaceholder } from "./VideoPlaceholder";
 
 /**
  * "שתי דלתות. אותה מטרה" – two doors (therapy / coaching). Each door has a sign
@@ -79,6 +81,32 @@ export function DoorsSection() {
             </li>
           ))}
         </ul>
+
+        {/* "מתלבטים בין טיפול לאימון?" – a pinned note under the doors */}
+        <div className="mx-auto mt-20 grid max-w-5xl items-center gap-12 md:mt-24 md:grid-cols-[1.35fr_0.65fr] md:gap-12 lg:gap-16">
+          <div className="reveal">
+          <Note tilt={-0.8} className="bg-background px-6 pb-9 pt-12 md:px-12 md:pb-11 md:pt-14">
+            <Pin className="left-1/2 top-4 -translate-x-1/2" />
+            <h3 className="font-hand text-[clamp(2rem,4vw,3rem)] leading-tight text-primary">{undecided.title}</h3>
+            <p className="mt-1 text-xl font-semibold md:text-2xl">{undecided.subtitle}</p>
+            <div className="mt-6 space-y-3 text-[17px] leading-relaxed text-foreground/85 md:text-lg">
+              {undecided.paragraphs.map((p) => (
+                <p key={p} className="text-pretty">
+                  {noOrphan(p)}
+                </p>
+              ))}
+            </div>
+            <div className="mt-7 flex flex-col items-start gap-6 md:flex-row md:items-center md:justify-between">
+              <p className="border-r-4 border-primary pr-4 text-lg font-semibold md:text-xl">{noOrphan(undecided.closing)}</p>
+              <Button asChild className="shrink-0 rounded-full px-7">
+                <a href="#contact">{undecided.cta}</a>
+              </Button>
+            </div>
+          </Note>
+          </div>
+          {/* video Masha will film – a photo + play button until then */}
+          <VideoPlaceholder label="סרטון: מתלבטים בין טיפול לאימון?" className="reveal" />
+        </div>
       </div>
     </section>
   );

@@ -1,6 +1,6 @@
 import { credo } from "@/content/site";
 import { noOrphan } from "@/lib/typography";
-import { SectionTitle } from "./SectionTitle";
+import { Lead, SectionTitle } from "./SectionTitle";
 import { Note, Pin } from "./Paper";
 import { FlameBadge } from "./SiteIcons";
 
@@ -9,17 +9,6 @@ import { FlameBadge } from "./SiteIcons";
  * have one. On wide screens the title, opening and question sit on one side
  * with the pinned note below them; the rest of the text runs beside them.
  */
-/** First sentence of a paragraph in bold (styling only – the text stays as written). */
-function Lead({ text }: { text: string }) {
-  const cut = text.indexOf(". ");
-  if (cut < 0) return <>{noOrphan(text)}</>;
-  return (
-    <>
-      <strong className="font-semibold text-foreground">{text.slice(0, cut + 1)}</strong> {noOrphan(text.slice(cut + 2))}
-    </>
-  );
-}
-
 export function CredoSection() {
   return (
     <section id="credo" aria-labelledby="credo-title" className="bg-background py-20 md:py-28">

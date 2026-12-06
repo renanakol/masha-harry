@@ -32,3 +32,15 @@ export function Photo({ src, alt, className, w, h }: { src: string; alt: string;
     </div>
   );
 }
+
+/** First sentence of a paragraph in bold (styling only – the text stays as written). */
+export function Lead({ text }: { text: string }) {
+  const cut = text.indexOf(". ");
+  if (cut < 0) return <>{noOrphan(text)}</>;
+  return (
+    <>
+      <strong className="font-semibold text-foreground">{text.slice(0, cut + 1)}</strong> {noOrphan(text.slice(cut + 2))}
+    </>
+  );
+}
+

@@ -101,7 +101,7 @@
 
 /* ---------- Every home-page section fills at least one screen ---------- */
 @layer components {
-  main > section {
+  main > section:not(.fit-content) {
     min-height: 100vh;
     min-height: 100svh;
     display: flex;
