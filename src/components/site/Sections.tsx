@@ -1,42 +1,10 @@
 import { noOrphan } from "@/lib/typography";
 import * as AccordionPrimitive from "@radix-ui/react-accordion";
 import { BanIcon, DotCircleIcon, MinusIcon, PlusIcon, WhatsappIcon } from "./SiteIcons";
-import { about, contact, includes, process, topics } from "@/content/site";
+import { about, contact, includes, topics } from "@/content/site";
 import { Accordion, AccordionContent, AccordionItem } from "@/components/ui/accordion";
 import { Button } from "@/components/ui/button";
 import { Lines, Photo, SectionTitle } from "./SectionTitle";
-
-export function ProcessSection() {
-  return (
-    <section id="process" aria-labelledby="process-title" className="bg-peach/60 py-20 md:py-28">
-      <div className="container grid items-start gap-12 md:grid-cols-[0.8fr_1.2fr] md:gap-16">
-        <Photo src="/img/process.webp" alt="מאשה בז'קט בהיר" w={1067} h={1600} className="mx-auto w-full max-w-sm text-rose md:sticky md:top-28" />
-        <div className="max-w-[62ch] space-y-6 text-[17px] leading-relaxed md:text-lg">
-          <SectionTitle id="process-title">{process.title}</SectionTitle>
-          <Lines lines={process.lead} className="reveal text-xl font-semibold leading-snug text-foreground md:text-[1.375rem] lg:text-2xl" />
-          {process.paragraphs.map((p, i) => (
-            <Lines key={i} lines={p} className="reveal text-foreground/85" />
-          ))}
-
-          <div className="reveal rounded-2xl bg-card/80 p-6 shadow-sm md:p-8">
-            <Lines lines={process.stepsIntro} className="font-semibold" />
-            <ol className="mt-4 space-y-3">
-              {process.steps.map((s, i) => (
-                <li key={i} className="flex gap-3">
-                  <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-primary text-sm font-semibold text-primary-foreground">{i + 1}</span>
-                  <span>{noOrphan(s)}</span>
-                </li>
-              ))}
-            </ol>
-          </div>
-
-          <Lines lines={process.more} className="reveal text-foreground/85" />
-          <Lines lines={process.closing} className="reveal border-r-4 border-primary pr-5 text-lg font-semibold md:text-xl" />
-        </div>
-      </div>
-    </section>
-  );
-}
 
 export function IncludesSection() {
   return (
