@@ -39,9 +39,10 @@ export function walkThrough(room: HTMLElement, navigate: () => void) {
 
   window.setTimeout(() => {
     navigate();
+    // let the new page paint (already at its first section) before the room fades
     window.setTimeout(() => {
       layer.style.opacity = "0";
       window.setTimeout(() => layer.remove(), 650);
-    }, 120);
+    }, 250);
   }, 900);
 }
