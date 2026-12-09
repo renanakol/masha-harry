@@ -31,7 +31,7 @@ export function Hero() {
       <div className="container -mt-10 pb-16 md:mt-0 md:py-28">
         <div className="max-w-[36rem] md:mr-0 md:w-[50%] lg:w-[46%]">
           <h1 id="brand-title" className="animate-fade-up">
-            <span className="animate-fade-up block text-[clamp(2.5rem,4.6vw,3.75rem)] font-bold leading-none tracking-tight text-foreground">{brand.name}</span>
+            <span className="animate-fade-up block text-[clamp(2.5rem,4.6vw,3.75rem)] font-medium leading-none tracking-normal text-foreground">{brand.name}</span>
             <span className="mt-3 block text-[clamp(1.0625rem,1.6vw,1.375rem)] font-medium tracking-[0.03em] text-sage-deep">
               {t1} <bdi dir="ltr">{latin}</bdi> {t2}
             </span>

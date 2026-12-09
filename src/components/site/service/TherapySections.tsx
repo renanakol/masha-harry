@@ -53,7 +53,7 @@ export function TherapySections() {
       </section>
 
       {/* two approaches */}
-      <section aria-labelledby="approaches-title" className="bg-blush/15 py-20 md:py-28">
+      <section aria-labelledby="approaches-title" className="bg-peach/60 py-20 md:py-28">
         <div className="container max-w-5xl text-center">
           <SectionTitle id="approaches-title" className="text-balance">{t.approaches.title}</SectionTitle>
           <p className="reveal mx-auto mt-5 max-w-3xl text-pretty text-[17px] leading-relaxed text-foreground/80 md:text-lg">{noOrphan(t.approaches.intro)}</p>
@@ -92,7 +92,7 @@ export function TherapySections() {
       </section>
 
       {/* goals – opens */}
-      <section aria-labelledby="goals-title" className="fit-content bg-blush/15 py-20 md:py-24">
+      <section aria-labelledby="goals-title" className="fit-content bg-peach/60 py-20 md:py-24">
         <div className="container max-w-5xl">
           <OpenList id="goals" title={t.goals.title} subtitle={t.goals.subtitle} items={t.goals.items} />
           <p className="reveal mx-auto mt-10 max-w-3xl text-balance text-center text-lg font-semibold leading-relaxed md:text-xl">{noOrphan(t.goals.after)}</p>
@@ -102,11 +102,16 @@ export function TherapySections() {
       {/* testimonials */}
       <section aria-label="המלצות" className="fit-content bg-background py-20 md:py-24">
         <div className="container">
-          <ul className="mx-auto grid max-w-6xl items-start gap-7 md:grid-cols-3">
+          <ul className="mx-auto grid max-w-6xl items-start gap-x-7 gap-y-12 pt-6 md:grid-cols-3">
             {t.testimonials.map((q, i) => (
               <li key={q.name} className="reveal" style={{ "--d": `${i * 120}ms` } as React.CSSProperties}>
-                <figure className="rounded-[1.75rem] bg-blush/15 px-7 pb-7 pt-6">
-                  <span aria-hidden className="block font-hand text-6xl leading-none text-rose-deep/60">"</span>
+                <figure className="relative rounded-[1.75rem] bg-peach/60 px-7 pb-7 pt-12">
+                  {/* a soft rounded quotation mark sitting on the card's edge */}
+                  <span aria-hidden className="absolute -top-6 right-7 flex h-12 w-12 items-center justify-center rounded-full bg-blush shadow-md">
+                    <svg viewBox="0 0 32 24" className="h-5 w-6 fill-white">
+                      <path d="M0 24V14.4C0 6.6 4.3 1.8 12.4 0l1.4 3.4C9.4 4.8 7.3 7.4 7 11h6.2V24H0Zm18.2 0V14.4C18.2 6.6 22.5 1.8 30.6 0L32 3.4c-4.4 1.4-6.5 4-6.8 7.6h6.2V24H18.2Z" />
+                    </svg>
+                  </span>
                   <blockquote className="space-y-3 text-[16.5px] leading-relaxed text-foreground/85">
                     {(Array.isArray(q.quote) ? q.quote : [q.quote]).map((p) => (
                       <p key={p} className="text-pretty">{noOrphan(p)}</p>
@@ -121,7 +126,7 @@ export function TherapySections() {
       </section>
 
       {/* what therapy doesn't include */}
-      <section aria-labelledby="not-title" className="fit-content bg-background py-20 md:py-24">
+      <section aria-labelledby="not-title" className="fit-content bg-peach/60 py-20 md:py-24">
         <div className="container max-w-4xl">
           <div className="reveal">
             <Note tilt={-0.8} className="bg-sand px-7 pb-10 pt-14 md:px-14 md:pb-12">
