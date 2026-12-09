@@ -65,7 +65,25 @@ export default function AboutPage() {
           <div className="container">
             <div className="mx-auto max-w-[64ch] space-y-6 text-[17px] leading-[1.85] text-foreground/85 md:text-[1.1875rem]">
               {a.story.map((s) =>
-                s.t === "big" ? (
+                s.t === "clinic" ? (
+                  // a short clip of the clinic in Yokneam, as a taped print
+                  <div key="clinic" className="reveal relative mx-auto !my-12 w-full max-w-[17rem] md:max-w-[19rem]">
+                    <Note tilt={2} className="bg-background p-3 pb-10">
+                      <video
+                        src="/video/clinic.mp4"
+                        poster="/img/clinic-poster.webp"
+                        autoPlay
+                        muted
+                        loop
+                        playsInline
+                        preload="metadata"
+                        aria-label="הקליניקה ביקנעם"
+                        className="aspect-[9/16] w-full object-cover"
+                      />
+                    </Note>
+                    <Tape className="-top-3 left-1/2 -translate-x-1/2 rotate-[3deg]" />
+                  </div>
+                ) : s.t === "big" ? (
                   <p key={s.text} className="reveal !my-10 font-hand text-[clamp(2.25rem,4.5vw,3.25rem)] leading-tight text-primary">
                     {noOrphan(s.text)}
                   </p>

@@ -6,8 +6,8 @@ python3 - <<'PY'
 import base64,os
 s=open('dist-preview/preview.html',encoding='utf8').read()
 def uri(p,m): return f'data:{m};base64,'+base64.b64encode(open('public'+p,'rb').read()).decode()
-M={'webp':'image/webp','png':'image/png','gif':'image/gif'}
-for root,_,fs in os.walk('public/img'):
+M={'webp':'image/webp','png':'image/png','gif':'image/gif','mp4':'video/mp4'}
+for root,_,fs in [w for d in ('public/img','public/video') for w in os.walk(d)]:
   for f in fs:
     rel=os.path.join(root,f)[len('public'):]
     s=s.replace(rel,uri(rel,M[f.rsplit('.',1)[1]]))
