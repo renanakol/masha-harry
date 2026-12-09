@@ -2,7 +2,8 @@ import { credo } from "@/content/site";
 import { noOrphan } from "@/lib/typography";
 import { Lead, SectionTitle } from "./SectionTitle";
 import { Note, Pin } from "./Paper";
-import { FlameBadge } from "./SiteIcons";
+import { FlameBadge, FlameIcon } from "./SiteIcons";
+import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
 
 /**
  * "האני מאמין שלי" (new copy). No photo – it sits between two sections that
@@ -26,14 +27,28 @@ export function CredoSection() {
         </div>
 
         {/* left: the body, with a quiet margin line like a notebook page */}
-        <div className="space-y-7 text-[17px] leading-[1.8] text-foreground/80 md:col-start-2 md:row-span-2 md:row-start-1 md:self-center md:border-r-2 md:border-sand md:pr-10 md:text-[1.1875rem] lg:pr-14">
-          {credo.paragraphs.map((p) => (
-            <p key={p} className="reveal text-pretty">
-              <Lead text={p} />
-            </p>
-          ))}
+        <div className="space-y-5 text-[17px] leading-[1.8] text-foreground/80 md:col-start-2 md:row-span-2 md:row-start-1 md:self-center md:border-r-2 md:border-sand md:pr-10 md:text-[1.1875rem] lg:pr-14">
+          {/* each paragraph: the first sentence is the trigger, the rest opens below */}
+          <Accordion type="single" collapsible className="reveal">
+            {credo.paragraphs.map((p, i) => {
+              const cut = p.indexOf(". ");
+              return (
+                <AccordionItem key={p} value={`c${i}`} className="border-b-2 border-dashed border-foreground/10">
+                  <AccordionTrigger className="gap-4 py-4 text-right text-[17px] font-semibold leading-snug text-foreground hover:no-underline md:text-[1.1875rem] [&>svg]:shrink-0">
+                    <span className="flex items-center gap-4">
+                      <FlameIcon className="h-7 w-5 shrink-0 text-rose-deep md:h-8 md:w-6" />
+                      <span className="text-pretty">{noOrphan(p.slice(0, cut + 1))}</span>
+                    </span>
+                  </AccordionTrigger>
+                  <AccordionContent className="pb-5 pr-9 text-[17px] leading-[1.8] text-foreground/80 md:pr-10 md:text-[1.1875rem]">
+                    <p className="text-pretty">{noOrphan(p.slice(cut + 2))}</p>
+                  </AccordionContent>
+                </AccordionItem>
+              );
+            })}
+          </Accordion>
 
-          <p className="reveal !my-9 text-[clamp(1.5rem,2.4vw,2rem)] leading-tight">
+          <p className="reveal !mt-9 !mb-4 text-[clamp(1.5rem,2.4vw,2rem)] leading-tight">
             <span className="font-semibold text-foreground">{credo.highlight.ask}</span>{" "}
             <span className="font-hand text-[1.5em] text-rose-deep">{noOrphan(credo.highlight.answer)}</span>
           </p>
