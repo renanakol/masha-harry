@@ -7,20 +7,25 @@ import { SiteHeader } from "@/components/site/SiteHeader";
 import { SiteFooter } from "@/components/site/SiteFooter";
 import { CookieBanner } from "@/components/site/CookieBanner";
 import { Letters } from "@/components/site/Letters";
-import { Note, Pin, Tape } from "@/components/site/Paper";
 
 const bgIcons = { degree: GraduationCap, cert: Award, experience: BriefcaseBusiness, clinic: House } as const;
 
 /** Hebrew text with Latin parts kept in their own direction (B.A., LI-CBT…). */
 function Segs({ parts }: { parts: Seg[] }) {
   const last = parts.length - 1;
+  // never leave the last word alone: the space before it (even across a Latin part) doesn't break
+  const text = (p: string, i: number) => {
+    if (i === last) return noOrphan(p).replace(/^ /, "\u00a0");
+    if (i === last - 1 && typeof parts[last] !== "string") return p.replace(/ $/, "\u00a0");
+    return p;
+  };
   return (
     <>
       {parts.map((p, i) =>
         typeof p === "string" ? (
-          <span key={i}>{i === last ? noOrphan(p) : p}</span>
+          <span key={i}>{text(p, i)}</span>
         ) : (
-          <bdi key={i} dir="ltr">
+          <bdi key={i} dir="ltr" className="whitespace-nowrap">
             {p.l}
           </bdi>
         ),
@@ -29,7 +34,11 @@ function Segs({ parts }: { parts: Seg[] }) {
   );
 }
 
-/** "בואו נכיר" – Masha's story, with her professional background. */
+/**
+ * "בואו נכיר" – clean and calm: an arched portrait beside the hello, the story
+ * in one readable column (pull quotes for the key lines), then the professional
+ * background as a light grid of cards.
+ */
 export default function AboutPage() {
   useMotion();
   useEffect(() => {
@@ -41,85 +50,76 @@ export default function AboutPage() {
       <SiteHeader home={false} />
       <main id="main" className="flex-1">
         {/* hello */}
-        <section aria-labelledby="about-title" className="bg-sage/35 pb-20 pt-32 md:pb-28 md:pt-40">
-          <div className="container grid items-center gap-14 md:grid-cols-[1.2fr_0.8fr] md:gap-16">
-            <div className="max-w-[56ch] space-y-5">
-              <h1 id="about-title" className="letters-load font-hand text-[clamp(3rem,6.5vw,5rem)] leading-none">
+        <section aria-labelledby="about-title" className="bg-background pb-16 pt-32 md:pb-24 md:pt-40">
+          <div className="container grid max-w-6xl items-center gap-12 md:grid-cols-[1.15fr_0.85fr] md:gap-20">
+            <div className="max-w-[34rem] space-y-6">
+              <h1 id="about-title" className="letters-load font-hand text-[clamp(3rem,6.5vw,5rem)] leading-none text-rose-deep">
                 <Letters text={a.title} />
               </h1>
-              <p className="reveal pt-2 text-3xl font-semibold md:text-4xl">{a.hello}</p>
-              <p className="reveal text-xl font-medium leading-relaxed md:text-2xl md:leading-relaxed">{noOrphan(a.intro)}</p>
+              <div className="reveal space-y-3">
+                <p className="text-3xl font-semibold md:text-4xl">{a.hello}</p>
+                <p className="text-pretty text-xl leading-relaxed text-foreground/80 md:text-[1.625rem] md:leading-[1.6]">{noOrphan(a.intro)}</p>
+              </div>
             </div>
-            <div className="reveal relative mx-auto w-full max-w-[19rem] md:max-w-sm">
-              <Note tilt={-2} className="bg-background p-3 pb-12">
-                <img src="/img/about.webp" alt="מאשה הארי" width={768} height={1152} className="aspect-[3/4] w-full object-cover" />
-              </Note>
-              <Tape className="-top-3 right-8 -rotate-[6deg]" />
+            <div className="reveal relative mx-auto w-full max-w-[20rem] md:max-w-[24rem]">
+              <img
+                src="/img/about.webp"
+                alt="מאשה הארי"
+                width={768}
+                height={1152}
+                className="aspect-[3/4] w-full border-[3px] border-foreground/75 object-cover object-[center_20%]"
+              />
             </div>
           </div>
         </section>
 
         {/* the story */}
-        <section aria-label="הסיפור שלי" className="bg-background py-20 md:py-28">
+        <section aria-label="הסיפור שלי" className="bg-peach/40 py-20 md:py-28">
           <div className="container">
-            <div className="mx-auto max-w-[64ch] space-y-6 text-[17px] leading-[1.85] text-foreground/85 md:text-[1.1875rem]">
+            <div className="mx-auto max-w-[62ch] space-y-6 text-[17px] leading-[1.85] text-foreground/80 md:text-[1.1875rem]">
               {a.story.map((s) =>
-                s.t === "clinic" ? (
-                  // a short clip of the clinic in Yokneam, as a taped print
-                  <div key="clinic" className="reveal relative mx-auto !my-12 w-full max-w-[17rem] md:max-w-[19rem]">
-                    <Note tilt={2} className="bg-background p-3 pb-10">
-                      <video
-                        src="/video/clinic.mp4"
-                        poster="/img/clinic-poster.webp"
-                        autoPlay
-                        muted
-                        loop
-                        playsInline
-                        preload="metadata"
-                        aria-label="הקליניקה ביקנעם"
-                        className="aspect-[9/16] w-full object-cover"
-                      />
-                    </Note>
-                    <Tape className="-top-3 left-1/2 -translate-x-1/2 rotate-[3deg]" />
-                  </div>
-                ) : s.t === "big" ? (
-                  <p key={s.text} className="reveal !my-10 font-hand text-[clamp(2.25rem,4.5vw,3.25rem)] leading-tight text-rose-deep">
+                s.t === "big" ? (
+                  <p key={s.text} className="reveal !my-12 text-center font-hand text-[clamp(2.25rem,4.5vw,3.25rem)] leading-tight text-rose-deep">
                     {noOrphan(s.text)}
                   </p>
                 ) : s.t === "note" ? (
-                  <div key={s.text} className="reveal !my-12 md:px-8">
-                    <Note tilt={-1.2} className="bg-sand px-7 pb-8 pt-11 text-xl font-semibold leading-relaxed text-foreground md:px-10 md:text-2xl md:leading-relaxed">
-                      <Pin className="left-1/2 top-3.5 -translate-x-1/2" />
-                      {noOrphan(s.text)}
-                    </Note>
-                  </div>
+                  <blockquote
+                    key={s.text}
+                    className="reveal !my-12 rounded-[1.75rem] bg-background px-7 py-8 text-center text-xl font-semibold leading-relaxed text-foreground shadow-[0_18px_40px_-30px_hsl(20_30%_20%/0.45)] md:px-12 md:py-10 md:text-2xl md:leading-relaxed"
+                  >
+                    {noOrphan(s.text)}
+                  </blockquote>
                 ) : (
                   <p key={s.text} className="reveal text-pretty">
                     {noOrphan(s.text)}
                   </p>
                 ),
               )}
-              <div className="reveal !mt-10 space-y-2 border-r-4 border-primary pr-5 text-xl font-semibold leading-relaxed text-foreground md:text-2xl">
+              <div className="reveal !mt-14 space-y-2 border-t border-foreground/10 pt-10 text-center text-xl font-semibold leading-relaxed text-foreground md:text-2xl">
                 {a.closing.map((l) => (
-                  <p key={l}>{noOrphan(l)}</p>
+                  <p key={l} className="text-balance">{noOrphan(l)}</p>
                 ))}
               </div>
             </div>
           </div>
         </section>
 
-        {/* professional background – side by side, quiet, like the opening section's credentials */}
-        <section aria-labelledby="bg-title" className="fit-content bg-sage/15 py-16 md:py-20">
+        {/* professional background */}
+        <section aria-labelledby="bg-title" className="fit-content bg-background py-20 md:py-24">
           <div className="container">
             <h2 id="bg-title" className="reveal text-center font-hand text-[clamp(2.25rem,4.5vw,3.25rem)] leading-tight">
               {a.backgroundTitle.replace(/:$/, "")}
             </h2>
-            <ul className="mx-auto mt-10 grid max-w-5xl gap-x-10 gap-y-7 sm:grid-cols-2 lg:grid-cols-3">
+            <ul className="mx-auto mt-12 grid max-w-5xl gap-5 sm:grid-cols-2 lg:grid-cols-3">
               {a.background.map((b, i) => {
                 const Icon = bgIcons[b.icon];
                 return (
-                  <li key={i} className="reveal flex items-start gap-3 text-[16px] leading-relaxed md:text-[17px]">
-                    <span className="mt-0.5 flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-background text-rose-deep shadow-sm">
+                  <li
+                    key={i}
+                    className="reveal flex items-start gap-4 rounded-[1.25rem] border border-foreground/[0.07] bg-background p-5 text-[16px] leading-relaxed md:text-[17px]"
+                    style={{ "--d": `${i * 70}ms` } as React.CSSProperties}
+                  >
+                    <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-peach/70 text-rose-deep">
                       <Icon aria-hidden className="h-[18px] w-[18px]" strokeWidth={1.7} />
                     </span>
                     <span className="pt-1.5">

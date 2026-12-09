@@ -1,42 +1,16 @@
-import { useState } from "react";
-import { Link } from "react-router-dom";
-import { CheckCircle2, Loader2 } from "lucide-react";
 import { EnvelopeIcon, FacebookIcon, GlobeIcon, InstagramIcon, MapMarkerAltIcon, PhoneAltIcon, WhatsappIcon } from "./SiteIcons";
 import { Note } from "./Paper";
-import { contact, contactSection as c, legalRoutes } from "@/content/site";
-import { submitContact, whatsappUrl } from "@/lib/contact";
+import { closing, contact, contactSection as c } from "@/content/site";
+import { noOrphan } from "@/lib/typography";
 import { Button } from "@/components/ui/button";
-import { Checkbox } from "@/components/ui/checkbox";
-import { Input } from "@/components/ui/input";
-import { Label } from "@/components/ui/label";
-import { Textarea } from "@/components/ui/textarea";
 import { SectionTitle } from "./SectionTitle";
 
-type Status = "idle" | "sending" | "sent";
-
+/**
+ * The end of the home page: the closing invitation ("מה הייתם רוצים שיראה
+ * אחרת…") with a button straight to Masha's WhatsApp, then the contact
+ * details and social links, beside her photo – in the old site's colors.
+ */
 export function ContactSection() {
-  const [status, setStatus] = useState<Status>("idle");
-
-  async function onSubmit(e: React.FormEvent<HTMLFormElement>) {
-    e.preventDefault();
-    const fd = new FormData(e.currentTarget);
-    const payload = {
-      name: String(fd.get("name") ?? "").trim(),
-      phone: String(fd.get("phone") ?? "").trim(),
-      email: String(fd.get("email") ?? "").trim(),
-      message: String(fd.get("message") ?? "").trim(),
-    };
-    // open WhatsApp right away (inside the click, so it isn't blocked as a popup)
-    window.open(whatsappUrl(payload), "_blank", "noopener");
-    setStatus("sending");
-    try {
-      await submitContact(payload);
-      setStatus("sent");
-    } catch {
-      setStatus("idle");
-    }
-  }
-
   const details = [
     { icon: GlobeIcon, label: contact.site, href: "/" },
     { icon: PhoneAltIcon, label: contact.phone, href: contact.phoneHref, ltr: true },
@@ -53,48 +27,19 @@ export function ContactSection() {
     <section id="contact" aria-labelledby="contact-title" className="relative overflow-hidden bg-tan py-20 md:py-28">
       <div className="container grid items-center gap-12 md:grid-cols-[1.2fr_0.8fr] md:gap-16">
         <div>
-          <SectionTitle id="contact-title">{c.title}</SectionTitle>
-
-          <div className="reveal mt-8">
-            {status === "sent" ? (
-              <div role="status" aria-label={c.submit} className="flex items-center justify-center py-16">
-                <CheckCircle2 className="h-14 w-14 text-sage-deep" aria-hidden />
-              </div>
-            ) : (
-              <form onSubmit={onSubmit} className="grid gap-4 sm:grid-cols-3">
-                <div className="space-y-1.5">
-                  <Label htmlFor="cf-name">{c.fields.name}</Label>
-                  <Input className="bg-background" id="cf-name" name="name" required autoComplete="name" />
-                </div>
-                <div className="space-y-1.5">
-                  <Label htmlFor="cf-phone">{c.fields.phone}</Label>
-                  <Input id="cf-phone" name="phone" type="tel" required autoComplete="tel" dir="ltr" className="bg-background text-right" />
-                </div>
-                <div className="space-y-1.5">
-                  <Label htmlFor="cf-email">{c.fields.email}</Label>
-                  <Input id="cf-email" name="email" type="email" autoComplete="email" dir="ltr" className="bg-background text-right" />
-                </div>
-                <div className="space-y-1.5 sm:col-span-3">
-                  <Label htmlFor="cf-message" className="sr-only">{c.fields.message}</Label>
-                  <Textarea id="cf-message" name="message" rows={4} className="bg-background" placeholder={c.fields.message} />
-                </div>
-                <div className="sm:col-span-3">
-                  <div className="flex items-center gap-2">
-                    <Checkbox id="cf-consent" name="consent" required />
-                    <Label htmlFor="cf-consent" className="font-normal">
-                      {c.consent}{" "}
-                      <Link to={legalRoutes.privacy} className="underline underline-offset-2 hover:text-rose-deep">
-                        {c.consentLink}
-                      </Link>
-                    </Label>
-                  </div>
-                </div>
-                <Button type="submit" size="lg" className="bg-peach text-lg text-foreground hover:bg-peach/80 sm:col-span-3" disabled={status === "sending"}>
-                  {status === "sending" && <Loader2 className="animate-spin" />}
-                  {c.submit}
-                </Button>
-              </form>
-            )}
+          <SectionTitle id="contact-title" className="text-balance text-[clamp(2.25rem,4.4vw,3.75rem)]">{closing.title}</SectionTitle>
+          <div className="reveal mt-6 space-y-1 text-[17px] leading-relaxed text-foreground/85 md:text-xl">
+            {closing.paragraphs.map((p) => (
+              <p key={p} className="text-pretty">{noOrphan(p)}</p>
+            ))}
+          </div>
+          <div className="reveal mt-8 flex flex-col items-start gap-5 sm:flex-row sm:items-center sm:gap-8">
+            <p className="font-hand text-[1.75rem] leading-snug md:text-[2rem]">{noOrphan(closing.invite)}</p>
+            <Button asChild size="lg" className="shrink-0 rounded-full bg-cream px-10 text-lg text-black hover:bg-white">
+              <a href={contact.whatsapp} target="_blank" rel="noopener noreferrer">
+                {closing.cta}
+              </a>
+            </Button>
           </div>
 
           <div className="reveal mt-8 grid gap-8 border-t-2 border-foreground/80 pt-8 sm:grid-cols-2">

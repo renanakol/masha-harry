@@ -1,6 +1,5 @@
 import { Play } from "lucide-react";
 import { cn } from "@/lib/utils";
-import { Note, Tape } from "./Paper";
 
 /**
  * Video slot. Until Masha films the video it shows her photo with a play
@@ -20,8 +19,8 @@ export function VideoPlaceholder({
 }) {
   return (
     <div className={cn("relative mx-auto w-full max-w-[18rem]", className)}>
-      <Note tilt={2} className="bg-background p-2.5">
-        <div className="relative aspect-[9/16] overflow-hidden rounded-[2px] bg-foreground/10">
+      <div className="border-[3px] border-foreground/75">
+        <div className="relative aspect-[9/16] overflow-hidden bg-foreground/10">
           {src ? (
             <video src={src} poster={poster} controls playsInline preload="none" aria-label={label} className="h-full w-full object-cover" />
           ) : (
@@ -42,8 +41,7 @@ export function VideoPlaceholder({
             </>
           )}
         </div>
-      </Note>
-      <Tape className="-top-3 left-1/2 -translate-x-1/2 rotate-[-3deg]" />
+      </div>
     </div>
   );
 }
