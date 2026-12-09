@@ -3,8 +3,7 @@ import { Link } from "react-router-dom";
 import { CheckCircle2, Loader2 } from "lucide-react";
 import { EnvelopeIcon, FacebookIcon, GlobeIcon, InstagramIcon, MapMarkerAltIcon, PhoneAltIcon, WhatsappIcon } from "./SiteIcons";
 import { Note, Tape } from "./Paper";
-import { closing, contact, contactSection as c, legalRoutes } from "@/content/site";
-import { noOrphan } from "@/lib/typography";
+import { contact, contactSection as c, legalRoutes } from "@/content/site";
 import { submitContact, whatsappUrl } from "@/lib/contact";
 import { Button } from "@/components/ui/button";
 import { Checkbox } from "@/components/ui/checkbox";
@@ -15,8 +14,7 @@ import { SectionTitle } from "./SectionTitle";
 
 type Status = "idle" | "sending" | "sent";
 
-/** `invite`: on the home page the closing invitation ("מה הייתם רוצים…") heads the form instead of "דברו איתי". */
-export function ContactSection({ invite = false }: { invite?: boolean }) {
+export function ContactSection() {
   const [status, setStatus] = useState<Status>("idle");
 
   async function onSubmit(e: React.FormEvent<HTMLFormElement>) {
@@ -52,22 +50,10 @@ export function ContactSection({ invite = false }: { invite?: boolean }) {
   ];
 
   return (
-    <section id="contact" aria-labelledby="contact-title" className="relative overflow-hidden bg-blush/15 py-20 md:py-28">
+    <section id="contact" aria-labelledby="contact-title" className="relative overflow-hidden bg-sand/70 py-20 md:py-28">
       <div className="container grid items-center gap-12 md:grid-cols-[1.2fr_0.8fr] md:gap-16">
         <div>
-          {invite ? (
-            <>
-              <SectionTitle id="contact-title" className="text-balance text-[clamp(2.25rem,4.4vw,3.5rem)]">{closing.title}</SectionTitle>
-              <div className="reveal mt-5 space-y-1.5 text-[17px] leading-relaxed text-foreground/80 md:text-lg">
-                {closing.paragraphs.map((p) => (
-                  <p key={p} className="text-pretty">{noOrphan(p)}</p>
-                ))}
-              </div>
-              <p className="reveal mt-5 font-hand text-[1.75rem] leading-snug text-primary md:text-[2rem]">{noOrphan(closing.invite)}</p>
-            </>
-          ) : (
-            <SectionTitle id="contact-title">{c.title}</SectionTitle>
-          )}
+          <SectionTitle id="contact-title">{c.title}</SectionTitle>
 
           <div className="reveal mt-8 rounded-[2rem] bg-background p-6 shadow-xl md:p-8">
             {status === "sent" ? (

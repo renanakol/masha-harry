@@ -2,15 +2,17 @@ import { Compass, Fingerprint, HeartHandshake, Sprout } from "lucide-react";
 import { principles } from "@/content/site";
 import { noOrphan } from "@/lib/typography";
 import { SectionTitle } from "./SectionTitle";
+import { Note, Tape } from "./Paper";
 
 const icons = { heart: HeartHandshake, compass: Compass, sprout: Sprout, fingerprint: Fingerprint } as const;
-// the palette: blush, sage, dusty rose
-const tones = ["bg-blush", "bg-sage", "bg-rose", "bg-sage"];
+// brand-book colors, one per principle
+const tones = ["bg-blush", "bg-sage", "bg-rose", "bg-sage-deep"];
+const tilts = [-1.2, 1, -0.8, 1.3];
 
-/** "ארבעה עקרונות" – four calm cards, each with its own line icon. */
+/** "ארבעה עקרונות" – four paper cards, each with its own icon. */
 export function PrinciplesSection() {
   return (
-    <section id="principles" aria-labelledby="principles-title" className="fit-content bg-sage/15 py-16 md:py-20">
+    <section id="principles" aria-labelledby="principles-title" className="fit-content bg-sage/35 py-16 md:py-20">
       <div className="container">
         <SectionTitle id="principles-title" className="mx-auto max-w-3xl text-center">
           {principles.title}
@@ -20,13 +22,14 @@ export function PrinciplesSection() {
             const Icon = icons[it.icon];
             return (
               <li key={it.title} className="reveal">
-                <div className="h-full rounded-[1.5rem] bg-background px-6 pb-8 pt-8 shadow-[0_14px_34px_-22px_hsl(20_30%_20%/0.3)]">
+                <Note tilt={tilts[i]} className="h-full bg-background px-6 pb-8 pt-10">
+                  <Tape className="-top-3.5 right-1/2 h-6 w-20 translate-x-1/2 rotate-[-4deg] md:h-7 md:w-24" />
                   <span className={`flex h-14 w-14 items-center justify-center rounded-full text-white ${tones[i]}`}>
                     <Icon aria-hidden className="h-7 w-7" strokeWidth={1.6} />
                   </span>
                   <h3 className="mt-5 text-xl font-semibold leading-snug">{noOrphan(it.title)}</h3>
                   <p className="mt-3 leading-relaxed text-foreground/80">{noOrphan(it.text)}</p>
-                </div>
+                </Note>
               </li>
             );
           })}

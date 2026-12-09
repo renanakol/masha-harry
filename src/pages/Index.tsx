@@ -1,9 +1,10 @@
 import { SiteHeader } from "@/components/site/SiteHeader";
 import { Hero } from "@/components/site/Hero";
-import { VoicesSection } from "@/components/site/VoicesSection";
+import { IntroSection } from "@/components/site/IntroSection";
 import { CredoSection } from "@/components/site/CredoSection";
 import { DoorsSection } from "@/components/site/DoorsSection";
-import { MoreAboutSection } from "@/components/site/MoreAboutSection";
+import { PrinciplesSection } from "@/components/site/PrinciplesSection";
+import { ClosingSection } from "@/components/site/ClosingSection";
 import { ContactSection } from "@/components/site/ContactSection";
 import { SiteFooter } from "@/components/site/SiteFooter";
 import { CookieBanner } from "@/components/site/CookieBanner";
@@ -19,11 +20,12 @@ export default function Index() {
       <SiteHeader />
       <main id="main">
         <Hero />
-        <VoicesSection />
+        <IntroSection />
         <CredoSection />
         <DoorsSection />
-        <MoreAboutSection />
-        <ContactSection invite />
+        <PrinciplesSection />
+        <ClosingSection />
+        <ContactSection />
       </main>
       <SiteFooter />
       <CookieBanner />

@@ -3,7 +3,6 @@ import { coachingPage, therapyPage, type DoorKey } from "@/content/site";
 import { useMotion } from "@/hooks/use-motion";
 import { SiteHeader } from "@/components/site/SiteHeader";
 import { SiteFooter } from "@/components/site/SiteFooter";
-import { ContactSection } from "@/components/site/ContactSection";
 import { CookieBanner } from "@/components/site/CookieBanner";
 import { TherapySections } from "@/components/site/service/TherapySections";
 import { CoachingSections } from "@/components/site/service/CoachingSections";
@@ -18,10 +17,9 @@ export default function ServicePage({ service }: { service: DoorKey }) {
 
   return (
     <div className="flex min-h-[100dvh] flex-col">
-      <SiteHeader home={false} localIds={["contact"]} />
+      <SiteHeader home={false} />
       <main id="main" className="flex-1">
         {service === "therapy" ? <TherapySections /> : <CoachingSections />}
-        <ContactSection />
       </main>
       <SiteFooter />
       <CookieBanner />

@@ -5,7 +5,6 @@ import { noOrphan } from "@/lib/typography";
 import { useMotion } from "@/hooks/use-motion";
 import { SiteHeader } from "@/components/site/SiteHeader";
 import { SiteFooter } from "@/components/site/SiteFooter";
-import { ContactSection } from "@/components/site/ContactSection";
 import { CookieBanner } from "@/components/site/CookieBanner";
 import { Letters } from "@/components/site/Letters";
 import { Note, Pin, Tape } from "@/components/site/Paper";
@@ -39,7 +38,7 @@ export default function AboutPage() {
 
   return (
     <div className="flex min-h-[100dvh] flex-col">
-      <SiteHeader home={false} localIds={["contact"]} />
+      <SiteHeader home={false} />
       <main id="main" className="flex-1">
         {/* hello */}
         <section aria-labelledby="about-title" className="bg-sage/35 pb-20 pt-32 md:pb-28 md:pt-40">
@@ -132,8 +131,6 @@ export default function AboutPage() {
             </ul>
           </div>
         </section>
-
-        <ContactSection />
       </main>
       <SiteFooter />
       <CookieBanner />

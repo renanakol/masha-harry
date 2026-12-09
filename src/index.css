@@ -19,13 +19,13 @@
     --rose: 12 44% 73%;
     --sage: 97 18% 66%;
     --sage-deep: 98 8% 41%;
-    --sand: 8 70% 93%; /* was the brand brown (26 37% 77%) – softened to a rosy paper at the client's request */
+    --sand: 12 70% 90%; /* was the brand brown (26 37% 77%) – softened to a rosy paper at the client's request */
 
     --background: 0 0% 100%;
     --foreground: 20 12% 18%;
     --card: 0 0% 100%;
     --card-foreground: 20 12% 18%;
-    --primary: 12 38% 60%; /* dusty rose from the palette (was a loud coral) */
+    --primary: 7 70% 62%;
     --primary-foreground: 0 0% 100%;
     --secondary: 21 85% 92%;
     --secondary-foreground: 20 12% 18%;
@@ -35,7 +35,7 @@
     --accent-foreground: 98 15% 18%;
     --border: 22 35% 86%;
     --input: 22 35% 82%;
-    --ring: 12 38% 60%;
+    --ring: 7 70% 62%;
     --radius: 1rem;
   }
 
@@ -109,18 +109,4 @@
     justify-content: center;
   }
   main > section > * { width: 100%; }
-}
-
-/* running testimonials (VoicesSection) */
-.voices {
-  -webkit-mask-image: linear-gradient(to bottom, transparent, #000 12%, #000 88%, transparent);
-  mask-image: linear-gradient(to bottom, transparent, #000 12%, #000 88%, transparent);
-}
-.voices-track { animation: voices-up 60s linear infinite; }
-.voices:hover .voices-track, .voices:focus-within .voices-track { animation-play-state: paused; }
-@keyframes voices-up { to { transform: translateY(calc(-100% - 1.25rem)); } }
-@media (prefers-reduced-motion: reduce) {
-  .voices { overflow-y: auto; }
-  .voices-track { animation: none; }
-  .voices-track[aria-hidden] { display: none; }
 }

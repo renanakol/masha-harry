@@ -1,81 +1,122 @@
-import { BriefcaseBusiness, GraduationCap } from "lucide-react";
-import { brand, hero } from "@/content/site";
 import { noOrphan } from "@/lib/typography";
+import { useCallback, useEffect, useState } from "react";
+import { ChevronLeft, ChevronRight } from "lucide-react";
+import { brand, testimonials } from "@/content/site";
+import { cn } from "@/lib/utils";
 import { Letters } from "./Letters";
 
-const credentialIcons = { degree: GraduationCap, experience: BriefcaseBusiness } as const;
-
 /**
- * First screen: Masha's garden photo with the opening message on the light side –
- * name, what she does (incl. which therapy), "לא צריך לפתור הכל…" and the credentials.
- * Phones: the photo on top, the text under it.
+ * Hero – original garden photo; big brand title on the right with the
+ * testimonials carousel (white box, name and dots) below it.
  */
 export function Hero() {
-  const [t1, latin, t2] = brand.taglineParts;
-  return (
-    <section id="top" aria-labelledby="brand-title" className="relative isolate overflow-hidden md:flex md:min-h-[100dvh] md:items-center">
-      <div className="relative h-[52svh] min-h-[300px] md:absolute md:inset-0 md:-z-10 md:h-auto">
-        <img
-          src="/img/hero.webp"
-          alt="מאשה הארי"
-          width={964}
-          height={768}
-          fetchPriority="high"
-          className="h-full w-full object-cover object-[22%_center] md:object-[left_center]"
-        />
-        {/* soft fade into the page */}
-        <div aria-hidden className="absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t from-background to-transparent md:hidden" />
-        <div aria-hidden className="absolute inset-y-0 right-0 hidden w-[55%] bg-gradient-to-l from-background via-background/85 to-transparent md:block" />
-      </div>
+  const [i, setI] = useState(0);
+  const [paused, setPaused] = useState(false);
+  const n = testimonials.length;
+  const go = useCallback((d: number) => setI((v) => (v + d + n) % n), [n]);
 
-      <div className="container -mt-10 pb-16 md:mt-0 md:py-28">
-        <div className="max-w-[36rem] md:mr-0 md:w-[50%] lg:w-[46%]">
-          <h1 id="brand-title" className="animate-fade-up">
-            <span className="letters-load block font-hand text-[clamp(3.25rem,6.5vw,5.5rem)] leading-none text-foreground">
+  useEffect(() => {
+    if (paused || window.matchMedia("(prefers-reduced-motion: reduce)").matches)
+      return;
+    const t = window.setInterval(() => go(1), 6000);
+    return () => window.clearInterval(t);
+  }, [paused, go]);
+
+  return (
+    <section
+      id="top"
+      aria-labelledby="brand-title"
+      className="relative isolate flex min-h-[100dvh] items-end overflow-hidden md:items-center"
+    >
+      <img
+        src="/img/hero.webp"
+        alt=""
+        aria-hidden
+        width={964}
+        height={768}
+        fetchPriority="high"
+        className="absolute inset-0 -z-10 h-full w-full object-cover object-[30%_center] md:object-center"
+      />
+      {/* light veil so the quote stays readable on small screens */}
+      <div
+        aria-hidden
+        className="absolute inset-0 -z-10 bg-gradient-to-t from-background/70 via-transparent to-transparent md:hidden"
+      />
+
+      <div className="container flex justify-start pb-10 pt-24 md:pb-0 md:pt-24">
+        <div className="w-full md:w-[46%] lg:w-[40%]">
+          <h1
+            id="brand-title"
+            className="mb-8 animate-fade-up text-center md:mb-10 md:[@media(max-height:780px)]:mb-5"
+          >
+            <span className="letters-load block font-hand text-[clamp(3.5rem,7vw,6rem)] leading-none md:[@media(max-height:780px)]:text-[4.25rem] text-foreground">
               <Letters text={brand.name} />
             </span>
-            <span className="mt-3 block text-[clamp(1.0625rem,1.6vw,1.375rem)] font-medium tracking-[0.03em] text-sage-deep">
-              {t1} <bdi dir="ltr">{latin}</bdi> {t2}
+            <span className="mt-3 block text-[clamp(1.125rem,1.8vw,1.5rem)] font-medium tracking-[0.04em] text-sage-deep">
+              {brand.tagline}
             </span>
           </h1>
-
-          <div className="mt-8 space-y-4 text-[17px] leading-relaxed md:mt-10 md:text-lg">
-            <h2 className="animate-fade-up text-balance text-[clamp(1.75rem,3vw,2.5rem)] font-semibold leading-tight [animation-delay:150ms]">
-              {noOrphan(hero.title)}
-            </h2>
-            <p className="animate-fade-up text-pretty text-foreground/85 [animation-delay:250ms]">{noOrphan(hero.lead)}</p>
-            <p className="animate-fade-up text-foreground/85 [animation-delay:320ms]">
-              {hero.steps.map((s) => (
-                <span key={s} className="block">
-                  {noOrphan(s)}
-                </span>
-              ))}
-            </p>
-            <p className="animate-fade-up border-r-[3px] border-primary/70 pr-4 font-semibold [animation-delay:400ms]">{noOrphan(hero.note)}</p>
-          </div>
-
-          {/* credentials: present but quiet */}
-          <ul
-            aria-label="השכלה וניסיון"
-            className="mt-8 flex animate-fade-up flex-wrap items-center gap-x-6 gap-y-2.5 border-t border-foreground/10 pt-5 text-[13px] text-muted-foreground [animation-delay:480ms] md:text-sm"
+          <div
+            className="relative w-full"
+            onMouseEnter={() => setPaused(true)}
+            onMouseLeave={() => setPaused(false)}
+            aria-roledescription="carousel"
           >
-            {hero.credentials.map(({ icon, latin: l, label }) => {
-              const Icon = credentialIcons[icon];
-              return (
-                <li key={label} className="flex items-center gap-2">
-                  <Icon aria-hidden className="h-4 w-4 shrink-0 text-sage-deep/80" strokeWidth={1.6} />
-                  <span>
-                    {l && (
-                      <>
-                        <bdi dir="ltr">{l}</bdi>{" "}
-                      </>
-                    )}
-                    {noOrphan(label)}
-                  </span>
-                </li>
-              );
-            })}
-          </ul>
+            <button
+              type="button"
+              onClick={() => go(-1)}
+              aria-label="ההמלצה הקודמת"
+              className="absolute -right-2 top-1/2 z-10 hidden -translate-y-1/2 translate-x-full rounded-full p-2 text-foreground/40 transition-colors hover:text-foreground md:block"
+            >
+              <ChevronRight className="h-6 w-6" />
+            </button>
+            <button
+              type="button"
+              onClick={() => go(1)}
+              aria-label="ההמלצה הבאה"
+              className="absolute -left-2 top-1/2 z-10 hidden -translate-x-full -translate-y-1/2 rounded-full p-2 text-foreground/40 transition-colors hover:text-foreground md:block"
+            >
+              <ChevronLeft className="h-6 w-6" />
+            </button>
+
+            <div className="grid">
+              {testimonials.map((t, idx) => (
+                <figure
+                  key={t.name}
+                  aria-hidden={idx !== i}
+                  className={cn(
+                    "col-start-1 row-start-1 transition-opacity duration-700",
+                    idx === i ? "opacity-100" : "pointer-events-none opacity-0",
+                  )}
+                >
+                  <blockquote className="rounded-sm bg-background/90 px-6 py-6 text-center text-[clamp(1.25rem,2.1vw,1.875rem)] italic leading-[1.5] text-foreground shadow-sm backdrop-blur-sm md:px-8 md:[@media(max-height:780px)]:py-4 md:[@media(max-height:780px)]:text-[1.375rem]">
+                    "{noOrphan(t.quote)}"
+                  </blockquote>
+                  <figcaption className="mt-6 md:[@media(max-height:780px)]:mt-3 text-center text-lg font-semibold text-foreground">
+                    {t.name}
+                  </figcaption>
+                </figure>
+              ))}
+            </div>
+
+            <div className="mt-6 flex justify-center gap-2">
+              {testimonials.map((t, idx) => (
+                <button
+                  key={t.name}
+                  type="button"
+                  onClick={() => setI(idx)}
+                  aria-label={`המלצה ${idx + 1}`}
+                  aria-current={idx === i}
+                  className={cn(
+                    "h-2 w-2 rounded-full transition-colors",
+                    idx === i
+                      ? "bg-foreground"
+                      : "bg-foreground/25 hover:bg-foreground/50",
+                  )}
+                />
+              ))}
+            </div>
+          </div>
         </div>
       </div>
     </section>
