@@ -1,9 +1,13 @@
 // Checks that no paragraph ends with a single word alone on its last line (4 screen widths).
 const { chromium } = require('playwright');
 (async()=>{const b=await chromium.launch();
+for (const route of ['', 'טיפול', 'אימון מנטלי', 'בואו נכיר'])
 for (const w of [390,768,1024,1440]) {
   const p=await b.newPage({viewport:{width:w,height:900}});
   await p.goto('file:///home/user/masha-harry/dist-preview/masharry-preview.html');
+  if(route){await p.waitForTimeout(300);await p.evaluate((l)=>{[...document.querySelectorAll('a')].find(a=>a.textContent.trim()===l)?.click()},route);await p.waitForTimeout(600);
+    // open every accordion so its text is checked too
+    await p.evaluate(()=>document.querySelectorAll('main [data-state=closed] > button, main button[data-state=closed]').forEach(b=>b.click()));await p.waitForTimeout(500);}
   await p.evaluate(()=>{document.querySelectorAll('.reveal').forEach(e=>e.classList.add('is-visible'));});
   await p.waitForTimeout(1200);
   const bad = await p.evaluate(()=>{
@@ -37,6 +41,6 @@ for (const w of [390,768,1024,1440]) {
       if(onLast.length===1 && !/ /.test(onLast[0].t)) out.push(onLast[0].t+'  <=  '+el.textContent.trim().slice(0,60));
     }
     return out;});
-  console.log(w, bad.length? bad : 'OK');
+  console.log(route||'בית', w, bad.length? bad : 'OK');
 }
 await b.close();})();
