@@ -113,3 +113,17 @@
   }
   main > section > * { width: 100%; }
 }
+
+/* running testimonials (VoicesSection) */
+.voices {
+  -webkit-mask-image: linear-gradient(to bottom, transparent, #000 12%, #000 88%, transparent);
+  mask-image: linear-gradient(to bottom, transparent, #000 12%, #000 88%, transparent);
+}
+.voices-track { animation: voices-up 90s linear infinite; }
+.voices:hover .voices-track, .voices:focus-within .voices-track { animation-play-state: paused; }
+@keyframes voices-up { to { transform: translateY(calc(-100% - 1.25rem)); } }
+@media (prefers-reduced-motion: reduce) {
+  .voices { overflow-y: auto; }
+  .voices-track { animation: none; }
+  .voices-track[aria-hidden] { display: none; }
+}

@@ -4,11 +4,10 @@ import { FlameIcon } from "./SiteIcons";
 import { howIWork } from "@/content/site";
 import { noOrphan } from "@/lib/typography";
 import { SectionTitle } from "./SectionTitle";
-import { Note, Pin, Tape } from "./Paper";
 
 /**
  * "איך אני עובדת – שני מומחים בחדר אחד": the two experts as two paper notes
- * (what I bring + what you bring), then the rest of the text as an accordion with flames.
+ * (what I bring + what you bring) as one card, then the rest of the text as an accordion with flames.
  */
 const flameColors = ["text-rose-deep"];
 
@@ -29,26 +28,20 @@ export function HowIWorkSection({ page = false }: { page?: boolean }) {
           <p className="reveal mt-2 text-xl font-medium text-sage-deep md:text-2xl">{howIWork.subtitle}</p>
         </div>
 
-        {/* the two experts */}
-        <div className="relative mx-auto mt-14 grid max-w-4xl items-center gap-10 md:grid-cols-2 md:gap-16">
-          <div className="reveal">
-            <Note tilt={-1.5} className="bg-sand px-7 pb-8 pt-11 text-lg font-medium leading-relaxed md:text-xl">
-              <Pin className="left-1/2 top-3.5 -translate-x-1/2" />
-              {noOrphan(howIWork.me)}
-            </Note>
-          </div>
+        {/* the two experts: one card, two equal halves joined by a "+" */}
+        <div className="reveal relative mx-auto mt-14 grid max-w-4xl overflow-hidden rounded-[2rem] shadow-[0_18px_44px_-28px_hsl(20_30%_20%/0.45)] md:grid-cols-2">
+          <p className="flex items-center justify-center bg-blush/25 px-8 py-10 text-center text-lg font-medium leading-relaxed md:px-12 md:py-14 md:text-xl">
+            {noOrphan(howIWork.me)}
+          </p>
+          <p className="flex items-center justify-center bg-sage/25 px-8 py-10 text-center text-lg font-semibold leading-relaxed md:px-12 md:py-14 md:text-xl">
+            {noOrphan(howIWork.you)}
+          </p>
           <span
             aria-hidden
-            className="mx-auto -my-4 flex h-11 w-11 items-center justify-center rounded-full bg-primary text-primary-foreground shadow-md md:absolute md:left-1/2 md:top-1/2 md:z-20 md:m-0 md:-translate-x-1/2 md:-translate-y-1/2"
+            className="absolute left-1/2 top-1/2 z-10 flex h-12 w-12 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full bg-background text-rose-deep shadow-md ring-4 ring-background/60"
           >
-            <Plus className="h-5 w-5" strokeWidth={2.5} />
+            <Plus className="h-6 w-6" strokeWidth={2.5} />
           </span>
-          <div className="reveal">
-            <Note tilt={1.5} className="bg-background px-7 pb-9 pt-11 text-lg font-semibold leading-relaxed md:text-xl">
-              <Tape className="-top-4 right-1/2 translate-x-1/2 rotate-[3deg]" />
-              {noOrphan(howIWork.you)}
-            </Note>
-          </div>
         </div>
 
         <Accordion type="single" collapsible defaultValue="p0" className="reveal mx-auto mt-16 max-w-3xl">

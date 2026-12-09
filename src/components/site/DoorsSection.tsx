@@ -7,7 +7,6 @@ import { Button } from "@/components/ui/button";
 import { SectionTitle } from "./SectionTitle";
 import { Door } from "./Door";
 import { Note, Pin } from "./Paper";
-import { VideoPlaceholder } from "./VideoPlaceholder";
 
 /**
  * "שתי דלתות. אותה מטרה" – two doors (therapy / coaching). Each door has a sign
@@ -88,7 +87,7 @@ export function DoorsSection() {
     {/* "מתלבטים בין טיפול לאימון?" – its own white band under the doors */}
     <section id="undecided" aria-label={undecided.title} className="bg-background py-20 md:py-28">
       <div className="container">
-        <div className="mx-auto grid max-w-5xl items-center gap-12 md:grid-cols-[1.35fr_0.65fr] md:gap-12 lg:gap-16">
+        <div className="mx-auto max-w-3xl">
           <div className="reveal">
           <Note tilt={-0.8} className="bg-peach/60 px-6 pb-9 pt-12 md:px-12 md:pb-11 md:pt-14">
             <Pin className="left-1/2 top-4 -translate-x-1/2" />
@@ -109,8 +108,6 @@ export function DoorsSection() {
             </div>
           </Note>
           </div>
-          {/* video Masha will film – a photo + play button until then */}
-          <VideoPlaceholder label="סרטון: מתלבטים בין טיפול לאימון?" className="reveal" />
         </div>
       </div>
     </section>
