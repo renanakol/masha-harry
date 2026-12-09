@@ -29,7 +29,7 @@ export function VoicesSection() {
   }, [paused, go]);
 
   return (
-    <section id="voices" aria-label="סרטון והמלצות" className="bg-cream py-20 md:py-24">
+    <section id="voices" aria-label="סרטון והמלצות" className="bg-peach/60 py-20 md:py-24">
       <div className="container grid max-w-6xl items-center gap-12 md:grid-cols-[0.8fr_1.2fr] md:gap-16">
         {/* Masha's video – pass src="/video/…mp4" when it's ready */}
         <VideoPlaceholder label="סרטון של מאשה" className="reveal max-w-[17rem] md:max-w-[19rem]" />
