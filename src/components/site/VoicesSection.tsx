@@ -46,12 +46,15 @@ export function VoicesSection() {
           <p className="reveal text-pretty text-lg leading-relaxed text-foreground/80 md:text-xl md:leading-relaxed">
             <Hello />
           </p>
-          <Button asChild className="reveal !mt-5 gap-2 rounded-full px-6">
-            <Link to={aboutRoute}>
-              {aboutPage.title}
-              <ArrowLeft aria-hidden className="h-4 w-4" />
-            </Link>
-          </Button>
+          {/* on the left, at the end of the hello */}
+          <div className="reveal !mt-4 flex justify-end">
+            <Button asChild className="gap-2 rounded-full px-6">
+              <Link to={aboutRoute}>
+                {aboutPage.title}
+                <ArrowLeft aria-hidden className="h-4 w-4" />
+              </Link>
+            </Button>
+          </div>
         </div>
 
         <div
