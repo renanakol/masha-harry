@@ -21,7 +21,7 @@ export function ClosingSection() {
           </div>
           <div className="reveal flex flex-col items-center gap-4 text-center md:max-w-[22rem]">
             <p className="font-hand text-[1.75rem] leading-snug text-foreground md:text-[2.125rem]">{noOrphan(closing.invite)}</p>
-            <Button asChild size="lg" className="w-full bg-sage px-10 text-lg text-white hover:bg-sage/85">
+            <Button asChild size="lg" className="w-full bg-cream px-10 text-lg text-black hover:bg-white">
               <a href="#contact">{closing.cta}</a>
             </Button>
           </div>

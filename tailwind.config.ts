@@ -30,6 +30,7 @@ export default {
         sage: { DEFAULT: "hsl(var(--sage))", deep: "hsl(var(--sage-deep))" },
         sand: "hsl(var(--sand))",
         cream: "hsl(var(--cream))",
+        tan: "hsl(var(--tan))",
         "rose-deep": "hsl(var(--rose-deep))",
       },
       borderRadius: {
