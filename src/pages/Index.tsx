@@ -23,8 +23,8 @@ export default function Index() {
         <VoicesSection />
         <CredoSection />
         <DoorsSection />
-        <MoreAboutSection />
         <PrinciplesSection />
+        <MoreAboutSection />
         <ContactSection />
       </main>
       <SiteFooter />
