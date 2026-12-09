@@ -7,6 +7,7 @@ import { SiteHeader } from "@/components/site/SiteHeader";
 import { SiteFooter } from "@/components/site/SiteFooter";
 import { CookieBanner } from "@/components/site/CookieBanner";
 import { Letters } from "@/components/site/Letters";
+import { Hello } from "@/components/site/Hello";
 
 const bgIcons = { degree: GraduationCap, cert: Award, experience: BriefcaseBusiness, clinic: House } as const;
 
@@ -57,8 +58,9 @@ export default function AboutPage() {
                 <Letters text={a.title} />
               </h1>
               <div className="reveal space-y-3">
-                <p className="text-3xl font-semibold md:text-4xl">{a.hello}</p>
-                <p className="text-pretty text-xl leading-relaxed text-foreground/80 md:text-[1.625rem] md:leading-[1.6]">{noOrphan(a.intro)}</p>
+                <p className="text-pretty text-xl leading-relaxed text-foreground/80 md:text-[1.625rem] md:leading-[1.6]">
+                  <Hello />
+                </p>
               </div>
             </div>
             <div className="reveal relative mx-auto w-full max-w-[20rem] md:max-w-[24rem]">

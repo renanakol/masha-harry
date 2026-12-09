@@ -1,5 +1,8 @@
 import { Compass, Fingerprint, HeartHandshake, Sprout } from "lucide-react";
-import { principles } from "@/content/site";
+import { ArrowLeft } from "lucide-react";
+import { Link } from "react-router-dom";
+import { howIWork, howRoute, principles } from "@/content/site";
+import { Button } from "@/components/ui/button";
 import { noOrphan } from "@/lib/typography";
 import { SectionTitle } from "./SectionTitle";
 import { Note, Tape } from "./Paper";
@@ -34,6 +37,15 @@ export function PrinciplesSection() {
             );
           })}
         </ul>
+        {/* on to the full "איך אני עובדת" page */}
+        <div className="reveal mt-12 flex justify-center">
+          <Button asChild size="lg" className="gap-2 rounded-full px-8 text-lg">
+            <Link to={howRoute}>
+              {howIWork.title}
+              <ArrowLeft aria-hidden className="h-4 w-4" />
+            </Link>
+          </Button>
+        </div>
       </div>
     </section>
   );

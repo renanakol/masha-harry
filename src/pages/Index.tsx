@@ -3,7 +3,6 @@ import { Hero } from "@/components/site/Hero";
 import { VoicesSection } from "@/components/site/VoicesSection";
 import { CredoSection } from "@/components/site/CredoSection";
 import { DoorsSection } from "@/components/site/DoorsSection";
-import { MoreAboutSection } from "@/components/site/MoreAboutSection";
 import { PrinciplesSection } from "@/components/site/PrinciplesSection";
 import { ContactSection } from "@/components/site/ContactSection";
 import { SiteFooter } from "@/components/site/SiteFooter";
@@ -24,7 +23,6 @@ export default function Index() {
         <CredoSection />
         <DoorsSection />
         <PrinciplesSection />
-        <MoreAboutSection />
         <ContactSection />
       </main>
       <SiteFooter />

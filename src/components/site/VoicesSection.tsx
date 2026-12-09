@@ -5,6 +5,7 @@ import { ArrowLeft } from "lucide-react";
 import { aboutPage, aboutRoute, testimonials as general, therapyPage } from "@/content/site";
 import { Button } from "@/components/ui/button";
 import { SectionTitle } from "./SectionTitle";
+import { Hello } from "./Hello";
 import { noOrphan } from "@/lib/typography";
 import { cn } from "@/lib/utils";
 import { VideoPlaceholder } from "./VideoPlaceholder";
@@ -42,8 +43,9 @@ export function VoicesSection() {
         {/* a short "בואו נכיר", leading to the full page */}
         <div className="space-y-3">
           <SectionTitle id="about-teaser-title" className="text-rose-deep">{aboutPage.title}</SectionTitle>
-          <p className="reveal text-2xl font-semibold md:text-3xl">{aboutPage.hello}</p>
-          <p className="reveal text-pretty text-lg leading-relaxed text-foreground/80 md:text-xl md:leading-relaxed">{noOrphan(aboutPage.intro)}</p>
+          <p className="reveal text-pretty text-lg leading-relaxed text-foreground/80 md:text-xl md:leading-relaxed">
+            <Hello />
+          </p>
           <Button asChild className="reveal !mt-5 gap-2 rounded-full px-6">
             <Link to={aboutRoute}>
               {aboutPage.title}
