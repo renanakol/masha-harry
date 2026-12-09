@@ -6,13 +6,13 @@ import { Note, Tape } from "./Paper";
 
 const icons = { heart: HeartHandshake, compass: Compass, sprout: Sprout, fingerprint: Fingerprint } as const;
 // brand-book colors, one per principle
-const tones = ["bg-blush", "bg-sage", "bg-rose", "bg-sage-deep"];
+const tones = ["bg-blush", "bg-sage", "bg-rose", "bg-sage"];
 const tilts = [-1.2, 1, -0.8, 1.3];
 
 /** "ארבעה עקרונות" – four paper cards, each with its own icon. */
 export function PrinciplesSection() {
   return (
-    <section id="principles" aria-labelledby="principles-title" className="fit-content bg-sage/35 py-16 md:py-20">
+    <section id="principles" aria-labelledby="principles-title" className="fit-content bg-cream py-16 md:py-20">
       <div className="container">
         <SectionTitle id="principles-title" className="mx-auto max-w-3xl text-center">
           {principles.title}

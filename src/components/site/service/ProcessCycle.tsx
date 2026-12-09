@@ -84,7 +84,7 @@ export function ProcessCycle({ steps }: { steps: readonly Step[] }) {
               >
                 {i + 1}
               </span>
-              <span className={cn("rounded-full bg-background/90 px-3 py-1 text-[0.95rem] font-semibold leading-snug shadow-sm", on && "text-primary")}>
+              <span className={cn("rounded-full bg-background/90 px-3 py-1 text-[0.95rem] font-semibold leading-snug shadow-sm", on && "text-rose-deep")}>
                 {s.title}
               </span>
             </button>
@@ -93,7 +93,7 @@ export function ProcessCycle({ steps }: { steps: readonly Step[] }) {
 
         <div id="cycle-detail" aria-live="polite" className="absolute left-1/2 top-1/2 w-[46%] -translate-x-1/2 -translate-y-1/2 text-center">
           <p key={active} className="animate-fade-up">
-            <span className="mx-auto flex h-12 w-12 items-center justify-center rounded-full bg-primary/10 text-2xl font-bold text-primary">{active + 1}</span>
+            <span className="mx-auto flex h-12 w-12 items-center justify-center rounded-full bg-primary/10 text-2xl font-bold text-rose-deep">{active + 1}</span>
             <span className="mt-2 block text-xl font-semibold">{steps[active].title}</span>
             <span className="mt-3 block text-pretty text-[1.0625rem] leading-relaxed text-foreground/80">{noOrphan(steps[active].text)}</span>
           </p>

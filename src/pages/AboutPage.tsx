@@ -83,7 +83,7 @@ export default function AboutPage() {
                     <Tape className="-top-3 left-1/2 -translate-x-1/2 rotate-[3deg]" />
                   </div>
                 ) : s.t === "big" ? (
-                  <p key={s.text} className="reveal !my-10 font-hand text-[clamp(2.25rem,4.5vw,3.25rem)] leading-tight text-primary">
+                  <p key={s.text} className="reveal !my-10 font-hand text-[clamp(2.25rem,4.5vw,3.25rem)] leading-tight text-rose-deep">
                     {noOrphan(s.text)}
                   </p>
                 ) : s.t === "note" ? (
@@ -119,7 +119,7 @@ export default function AboutPage() {
                 const Icon = bgIcons[b.icon];
                 return (
                   <li key={i} className="reveal flex items-start gap-3 text-[16px] leading-relaxed md:text-[17px]">
-                    <span className="mt-0.5 flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-background text-primary shadow-sm">
+                    <span className="mt-0.5 flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-background text-rose-deep shadow-sm">
                       <Icon aria-hidden className="h-[18px] w-[18px]" strokeWidth={1.7} />
                     </span>
                     <span className="pt-1.5">

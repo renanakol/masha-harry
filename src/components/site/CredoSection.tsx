@@ -15,7 +15,7 @@ export function CredoSection() {
       <div className="container grid gap-10 md:grid-cols-[0.95fr_1.05fr] md:grid-rows-[auto_auto] md:gap-x-16 md:gap-y-12 lg:gap-x-24">
         {/* right: title, opening and the question */}
         <div className="space-y-6 md:col-start-1 md:row-start-1 md:self-end">
-          <SectionTitle id="credo-title" className="text-primary">
+          <SectionTitle id="credo-title" className="text-rose-deep">
             {credo.title}
           </SectionTitle>
           <p className="reveal text-lg leading-relaxed text-foreground/80 md:text-xl">{noOrphan(credo.opening)}</p>
@@ -35,7 +35,7 @@ export function CredoSection() {
 
           <p className="reveal !my-9 text-[clamp(1.5rem,2.4vw,2rem)] leading-tight">
             <span className="font-semibold text-foreground">{credo.highlight.ask}</span>{" "}
-            <span className="font-hand text-[1.5em] text-primary">{noOrphan(credo.highlight.answer)}</span>
+            <span className="font-hand text-[1.5em] text-rose-deep">{noOrphan(credo.highlight.answer)}</span>
           </p>
 
           <p className="reveal text-pretty">

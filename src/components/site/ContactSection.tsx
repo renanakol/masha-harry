@@ -83,7 +83,7 @@ export function ContactSection() {
                     <Checkbox id="cf-consent" name="consent" required />
                     <Label htmlFor="cf-consent" className="font-normal">
                       {c.consent}{" "}
-                      <Link to={legalRoutes.privacy} className="underline underline-offset-2 hover:text-primary">
+                      <Link to={legalRoutes.privacy} className="underline underline-offset-2 hover:text-rose-deep">
                         {c.consentLink}
                       </Link>
                     </Label>
@@ -101,9 +101,9 @@ export function ContactSection() {
             <ul className="space-y-3 text-[16px]">
               {details.map(({ icon: Icon, label, href, ltr }) => (
                 <li key={label} className="flex items-center gap-3">
-                  <Icon className="h-4 w-4 shrink-0 text-primary" />
+                  <Icon className="h-4 w-4 shrink-0 text-rose-deep" />
                   {href ? (
-                    <a href={href} dir={ltr ? "ltr" : undefined} className="hover:text-primary">
+                    <a href={href} dir={ltr ? "ltr" : undefined} className="hover:text-rose-deep">
                       {label}
                     </a>
                   ) : (

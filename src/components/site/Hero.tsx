@@ -1,7 +1,13 @@
 import { noOrphan } from "@/lib/typography";
 import { useCallback, useEffect, useState } from "react";
 import { ChevronLeft, ChevronRight } from "lucide-react";
-import { brand, testimonials } from "@/content/site";
+import { brand, testimonials as general, therapyPage } from "@/content/site";
+
+// the carousel shows the general testimonials and the therapy ones
+const testimonials = [
+  ...general,
+  ...therapyPage.testimonials.map((t) => ({ name: t.name, quote: Array.isArray(t.quote) ? t.quote.join(" ") : t.quote })),
+];
 import { cn } from "@/lib/utils";
 import { Letters } from "./Letters";
 
@@ -89,7 +95,7 @@ export function Hero() {
                     idx === i ? "opacity-100" : "pointer-events-none opacity-0",
                   )}
                 >
-                  <blockquote className="rounded-sm bg-background/90 px-6 py-6 text-center text-[clamp(1.25rem,2.1vw,1.875rem)] italic leading-[1.5] text-foreground shadow-sm backdrop-blur-sm md:px-8 md:[@media(max-height:780px)]:py-4 md:[@media(max-height:780px)]:text-[1.375rem]">
+                  <blockquote className={cn("rounded-sm bg-background/90 px-6 py-6 text-center italic leading-[1.5]", t.quote.length > 260 ? "text-[clamp(1rem,1.35vw,1.25rem)]" : t.quote.length > 200 ? "text-[clamp(1.125rem,1.7vw,1.5rem)]" : "text-[clamp(1.25rem,2.1vw,1.875rem)]", "text-foreground shadow-sm backdrop-blur-sm md:px-8 md:[@media(max-height:780px)]:py-4")}>
                     "{noOrphan(t.quote)}"
                   </blockquote>
                   <figcaption className="mt-6 md:[@media(max-height:780px)]:mt-3 text-center text-lg font-semibold text-foreground">

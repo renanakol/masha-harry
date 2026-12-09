@@ -50,7 +50,7 @@ export function IntroSection() {
               const Icon = credentialIcons[icon];
               return (
                 <li key={label} className="flex items-center gap-2">
-                  <Icon aria-hidden className="h-4 w-4 shrink-0 text-primary/80" strokeWidth={1.6} />
+                  <Icon aria-hidden className="h-4 w-4 shrink-0 text-rose-deep/80" strokeWidth={1.6} />
                   <span>
                     {/* Latin degree names keep their dots in place inside RTL text */}
                     {latin && (

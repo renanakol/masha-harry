@@ -36,7 +36,7 @@ export function CookieBanner() {
         {cookie.textEnd}
       </p>
       <div className="mt-3 flex shrink-0 gap-2 md:mt-0">
-        <Button size="sm" onClick={() => choose("accepted")} className="bg-sage-deep text-white hover:bg-sage-deep/90">
+        <Button size="sm" onClick={() => choose("accepted")} className="bg-sage text-foreground hover:bg-sage/85">
           {cookie.accept}
         </Button>
         <Button size="sm" variant="outline" onClick={() => choose("declined")}>

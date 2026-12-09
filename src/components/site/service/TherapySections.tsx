@@ -12,7 +12,7 @@ function OpenList({ id, title, subtitle, items }: { id: string; title: string; s
   return (
     <Accordion type="single" collapsible className="reveal">
       <AccordionItem value={id} className="rounded-[1.75rem] border-0 bg-background shadow-[0_18px_40px_-24px_hsl(20_30%_20%/0.35)]">
-        <AccordionTrigger className="gap-6 px-6 py-6 text-right hover:no-underline md:px-10 md:py-8 [&>svg]:h-7 [&>svg]:w-7 [&>svg]:text-primary">
+        <AccordionTrigger className="gap-6 px-6 py-6 text-right hover:no-underline md:px-10 md:py-8 [&>svg]:h-7 [&>svg]:w-7 [&>svg]:text-rose-deep">
           <span>
             <span id={`${id}-title`} className="block font-hand text-[clamp(2rem,4vw,3rem)] font-normal leading-tight">
               {title}
@@ -36,7 +36,7 @@ export function TherapySections() {
         {t.intro.map((p) => (
           <p key={p} className="reveal text-pretty text-foreground/80">{noOrphan(p)}</p>
         ))}
-        <p className="reveal font-hand text-[1.75rem] leading-snug text-primary md:text-[2rem]">{noOrphan(t.insight)}</p>
+        <p className="reveal font-hand text-[1.75rem] leading-snug text-rose-deep md:text-[2rem]">{noOrphan(t.insight)}</p>
         <p className="reveal border-r-4 border-primary pr-5 font-semibold">{noOrphan(t.about)}</p>
       </ServiceHero>
 
@@ -74,7 +74,7 @@ export function TherapySections() {
               );
             })}
           </ul>
-          <p className="reveal mx-auto mt-14 max-w-3xl text-balance font-hand text-[clamp(1.75rem,3.4vw,2.5rem)] leading-snug text-primary">{t.approaches.closing}</p>
+          <p className="reveal mx-auto mt-14 max-w-3xl text-balance font-hand text-[clamp(1.75rem,3.4vw,2.5rem)] leading-snug text-rose-deep">{t.approaches.closing}</p>
         </div>
       </section>
 
@@ -106,7 +106,7 @@ export function TherapySections() {
             {t.testimonials.map((q, i) => (
               <li key={q.name} className="reveal" style={{ "--d": `${i * 120}ms` } as React.CSSProperties}>
                 <figure className="rounded-[1.75rem] bg-blush/15 px-7 pb-7 pt-6">
-                  <span aria-hidden className="block font-hand text-6xl leading-none text-primary/60">"</span>
+                  <span aria-hidden className="block font-hand text-6xl leading-none text-rose-deep/60">"</span>
                   <blockquote className="space-y-3 text-[16.5px] leading-relaxed text-foreground/85">
                     {(Array.isArray(q.quote) ? q.quote : [q.quote]).map((p) => (
                       <p key={p} className="text-pretty">{noOrphan(p)}</p>

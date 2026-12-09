@@ -10,7 +10,7 @@ import { Note, Pin, Tape } from "./Paper";
  * "איך אני עובדת – שני מומחים בחדר אחד": the two experts as two paper notes
  * (what I bring + what you bring), then the rest of the text as an accordion with flames.
  */
-const flameColors = ["text-primary"];
+const flameColors = ["text-rose-deep"];
 
 // trigger = the first sentence (or, for a one-sentence paragraph, up to the first comma); the rest opens below
 function split(p: string) {

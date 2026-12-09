@@ -71,7 +71,7 @@ export function DoorsSection() {
               </div>
               <Button
                 asChild
-                className={`mt-6 gap-2 rounded-full px-6 ${d.key === "coaching" ? "bg-sage-deep text-white hover:bg-sage-deep/90" : ""}`}
+                className={`mt-6 gap-2 rounded-full px-6 ${d.key === "coaching" ? "bg-sage text-foreground hover:bg-sage/85" : ""}`}
               >
                 <Link to={d.href} onClick={(e) => go(e, d.key, d.href)}>
                   {d.cta}
@@ -92,7 +92,7 @@ export function DoorsSection() {
           <div className="reveal">
           <Note tilt={-0.8} className="bg-peach/60 px-6 pb-9 pt-12 md:px-12 md:pb-11 md:pt-14">
             <Pin className="left-1/2 top-4 -translate-x-1/2" />
-            <h3 className="font-hand text-[clamp(2rem,4vw,3rem)] leading-tight text-primary">{undecided.title}</h3>
+            <h3 className="font-hand text-[clamp(2rem,4vw,3rem)] leading-tight text-rose-deep">{undecided.title}</h3>
             <p className="mt-1 text-xl font-semibold md:text-2xl">{undecided.subtitle}</p>
             <div className="mt-6 space-y-3 text-[17px] leading-relaxed text-foreground/85 md:text-lg">
               {undecided.paragraphs.map((p) => (

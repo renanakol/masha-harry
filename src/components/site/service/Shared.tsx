@@ -46,7 +46,7 @@ export function ServiceHero({
 }
 
 /** Bullet list with the brand flame. */
-export function FlameList({ items, className, flame = "text-primary" }: { items: readonly string[]; className?: string; flame?: string }) {
+export function FlameList({ items, className, flame = "text-rose-deep" }: { items: readonly string[]; className?: string; flame?: string }) {
   return (
     <ul className={cn("space-y-3.5", className)}>
       {items.map((t) => (
@@ -64,7 +64,7 @@ export function CtaBand({ text }: { text: string }) {
   return (
     <section aria-label={text} className="fit-content bg-sage/25 py-12 md:py-14">
       <div className="container flex justify-center">
-        <Button asChild size="lg" className="reveal h-auto gap-3 whitespace-normal rounded-full bg-sage-deep px-9 py-4 text-center text-lg text-white hover:bg-sage-deep/90 md:text-xl">
+        <Button asChild size="lg" className="reveal h-auto gap-3 whitespace-normal rounded-full bg-sage px-9 py-4 text-center text-lg text-foreground hover:bg-sage/85 md:text-xl">
           {/* the contact form lives on the home page only */}
           <Link to={{ pathname: "/", hash: "#contact" }}>
             {text}
@@ -91,7 +91,7 @@ export function OtherService({ current }: { current: "therapy" | "coaching" }) {
             <p className="text-pretty text-lg leading-relaxed md:text-xl">{noOrphan(text)}</p>
             <Link
               to={other.href}
-              className={cn("group mt-3 inline-flex items-center gap-2 text-lg font-semibold underline-offset-4 hover:underline", isTherapy ? "text-primary" : "text-sage-deep")}
+              className={cn("group mt-3 inline-flex items-center gap-2 text-lg font-semibold underline-offset-4 hover:underline", isTherapy ? "text-rose-deep" : "text-sage-deep")}
             >
               {isTherapy ? (
                 <>
