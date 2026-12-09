@@ -3,7 +3,7 @@ import { Link } from "react-router-dom";
 import { crossLinks, doors } from "@/content/site";
 import { noOrphan } from "@/lib/typography";
 import { cn } from "@/lib/utils";
-import { Button } from "@/components/ui/button";
+import { WhatsAppCta } from "../WhatsAppCta";
 import { Door } from "../Door";
 import { FlameIcon } from "../SiteIcons";
 import { Letters } from "../Letters";
@@ -59,18 +59,14 @@ export function FlameList({ items, className, flame = "text-rose-deep" }: { item
   );
 }
 
-/** Closing button band that leads to the contact form. */
+/** Closing button band: straight to WhatsApp with Masha. */
 export function CtaBand({ text }: { text: string }) {
   return (
     <section aria-label={text} className="fit-content bg-sage/25 py-12 md:py-14">
       <div className="container flex justify-center">
-        <Button asChild size="lg" className="reveal h-auto gap-3 whitespace-normal rounded-full bg-sage px-9 py-4 text-center text-lg text-white hover:bg-sage/85 md:text-xl">
-          {/* the contact form lives on the home page only */}
-          <Link to={{ pathname: "/", hash: "#contact" }}>
-            {text}
-            <ArrowLeft aria-hidden className="h-5 w-5 shrink-0" />
-          </Link>
-        </Button>
+        <div className="reveal">
+          <WhatsAppCta label={text} size="lg" className="h-auto whitespace-normal bg-sage px-9 py-4 text-center text-lg text-white hover:bg-sage/85 md:text-xl" />
+        </div>
       </div>
     </section>
   );

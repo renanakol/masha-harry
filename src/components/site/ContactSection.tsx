@@ -2,7 +2,7 @@ import { EnvelopeIcon, FacebookIcon, GlobeIcon, InstagramIcon, MapMarkerAltIcon,
 import { Note } from "./Paper";
 import { closing, contact, contactSection as c } from "@/content/site";
 import { noOrphan } from "@/lib/typography";
-import { Button } from "@/components/ui/button";
+import { WhatsAppCta } from "./WhatsAppCta";
 import { SectionTitle } from "./SectionTitle";
 
 /**
@@ -35,11 +35,7 @@ export function ContactSection() {
           </div>
           <div className="reveal mt-8 flex flex-col items-start gap-5 sm:flex-row sm:items-center sm:gap-8">
             <p className="font-hand text-[1.75rem] leading-snug md:text-[2rem]">{noOrphan(closing.invite)}</p>
-            <Button asChild size="lg" className="shrink-0 rounded-full bg-cream px-10 text-lg text-black hover:bg-white">
-              <a href={contact.whatsapp} target="_blank" rel="noopener noreferrer">
-                {closing.cta}
-              </a>
-            </Button>
+            <WhatsAppCta label={closing.cta} size="lg" className="bg-cream px-10 text-lg text-black hover:bg-white" />
           </div>
 
           <div className="reveal mt-8 grid gap-8 border-t-2 border-foreground/80 pt-8 sm:grid-cols-2">

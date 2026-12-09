@@ -39,6 +39,8 @@ export const hero = {
   credentials: [
     { icon: "degree", latin: "B.A.", label: "בפסיכולוגיה" },
     { icon: "degree", latin: "M.A.", label: "בייעוץ ארגוני" },
+    { icon: "degree", label: "הסמכה ב-LI-CBT ו-ACT" },
+    { icon: "degree", label: "הסמכה בקואצ'ינג" },
     { icon: "experience", label: "15 שנות ניסיון בעבודה עם אנשים ומנהלים בהייטק" },
   ] as { icon: "degree" | "experience"; latin?: string; label: string }[],
 };
@@ -408,6 +410,9 @@ export const closing = {
   invite: "מוזמנים לשיחת היכרות, שבה נבדוק יחד אם ואיך אפשר לעבוד על זה.",
   cta: "דברו איתי",
 };
+
+// under every "talk to me" button (they all open WhatsApp)
+export const freeCall = "שיחת היכרות ללא עלות";
 
 export const contactSection = {
   title: "דברו איתי",

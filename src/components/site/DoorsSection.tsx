@@ -6,6 +6,7 @@ import { noOrphan } from "@/lib/typography";
 import { Button } from "@/components/ui/button";
 import { SectionTitle } from "./SectionTitle";
 import { Door } from "./Door";
+import { WhatsAppCta } from "./WhatsAppCta";
 import { Note, Pin } from "./Paper";
 import { walkThrough } from "@/lib/walkThrough";
 
@@ -105,9 +106,7 @@ export function DoorsSection() {
             </div>
             <div className="mt-7 flex flex-col items-start gap-6 md:flex-row md:items-center md:justify-between">
               <p className="border-r-4 border-primary pr-4 text-lg font-semibold md:text-xl">{noOrphan(undecided.closing)}</p>
-              <Button asChild className="shrink-0 rounded-full px-7">
-                <a href="#contact">{undecided.cta}</a>
-              </Button>
+              <WhatsAppCta label={undecided.cta} className="px-7" />
             </div>
           </Note>
           </div>
