@@ -2,7 +2,7 @@ import { CalendarDays, MapPin, Target, UserRound } from "lucide-react";
 import { coachingPage as c } from "@/content/site";
 import { noOrphan } from "@/lib/typography";
 import { Lead, SectionTitle } from "../SectionTitle";
-import { Note, Pin, Tape } from "../Paper";
+import { Note, Pin } from "../Paper";
 import { CtaBand, OtherService, ServiceHero } from "./Shared";
 
 const frameIcons = { person: UserRound, calendar: CalendarDays, target: Target, place: MapPin };
@@ -81,13 +81,9 @@ export function CoachingSections() {
       <section aria-labelledby="frame-title" className="fit-content bg-background py-20 md:py-24">
         <div className="container">
           <SectionTitle id="frame-title" className="text-center">{c.frame.title}</SectionTitle>
-          {/* the clinic in Yokneam, as a taped print */}
-          <div className="reveal relative mx-auto mt-12 max-w-2xl">
-            <Note tilt={-1.2} className="bg-background p-3 pb-10 md:p-4 md:pb-12">
-              <img src="/img/clinic.webp" alt="הקליניקה ביקנעם" width={1400} height={1050} loading="lazy" className="aspect-[4/3] w-full object-cover" />
-            </Note>
-            <Tape className="-top-3 right-10 rotate-[-5deg]" />
-            <Tape className="-top-3 left-10 rotate-[5deg]" />
+          {/* the clinic in Yokneam – straight, in a clean dark frame */}
+          <div className="reveal mx-auto mt-12 max-w-2xl">
+            <img src="/img/clinic.webp" alt="הקליניקה ביקנעם" width={1400} height={1050} loading="lazy" className="aspect-[4/3] w-full border-[3px] border-foreground/75 object-cover" />
           </div>
           <ul className="mx-auto mt-14 grid max-w-6xl gap-6 sm:grid-cols-2 lg:grid-cols-4">
             {c.frame.items.map(({ icon, text }, i) => {
