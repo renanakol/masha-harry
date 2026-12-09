@@ -28,7 +28,7 @@
     --card: 0 0% 100%;
     --card-foreground: 20 12% 18%;
     --primary: 12 44% 73%; /* soft dusty rose from the palette (buttons, with dark text) */
-    --primary-foreground: 20 12% 18%;
+    --primary-foreground: 0 0% 100%;
     --secondary: 21 85% 92%;
     --secondary-foreground: 20 12% 18%;
     --muted: 25 40% 95%;

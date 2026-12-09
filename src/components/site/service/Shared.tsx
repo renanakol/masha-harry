@@ -64,7 +64,7 @@ export function CtaBand({ text }: { text: string }) {
   return (
     <section aria-label={text} className="fit-content bg-sage/25 py-12 md:py-14">
       <div className="container flex justify-center">
-        <Button asChild size="lg" className="reveal h-auto gap-3 whitespace-normal rounded-full bg-sage px-9 py-4 text-center text-lg text-foreground hover:bg-sage/85 md:text-xl">
+        <Button asChild size="lg" className="reveal h-auto gap-3 whitespace-normal rounded-full bg-sage px-9 py-4 text-center text-lg text-white hover:bg-sage/85 md:text-xl">
           {/* the contact form lives on the home page only */}
           <Link to={{ pathname: "/", hash: "#contact" }}>
             {text}

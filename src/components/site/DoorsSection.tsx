@@ -71,7 +71,7 @@ export function DoorsSection() {
               </div>
               <Button
                 asChild
-                className={`mt-6 gap-2 rounded-full px-6 ${d.key === "coaching" ? "bg-sage text-foreground hover:bg-sage/85" : ""}`}
+                className={`mt-6 gap-2 rounded-full px-6 ${d.key === "coaching" ? "bg-sage text-white hover:bg-sage/85" : ""}`}
               >
                 <Link to={d.href} onClick={(e) => go(e, d.key, d.href)}>
                   {d.cta}
