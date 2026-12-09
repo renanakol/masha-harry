@@ -83,7 +83,7 @@ export function OtherService({ current }: { current: "therapy" | "coaching" }) {
   const text = isTherapy ? crossLinks.toTherapy.text : crossLinks.toCoaching.text;
   const [l1, l2] = crossLinks.toTherapy.link;
   return (
-    <section aria-label={other.title} className={cn("fit-content py-14 md:py-16", isTherapy ? "bg-background" : "bg-sage/15")}>
+    <section aria-label={other.title} className={cn("fit-content py-14 md:py-16", isTherapy ? "bg-background" : "bg-peach/60")}>
       <div className="container">
         <div className="reveal mx-auto flex max-w-3xl flex-col items-center gap-6 text-center md:flex-row md:gap-8 md:text-right">
           <span aria-hidden className={cn("h-20 w-14 shrink-0 rounded-t-full border-4 border-background shadow-md ring-1 ring-foreground/10", isTherapy ? "bg-blush" : "bg-sage")} />

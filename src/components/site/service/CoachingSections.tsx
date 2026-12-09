@@ -49,7 +49,7 @@ export function CoachingSections() {
       </section>
 
       {/* what coaching includes */}
-      <section aria-labelledby="c-includes-title" className="bg-sage/15 py-20 md:py-28">
+      <section aria-labelledby="c-includes-title" className="bg-peach/60 py-20 md:py-28">
         <div className="container">
           <div className="text-center">
             <SectionTitle id="c-includes-title">{c.includes.title}</SectionTitle>
@@ -95,7 +95,7 @@ export function CoachingSections() {
               return (
                 <li
                   key={text}
-                  className="reveal flex flex-col items-center gap-4 rounded-[1.5rem] bg-sage/20 px-6 py-8 text-center"
+                  className="reveal flex flex-col items-center gap-4 rounded-[1.5rem] bg-peach/60 px-6 py-8 text-center"
                   style={{ "--d": `${i * 90}ms` } as React.CSSProperties}
                 >
                   <span aria-hidden className="flex h-14 w-14 items-center justify-center rounded-full bg-background text-sage-deep shadow-sm">
