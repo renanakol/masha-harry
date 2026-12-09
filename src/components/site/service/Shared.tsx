@@ -1,6 +1,6 @@
 import { ArrowLeft } from "lucide-react";
 import { Link } from "react-router-dom";
-import { doors } from "@/content/site";
+import { crossLinks, doors } from "@/content/site";
 import { noOrphan } from "@/lib/typography";
 import { cn } from "@/lib/utils";
 import { Button } from "@/components/ui/button";
@@ -23,7 +23,7 @@ export function ServiceHero({
   return (
     <section
       aria-labelledby="service-title"
-      className={cn(tone === "therapy" ? "bg-blush/30" : "bg-sage/30", "pb-20 pt-32 md:pb-24 md:pt-40")}
+      className={cn(tone === "therapy" ? "bg-blush/20" : "bg-sage/20", "pb-20 pt-32 md:pb-24 md:pt-40")}
     >
       <div className="container grid items-center gap-12 md:grid-cols-[1.2fr_0.8fr] md:gap-16">
         <div className="max-w-[60ch] text-[17px] leading-[1.8] md:text-lg">
@@ -62,7 +62,7 @@ export function FlameList({ items, className, flame = "text-primary" }: { items:
 /** Closing button band that leads to the contact form. */
 export function CtaBand({ text }: { text: string }) {
   return (
-    <section aria-label={text} className="fit-content bg-sage/45 py-12 md:py-14">
+    <section aria-label={text} className="fit-content bg-sage/25 py-12 md:py-14">
       <div className="container flex justify-center">
         <Button asChild size="lg" className="reveal h-auto gap-3 whitespace-normal rounded-full bg-sage-deep px-9 py-4 text-center text-lg text-white hover:bg-sage-deep/90 md:text-xl">
           <a href="#contact">
@@ -75,33 +75,34 @@ export function CtaBand({ text }: { text: string }) {
   );
 }
 
-/** End-of-page link to the other service (uses the door's own button text). */
+/** End-of-page link to the other service, with the client's bridging sentence. */
 export function OtherService({ current }: { current: "therapy" | "coaching" }) {
   const other = doors.items.find((d) => d.key !== current)!;
   const isTherapy = other.key === "therapy";
+  const text = isTherapy ? crossLinks.toTherapy.text : crossLinks.toCoaching.text;
+  const [l1, l2] = crossLinks.toTherapy.link;
   return (
-    <section aria-label={other.cta} className={cn("fit-content py-12 md:py-14", isTherapy ? "bg-blush/25" : "bg-sage/25")}>
-      <div className="container flex justify-center">
-        <Link
-          to={other.href}
-          className="reveal group flex items-center gap-5 rounded-[1.75rem] bg-background px-6 py-5 shadow-[0_18px_40px_-24px_hsl(20_30%_20%/0.35)] transition-transform duration-300 hover:-translate-y-1 md:gap-7 md:px-9"
-        >
-          <span aria-hidden className={cn("h-16 w-11 shrink-0 rounded-t-full border-4 border-background shadow-md ring-1 ring-foreground/10", isTherapy ? "bg-blush" : "bg-sage")} />
-          <span>
-            <span className="block font-hand text-[2.25rem] leading-none">
-              {other.title}
-              {other.latin && (
-                <bdi dir="ltr" className="mr-2 align-middle font-sans text-sm font-semibold tracking-[0.08em] text-foreground/70">
-                  {other.latin}
-                </bdi>
+    <section aria-label={other.title} className={cn("fit-content py-14 md:py-16", isTherapy ? "bg-blush/15" : "bg-sage/15")}>
+      <div className="container">
+        <div className="reveal mx-auto flex max-w-3xl flex-col items-center gap-6 text-center md:flex-row md:gap-8 md:text-right">
+          <span aria-hidden className={cn("h-20 w-14 shrink-0 rounded-t-full border-4 border-background shadow-md ring-1 ring-foreground/10", isTherapy ? "bg-blush" : "bg-sage")} />
+          <div>
+            <p className="text-pretty text-lg leading-relaxed md:text-xl">{noOrphan(text)}</p>
+            <Link
+              to={other.href}
+              className={cn("group mt-3 inline-flex items-center gap-2 text-lg font-semibold underline-offset-4 hover:underline", isTherapy ? "text-primary" : "text-sage-deep")}
+            >
+              {isTherapy ? (
+                <>
+                  {l1} <bdi dir="ltr">{l2}</bdi>
+                </>
+              ) : (
+                crossLinks.toCoaching.link
               )}
-            </span>
-            <span className={cn("mt-2 flex items-center gap-2 text-lg font-semibold", isTherapy ? "text-primary" : "text-sage-deep")}>
-              {other.cta}
               <ArrowLeft aria-hidden className="h-5 w-5 transition-transform duration-300 group-hover:-translate-x-1" />
-            </span>
-          </span>
-        </Link>
+            </Link>
+          </div>
+        </div>
       </div>
     </section>
   );

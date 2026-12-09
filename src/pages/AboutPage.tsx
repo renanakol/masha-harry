@@ -110,7 +110,7 @@ export default function AboutPage() {
         </section>
 
         {/* professional background – side by side, quiet, like the opening section's credentials */}
-        <section aria-labelledby="bg-title" className="fit-content bg-peach/50 py-16 md:py-20">
+        <section aria-labelledby="bg-title" className="fit-content bg-sage/15 py-16 md:py-20">
           <div className="container">
             <h2 id="bg-title" className="reveal text-center font-hand text-[clamp(2.25rem,4.5vw,3.25rem)] leading-tight">
               {a.backgroundTitle.replace(/:$/, "")}

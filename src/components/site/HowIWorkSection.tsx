@@ -10,7 +10,7 @@ import { Note, Pin, Tape } from "./Paper";
  * "איך אני עובדת – שני מומחים בחדר אחד": the two experts as two paper notes
  * (what I bring + what you bring), then the rest of the text as an accordion with flames.
  */
-const flameColors = ["text-primary", "text-sage-deep", "text-rose", "text-primary", "text-sage-deep"];
+const flameColors = ["text-primary"];
 
 // trigger = the first sentence (or, for a one-sentence paragraph, up to the first comma); the rest opens below
 function split(p: string) {
@@ -20,12 +20,12 @@ function split(p: string) {
   return [p.slice(0, comma), p.slice(comma + 2)];
 }
 
-export function HowIWorkSection() {
+export function HowIWorkSection({ page = false }: { page?: boolean }) {
   return (
-    <section id="how" aria-labelledby="how-title" className="bg-peach/50 py-20 md:py-28">
+    <section id="how" aria-labelledby="how-title" className={page ? "bg-background pb-20 pt-32 md:pb-28 md:pt-40" : "bg-background py-20 md:py-28"}>
       <div className="container">
         <div className="text-center">
-          <SectionTitle id="how-title">{howIWork.title}</SectionTitle>
+          <SectionTitle id="how-title" as={page ? "h1" : "h2"}>{howIWork.title}</SectionTitle>
           <p className="reveal mt-2 text-xl font-medium text-sage-deep md:text-2xl">{howIWork.subtitle}</p>
         </div>
 

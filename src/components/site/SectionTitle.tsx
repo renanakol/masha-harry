@@ -2,11 +2,11 @@ import { noOrphan } from "@/lib/typography";
 import { cn } from "@/lib/utils";
 import { Letters } from "./Letters";
 
-export function SectionTitle({ children, className, id }: { children: React.ReactNode; className?: string; id?: string }) {
+export function SectionTitle({ children, className, id, as: Tag = "h2" }: { children: React.ReactNode; className?: string; id?: string; as?: "h1" | "h2" }) {
   return (
-    <h2 id={id} className={cn("reveal letters font-hand text-[clamp(2.5rem,5.5vw,4rem)] leading-tight", className)}>
+    <Tag id={id} className={cn("reveal letters font-hand text-[clamp(2.5rem,5.5vw,4rem)] leading-tight", className)}>
       {typeof children === "string" ? <Letters text={children} /> : children}
-    </h2>
+    </Tag>
   );
 }
 

@@ -7,7 +7,6 @@ import { Button } from "@/components/ui/button";
 import { SectionTitle } from "./SectionTitle";
 import { Door } from "./Door";
 import { Note, Pin } from "./Paper";
-import { VideoPlaceholder } from "./VideoPlaceholder";
 
 /**
  * "שתי דלתות. אותה מטרה" – two doors (therapy / coaching). Each door has a sign
@@ -31,7 +30,7 @@ export function DoorsSection() {
 
   return (
     <>
-    <section id="doors" aria-labelledby="doors-title" className="bg-sand/35 py-20 md:py-28">
+    <section id="doors" aria-labelledby="doors-title" className="bg-blush/15 py-20 md:py-28">
       <div className="container">
         <SectionTitle id="doors-title" className="text-center">
           {doors.title}
@@ -86,11 +85,11 @@ export function DoorsSection() {
     </section>
 
     {/* "מתלבטים בין טיפול לאימון?" – its own white band under the doors */}
-    <section id="undecided" aria-label={undecided.title} className="bg-background py-20 md:py-28">
+    <section id="undecided" aria-label={undecided.title} className="fit-content bg-background py-20 md:py-24">
       <div className="container">
-        <div className="mx-auto grid max-w-5xl items-center gap-12 md:grid-cols-[1.35fr_0.65fr] md:gap-12 lg:gap-16">
+        <div className="mx-auto max-w-3xl">
           <div className="reveal">
-          <Note tilt={-0.8} className="bg-peach/60 px-6 pb-9 pt-12 md:px-12 md:pb-11 md:pt-14">
+          <Note tilt={-0.8} className="bg-blush/20 px-6 pb-9 pt-12 md:px-12 md:pb-11 md:pt-14">
             <Pin className="left-1/2 top-4 -translate-x-1/2" />
             <h3 className="font-hand text-[clamp(2rem,4vw,3rem)] leading-tight text-primary">{undecided.title}</h3>
             <p className="mt-1 text-xl font-semibold md:text-2xl">{undecided.subtitle}</p>
@@ -109,8 +108,6 @@ export function DoorsSection() {
             </div>
           </Note>
           </div>
-          {/* video Masha will film – a photo + play button until then */}
-          <VideoPlaceholder label="סרטון: מתלבטים בין טיפול לאימון?" className="reveal" />
         </div>
       </div>
     </section>

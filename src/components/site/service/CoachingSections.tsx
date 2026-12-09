@@ -3,7 +3,7 @@ import { coachingPage as c } from "@/content/site";
 import { noOrphan } from "@/lib/typography";
 import { Lead, SectionTitle } from "../SectionTitle";
 import { Note, Pin, Tape } from "../Paper";
-import { CtaBand, ServiceHero } from "./Shared";
+import { CtaBand, OtherService, ServiceHero } from "./Shared";
 
 const frameIcons = { person: UserRound, calendar: CalendarDays, target: Target, place: MapPin };
 
@@ -49,7 +49,7 @@ export function CoachingSections() {
       </section>
 
       {/* what coaching includes */}
-      <section aria-labelledby="c-includes-title" className="bg-peach/50 py-20 md:py-28">
+      <section aria-labelledby="c-includes-title" className="bg-sage/15 py-20 md:py-28">
         <div className="container">
           <div className="text-center">
             <SectionTitle id="c-includes-title">{c.includes.title}</SectionTitle>
@@ -117,6 +117,7 @@ export function CoachingSections() {
         </div>
       </section>
 
+      <OtherService current="coaching" />
       <CtaBand text={c.cta} />
     </>
   );

@@ -17,6 +17,7 @@ export const contact = {
 export const nav = [
   { href: "/טיפול", label: "טיפול" },
   { href: "/אימון-מנטלי", label: "אימון מנטלי" },
+  { href: "/איך-אני-עובדת", label: "איך אני עובדת" },
   { href: "/בואו-נכיר", label: "בואו נכיר" },
   { href: "#contact", label: "צור קשר" },
 ];
@@ -25,6 +26,8 @@ export const nav = [
 export const brand = {
   name: "מאשה הארי",
   tagline: "טיפול ואימון מנטלי",
+  // the client asked the hero to say which therapy: "טיפול LI-CBT & ACT ואימון מנטלי"
+  taglineParts: ["טיפול", "LI-CBT & ACT", "ואימון מנטלי"] as const,
 };
 
 // Opening message under the testimonials hero (new copy) – components/site/IntroSection.tsx
@@ -96,6 +99,7 @@ export const credo = {
 // Service pages (the two doors open to these)
 export const serviceRoutes = { therapy: "/טיפול", coaching: "/אימון-מנטלי" } as const;
 export const aboutRoute = "/בואו-נכיר";
+export const howRoute = "/איך-אני-עובדת";
 
 // "שתי דלתות. אותה מטרה" (new copy) – DoorsSection.tsx and the service pages
 export const doors = {
@@ -204,6 +208,20 @@ export const aboutPage = {
   ] as { icon: "degree" | "cert" | "experience" | "clinic"; text: Seg[] }[],
 };
 
+// links between the two service pages (new copy) – service/Shared.tsx OtherService
+export const crossLinks = {
+  // shown on the therapy page, leads to coaching
+  toCoaching: {
+    text: "לא כל שינוי מצריך תהליך טיפולי. לפעמים אימון מנטלי הוא המסגרת המתאימה יותר לעבודה על שינוי, החלטות ומטרות.",
+    link: "לפרטים על האימון המנטלי",
+  },
+  // shown on the coaching page, leads to therapy
+  toTherapy: {
+    text: "לפעמים הרצון להתקדם פוגש קושי רגשי שמצריך מענה טיפולי. גם לכך יש מקום בקליניקה שלי.",
+    link: ["לפרטים על טיפול", "CBT ACT"] as const,
+  },
+};
+
 // Therapy page (new copy) – pages/TherapyPage.tsx
 export const therapyPage = {
   title: "טיפול",
@@ -288,6 +306,27 @@ export const therapyPage = {
     ],
   },
   cta: "בואו נבדוק אם הטיפול מתאים לכם",
+  // testimonials for therapy (sent by the client)
+  testimonials: [
+    {
+      quote:
+        "אחרי הרבה שנים שניסיתי כמה סגנונות טיפול שלא צלחו או קידמו אותי לשינוי משמעותי, אני מרגישה שסוף סוף מבינים את הצורך שלי, צורך שאני לא תמיד מבינה בעצמי. אז תודה 🤍",
+      name: "דניאל",
+    },
+    {
+      quote:
+        "בגלל ההתמודדות עם מחלה פיזית, מאגר האנרגיה שלי ביומיום מצומצם מאוד, ואני בוחר בקפידה במה להשקיע אותו. הטיפול עם מאשה הוא אחת ההשקעות שאני לא מוותר עליהן. כשאני שואל את עצמי אם הערך שאני מקבל מהטיפול שווה את ההשקעה, התשובה היא חד משמעית כן.",
+      name: "מייקל",
+    },
+    {
+      quote: [
+        "כשהגעתי למאשה, הייתי מותשת. לא ישנתי כמו שצריך, הראש שלי היה עמוס במחשבות וכל דבר קטן הפך לדאגה גדולה. אפילו הדברים שפעם חיכיתי להם כבר לא שימחו אותי.",
+        "לא האמנתי שאחרי עשר פגישות ארגיש הבדל כל כך משמעותי. אני ישנה טוב יותר, נהנית שוב מדברים שכבר שכחתי כמה אני אוהבת, ומרגישה הרבה יותר כמו עצמי.",
+        "גם כשיש לי יום קשה, אני כבר לא מרגישה שהכול מתפרק. לא הבנתי עד כמה התגעגעתי להרגיש ככה.",
+      ],
+      name: "מאיה",
+    },
+  ] as { quote: string | string[]; name: string }[],
 };
 
 // Coaching page (new copy) – pages/CoachingPage.tsx

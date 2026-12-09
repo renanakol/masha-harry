@@ -4,7 +4,7 @@ import { noOrphan } from "@/lib/typography";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
 import { SectionTitle } from "../SectionTitle";
 import { Note, Pin, Tape } from "../Paper";
-import { CtaBand, FlameList, ServiceHero } from "./Shared";
+import { CtaBand, FlameList, OtherService, ServiceHero } from "./Shared";
 import { ProcessCycle } from "./ProcessCycle";
 
 /** An accordion that opens one list (the "click to open" sections of the therapy page). */
@@ -53,7 +53,7 @@ export function TherapySections() {
       </section>
 
       {/* two approaches */}
-      <section aria-labelledby="approaches-title" className="bg-peach/50 py-20 md:py-28">
+      <section aria-labelledby="approaches-title" className="bg-blush/15 py-20 md:py-28">
         <div className="container max-w-5xl text-center">
           <SectionTitle id="approaches-title" className="text-balance">{t.approaches.title}</SectionTitle>
           <p className="reveal mx-auto mt-5 max-w-3xl text-pretty text-[17px] leading-relaxed text-foreground/80 md:text-lg">{noOrphan(t.approaches.intro)}</p>
@@ -92,10 +92,31 @@ export function TherapySections() {
       </section>
 
       {/* goals – opens */}
-      <section aria-labelledby="goals-title" className="fit-content bg-blush/25 py-20 md:py-24">
+      <section aria-labelledby="goals-title" className="fit-content bg-blush/15 py-20 md:py-24">
         <div className="container max-w-5xl">
           <OpenList id="goals" title={t.goals.title} subtitle={t.goals.subtitle} items={t.goals.items} />
           <p className="reveal mx-auto mt-10 max-w-3xl text-balance text-center text-lg font-semibold leading-relaxed md:text-xl">{noOrphan(t.goals.after)}</p>
+        </div>
+      </section>
+
+      {/* testimonials */}
+      <section aria-label="המלצות" className="fit-content bg-background py-20 md:py-24">
+        <div className="container">
+          <ul className="mx-auto grid max-w-6xl items-start gap-7 md:grid-cols-3">
+            {t.testimonials.map((q, i) => (
+              <li key={q.name} className="reveal" style={{ "--d": `${i * 120}ms` } as React.CSSProperties}>
+                <figure className="rounded-[1.75rem] bg-blush/15 px-7 pb-7 pt-6">
+                  <span aria-hidden className="block font-hand text-6xl leading-none text-primary/60">"</span>
+                  <blockquote className="space-y-3 text-[16.5px] leading-relaxed text-foreground/85">
+                    {(Array.isArray(q.quote) ? q.quote : [q.quote]).map((p) => (
+                      <p key={p} className="text-pretty">{noOrphan(p)}</p>
+                    ))}
+                  </blockquote>
+                  <figcaption className="mt-4 font-semibold text-sage-deep">{q.name}</figcaption>
+                </figure>
+              </li>
+            ))}
+          </ul>
         </div>
       </section>
 
@@ -116,6 +137,7 @@ export function TherapySections() {
         </div>
       </section>
 
+      <OtherService current="therapy" />
       <CtaBand text={t.cta} />
     </>
   );

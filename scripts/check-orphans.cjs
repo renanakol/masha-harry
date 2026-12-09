@@ -1,7 +1,7 @@
 // Checks that no paragraph ends with a single word alone on its last line (4 screen widths).
 const { chromium } = require('playwright');
 (async()=>{const b=await chromium.launch();
-for (const route of ['', 'טיפול', 'אימון מנטלי', 'בואו נכיר'])
+for (const route of ['', 'טיפול', 'אימון מנטלי', 'בואו נכיר', 'איך אני עובדת'])
 for (const w of [390,768,1024,1440]) {
   const p=await b.newPage({viewport:{width:w,height:900}});
   await p.goto('file:///home/user/masha-harry/dist-preview/masharry-preview.html');
@@ -15,7 +15,7 @@ for (const w of [390,768,1024,1440]) {
     const els=[...document.querySelectorAll('main p, main li, main blockquote, main h1, main h2, main h3, main span.block, [role=dialog] p')].filter(e=>e.offsetParent!==null||e.closest('figure'));
     for(const el of els){
       // only leaf-ish text blocks
-      if([...el.children].some(c=>c.matches('span.block,p,li'))) continue;
+      if(el.querySelector('span.block,p,li,blockquote')) continue;
       const words=[];
       // letter-by-letter titles: every word is one nowrap span of letters
       const wordSpans=[...el.querySelectorAll('[aria-hidden] > span > span.whitespace-nowrap')];

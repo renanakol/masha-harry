@@ -3,8 +3,9 @@ import Index from "./pages/Index";
 import LegalPage from "./pages/LegalPage";
 import ServicePage from "./pages/ServicePage";
 import AboutPage from "./pages/AboutPage";
+import HowIWorkPage from "./pages/HowIWorkPage";
 import NotFound from "./pages/NotFound";
-import { aboutRoute, legalRoutes, serviceRoutes } from "@/content/site";
+import { aboutRoute, howRoute, legalRoutes, serviceRoutes } from "@/content/site";
 import { ScrollToTop } from "@/components/site/ScrollToTop";
 import { Preloader } from "@/components/site/Preloader";
 
@@ -15,6 +16,7 @@ export function AppRoutes() {
       <Routes>
         <Route path="/" element={<Index />} />
         <Route path={aboutRoute} element={<AboutPage />} />
+        <Route path={howRoute} element={<HowIWorkPage />} />
         <Route path={serviceRoutes.therapy} element={<ServicePage key="therapy" service="therapy" />} />
         <Route path={serviceRoutes.coaching} element={<ServicePage key="coaching" service="coaching" />} />
         <Route path={legalRoutes.accessibility} element={<LegalPage doc="accessibility" />} />

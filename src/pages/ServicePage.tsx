@@ -6,7 +6,6 @@ import { SiteFooter } from "@/components/site/SiteFooter";
 import { ContactSection } from "@/components/site/ContactSection";
 import { CookieBanner } from "@/components/site/CookieBanner";
 import { TherapySections } from "@/components/site/service/TherapySections";
-import { OtherService } from "@/components/site/service/Shared";
 import { CoachingSections } from "@/components/site/service/CoachingSections";
 
 /** The page behind each door: therapy (/טיפול) or mental coaching (/אימון-מנטלי). */
@@ -23,7 +22,6 @@ export default function ServicePage({ service }: { service: DoorKey }) {
       <main id="main" className="flex-1">
         {service === "therapy" ? <TherapySections /> : <CoachingSections />}
         <ContactSection />
-        <OtherService current={service} />
       </main>
       <SiteFooter />
       <CookieBanner />
