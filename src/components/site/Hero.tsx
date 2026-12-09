@@ -31,17 +31,15 @@ export function Hero() {
       <div className="container -mt-10 pb-16 md:mt-0 md:py-28">
         <div className="max-w-[36rem] md:mr-0 md:w-[50%] lg:w-[46%]">
           <h1 id="brand-title" className="animate-fade-up">
-            <span className="letters-load block font-hand text-[clamp(3.25rem,6.5vw,5.5rem)] leading-none text-foreground">
-              <Letters text={brand.name} />
-            </span>
+            <span className="animate-fade-up block text-[clamp(2.5rem,4.6vw,3.75rem)] font-bold leading-none tracking-tight text-foreground">{brand.name}</span>
             <span className="mt-3 block text-[clamp(1.0625rem,1.6vw,1.375rem)] font-medium tracking-[0.03em] text-sage-deep">
               {t1} <bdi dir="ltr">{latin}</bdi> {t2}
             </span>
           </h1>
 
           <div className="mt-8 space-y-4 text-[17px] leading-relaxed md:mt-10 md:text-lg">
-            <h2 className="animate-fade-up text-balance text-[clamp(1.75rem,3vw,2.5rem)] font-semibold leading-tight [animation-delay:150ms]">
-              {noOrphan(hero.title)}
+            <h2 className="letters-load text-balance font-hand text-[clamp(2.5rem,4.6vw,3.875rem)] font-normal leading-[1.05] text-foreground">
+              <Letters text={noOrphan(hero.title)} />
             </h2>
             <p className="animate-fade-up text-pretty text-foreground/85 [animation-delay:250ms]">{noOrphan(hero.lead)}</p>
             <p className="animate-fade-up text-foreground/85 [animation-delay:320ms]">

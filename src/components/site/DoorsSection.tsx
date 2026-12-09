@@ -7,6 +7,7 @@ import { Button } from "@/components/ui/button";
 import { SectionTitle } from "./SectionTitle";
 import { Door } from "./Door";
 import { Note, Pin } from "./Paper";
+import { walkThrough } from "@/lib/walkThrough";
 
 /**
  * "שתי דלתות. אותה מטרה" – two doors (therapy / coaching). Each door has a sign
@@ -25,7 +26,9 @@ export function DoorsSection() {
     e.preventDefault();
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return navigate(href);
     setOpening(key);
-    window.setTimeout(() => navigate(href), 750);
+    // the leaf swings open, then we walk through the doorway into the page
+    const room = document.querySelector<HTMLElement>(`[data-door="${key}"] .door-room`);
+    window.setTimeout(() => (room ? walkThrough(room, () => navigate(href)) : navigate(href)), 550);
   };
 
   return (
@@ -54,7 +57,7 @@ export function DoorsSection() {
 
         <ul className="mx-auto mt-16 grid max-w-5xl gap-16 md:grid-cols-2 md:gap-12 lg:gap-20">
           {doors.items.map((d) => (
-            <li key={d.key} className="reveal flex flex-col items-center text-center">
+            <li key={d.key} data-door={d.key} className="reveal flex flex-col items-center text-center">
               <Link
                 to={d.href}
                 onClick={(e) => go(e, d.key, d.href)}

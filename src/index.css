@@ -21,7 +21,7 @@
     --sage-deep: 98 8% 41%;
     --tan: 24 38% 78%; /* contact section background, as on the old site (#DCC3B2) */
     --cream: 36 55% 95%;
-    --rose-deep: 12 34% 48%; /* rose for text on white (readable) */
+    --rose-deep: 7 70% 62%; /* pink for hand-written titles and accents (the original pink) */
     --sand: 12 70% 90%; /* was the brand brown (26 37% 77%) – softened to a rosy paper at the client's request */
 
     --background: 0 0% 100%;
@@ -114,16 +114,3 @@
   main > section > * { width: 100%; }
 }
 
-/* running testimonials (VoicesSection) */
-.voices {
-  -webkit-mask-image: linear-gradient(to bottom, transparent, #000 12%, #000 88%, transparent);
-  mask-image: linear-gradient(to bottom, transparent, #000 12%, #000 88%, transparent);
-}
-.voices-track { animation: voices-up 90s linear infinite; }
-.voices:hover .voices-track, .voices:focus-within .voices-track { animation-play-state: paused; }
-@keyframes voices-up { to { transform: translateY(calc(-100% - 1.25rem)); } }
-@media (prefers-reduced-motion: reduce) {
-  .voices { overflow-y: auto; }
-  .voices-track { animation: none; }
-  .voices-track[aria-hidden] { display: none; }
-}
