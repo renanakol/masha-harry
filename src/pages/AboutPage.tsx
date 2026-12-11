@@ -36,8 +36,8 @@ function Segs({ parts }: { parts: Seg[] }) {
 }
 
 /**
- * "בואו נכיר" – clean and calm: an arched portrait beside the hello, the story
- * in one readable column (pull quotes for the key lines), then the professional
+ * "בואו נכיר" – clean and calm: the hello and the whole story in one readable
+ * column beside a straight, dark-framed portrait, then the professional
  * background as a light grid of cards.
  */
 export default function AboutPage() {
@@ -50,20 +50,38 @@ export default function AboutPage() {
     <div className="flex min-h-[100dvh] flex-col">
       <SiteHeader home={false} />
       <main id="main" className="flex-1">
-        {/* hello */}
-        <section aria-labelledby="about-title" className="bg-background pb-16 pt-32 md:pb-24 md:pt-40">
-          <div className="container grid max-w-6xl items-center gap-12 md:grid-cols-[1.15fr_0.85fr] md:gap-20">
-            <div className="max-w-[34rem] space-y-6">
+        {/* hello + the story, right beside the photo (the photo stays in view while reading) */}
+        <section aria-labelledby="about-title" className="bg-background pb-20 pt-32 md:pb-28 md:pt-40">
+          <div className="container grid max-w-6xl items-start gap-12 md:grid-cols-[1.25fr_0.75fr] md:gap-16 lg:gap-20">
+            <div className="max-w-[62ch]">
               <h1 id="about-title" className="letters-load font-hand text-[clamp(3rem,6.5vw,5rem)] leading-none text-rose-deep">
                 <Letters text={a.title} />
               </h1>
-              <div className="reveal space-y-3">
-                <p className="text-pretty text-xl leading-relaxed text-foreground/80 md:text-[1.625rem] md:leading-[1.6]">
-                  <Hello />
-                </p>
+              <p className="reveal mt-6 text-pretty text-xl leading-relaxed text-foreground/80 md:text-[1.5rem] md:leading-[1.6]">
+                <Hello />
+              </p>
+
+              <div className="mt-10 space-y-6 border-t border-foreground/10 pt-10 text-[17px] leading-[1.85] text-foreground/80 md:text-[1.1875rem]">
+                {a.story.map((s) =>
+                  s.t === "note" ? (
+                    <p key={s.text} className="reveal !my-12 text-center font-hand text-[clamp(2rem,3.6vw,2.75rem)] leading-tight text-rose-deep">
+                      {noOrphan(s.text)}
+                    </p>
+                  ) : (
+                    <p key={s.text} className="reveal text-pretty">
+                      {noOrphan(s.text)}
+                    </p>
+                  ),
+                )}
+                <div className="reveal !mt-12 space-y-2 border-t border-foreground/10 pt-10 text-xl font-semibold leading-relaxed text-foreground md:text-2xl">
+                  {a.closing.map((l) => (
+                    <p key={l} className="text-balance">{noOrphan(l)}</p>
+                  ))}
+                </div>
               </div>
             </div>
-            <div className="reveal relative mx-auto w-full max-w-[20rem] md:max-w-[24rem]">
+
+            <div className="reveal mx-auto w-full max-w-[20rem] md:sticky md:top-28 md:max-w-none">
               <img
                 src="/img/about.webp"
                 alt="מאשה הארי"
@@ -75,39 +93,8 @@ export default function AboutPage() {
           </div>
         </section>
 
-        {/* the story */}
-        <section aria-label="הסיפור שלי" className="bg-peach/40 py-20 md:py-28">
-          <div className="container">
-            <div className="mx-auto max-w-[62ch] space-y-6 text-[17px] leading-[1.85] text-foreground/80 md:text-[1.1875rem]">
-              {a.story.map((s) =>
-                s.t === "big" ? (
-                  <p key={s.text} className="reveal !my-12 text-center font-hand text-[clamp(2.25rem,4.5vw,3.25rem)] leading-tight text-rose-deep">
-                    {noOrphan(s.text)}
-                  </p>
-                ) : s.t === "note" ? (
-                  <blockquote
-                    key={s.text}
-                    className="reveal !my-12 rounded-[1.75rem] bg-background px-7 py-8 text-center text-xl font-semibold leading-relaxed text-foreground shadow-[0_18px_40px_-30px_hsl(20_30%_20%/0.45)] md:px-12 md:py-10 md:text-2xl md:leading-relaxed"
-                  >
-                    {noOrphan(s.text)}
-                  </blockquote>
-                ) : (
-                  <p key={s.text} className="reveal text-pretty">
-                    {noOrphan(s.text)}
-                  </p>
-                ),
-              )}
-              <div className="reveal !mt-14 space-y-2 border-t border-foreground/10 pt-10 text-center text-xl font-semibold leading-relaxed text-foreground md:text-2xl">
-                {a.closing.map((l) => (
-                  <p key={l} className="text-balance">{noOrphan(l)}</p>
-                ))}
-              </div>
-            </div>
-          </div>
-        </section>
-
         {/* professional background */}
-        <section aria-labelledby="bg-title" className="fit-content bg-background py-20 md:py-24">
+        <section aria-labelledby="bg-title" className="fit-content bg-peach/50 py-20 md:py-24">
           <div className="container">
             <h2 id="bg-title" className="reveal text-center font-hand text-[clamp(2.25rem,4.5vw,3.25rem)] leading-tight">
               {a.backgroundTitle.replace(/:$/, "")}

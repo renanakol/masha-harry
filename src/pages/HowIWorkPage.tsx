@@ -4,6 +4,7 @@ import { useMotion } from "@/hooks/use-motion";
 import { SiteHeader } from "@/components/site/SiteHeader";
 import { SiteFooter } from "@/components/site/SiteFooter";
 import { HowIWorkSection } from "@/components/site/HowIWorkSection";
+import { PrinciplesSection } from "@/components/site/PrinciplesSection";
 import { CookieBanner } from "@/components/site/CookieBanner";
 
 /** "איך אני עובדת" – its own page (moved off the home page). */
@@ -18,6 +19,7 @@ export default function HowIWorkPage() {
       <SiteHeader home={false} />
       <main id="main" className="flex-1">
         <HowIWorkSection page />
+        <PrinciplesSection link={false} />
       </main>
       <SiteFooter />
       <CookieBanner />

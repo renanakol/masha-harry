@@ -13,7 +13,7 @@ const tones = ["bg-blush", "bg-sage", "bg-rose", "bg-sage"];
 const tilts = [-1.2, 1, -0.8, 1.3];
 
 /** "ארבעה עקרונות" – four paper cards, each with its own icon. */
-export function PrinciplesSection() {
+export function PrinciplesSection({ link = true }: { link?: boolean }) {
   return (
     <section id="principles" aria-labelledby="principles-title" className="fit-content bg-cream py-16 md:py-20">
       <div className="container">
@@ -37,15 +37,15 @@ export function PrinciplesSection() {
             );
           })}
         </ul>
-        {/* on to the full "איך אני עובדת" page */}
-        <div className="reveal mt-12 flex justify-center">
+        {/* on to the full "איך אני עובדת" page (not on that page itself) */}
+        {link && <div className="reveal mt-12 flex justify-center">
           <Button asChild size="lg" className="gap-2 rounded-full px-8 text-lg">
             <Link to={howRoute}>
               {howIWork.title}
               <ArrowLeft aria-hidden className="h-4 w-4" />
             </Link>
           </Button>
-        </div>
+        </div>}
       </div>
     </section>
   );

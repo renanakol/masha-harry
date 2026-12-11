@@ -25,10 +25,10 @@ export function Hero() {
         />
         {/* soft fade into the page */}
         <div aria-hidden className="absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t from-background to-transparent md:hidden" />
-        <div aria-hidden className="absolute inset-y-0 right-0 hidden w-[55%] bg-gradient-to-l from-background via-background/85 to-transparent md:block" />
+        <div aria-hidden className="absolute inset-y-0 right-0 hidden w-[55%] bg-gradient-to-l from-[#fdf3ee] via-[#fdf3ee]/85 to-transparent md:block" />
       </div>
 
-      <div className="container -mt-10 pb-16 md:mt-0 md:py-28">
+      <div className="container -mt-10 pb-24 md:mt-0 md:pb-32 md:pt-36">
         <div className="max-w-[36rem] md:mr-0 md:w-[50%] lg:w-[46%]">
           <h1 id="brand-title" className="animate-fade-up">
             <span className="animate-fade-up block text-[clamp(2.5rem,4.6vw,3.75rem)] font-medium leading-none tracking-normal text-foreground">{brand.name}</span>
@@ -37,7 +37,7 @@ export function Hero() {
             </span>
           </h1>
 
-          <div className="mt-8 space-y-4 text-[17px] leading-relaxed md:mt-10 md:text-lg">
+          <div className="mt-6 space-y-4 text-[17px] leading-relaxed md:mt-8 md:text-lg">
             <h2 className="letters-load text-balance font-hand text-[clamp(2.5rem,4.6vw,3.875rem)] font-normal leading-[1.05] text-foreground">
               <Letters text={noOrphan(hero.title)} />
             </h2>
@@ -76,6 +76,14 @@ export function Hero() {
           </ul>
         </div>
       </div>
+      {/* a touch of color: soft hills in the brand palette (like the path illustration),
+          flowing into the next section's cream */}
+      <svg aria-hidden viewBox="0 0 1440 160" preserveAspectRatio="none" className="pointer-events-none absolute inset-x-0 bottom-0 h-[70px] w-full md:h-[120px]">
+        <path d="M0 92 C 180 40 340 38 520 70 C 700 102 860 52 1040 48 C 1200 44 1330 70 1440 60 V160 H0 Z" fill="hsl(var(--sage))" opacity=".55" />
+        <path d="M0 112 C 220 70 420 86 600 104 C 800 124 980 76 1180 82 C 1300 86 1380 98 1440 94 V160 H0 Z" fill="hsl(var(--blush))" opacity=".6" />
+        <path d="M0 136 C 260 110 520 120 760 132 C 1000 144 1240 116 1440 124 V160 H0 Z" fill="hsl(var(--rose))" opacity=".55" />
+        <path d="M0 150 C 360 138 720 146 1080 150 C 1260 152 1360 146 1440 146 V160 H0 Z" fill="#fdf0e8" />
+      </svg>
     </section>
   );
 }

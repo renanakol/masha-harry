@@ -53,9 +53,9 @@ export function ContactSection() {
                 </li>
               ))}
             </ul>
-            <div>
+            <div className="flex flex-col items-center">
               <p className="whitespace-nowrap font-hand text-3xl" dir="ltr">{c.social}</p>
-              <ul className="mt-3 flex gap-3">
+              <ul className="mt-3 flex justify-center gap-3">
                 {socials.map(({ icon: Icon, label, href, tone }) => (
                   <li key={label}>
                     <a

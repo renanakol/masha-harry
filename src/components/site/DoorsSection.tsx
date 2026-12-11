@@ -68,7 +68,7 @@ export function DoorsSection() {
                 <Door title={d.title} latin={d.latin} tagline={d.tagline} tone={d.key} open={opening === d.key} titleAs="h3" />
               </Link>
 
-              <div className="mt-10 max-w-[34ch] space-y-3 text-[17px] leading-relaxed">
+              <div className="mt-10 max-w-[34ch] flex-1 space-y-3 text-[17px] leading-relaxed">
                 <p className="text-foreground/75">{noOrphan(d.topics)}</p>
                 <p>{noOrphan(d.text)}</p>
               </div>
