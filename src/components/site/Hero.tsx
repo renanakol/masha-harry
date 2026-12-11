@@ -78,12 +78,6 @@ export function Hero() {
       </div>
       {/* a touch of color: soft hills in the brand palette (like the path illustration),
           flowing into the next section's cream */}
-      <svg aria-hidden viewBox="0 0 1440 160" preserveAspectRatio="none" className="pointer-events-none absolute inset-x-0 bottom-0 h-[70px] w-full md:h-[120px]">
-        <path d="M0 92 C 180 40 340 38 520 70 C 700 102 860 52 1040 48 C 1200 44 1330 70 1440 60 V160 H0 Z" fill="hsl(var(--sage))" opacity=".55" />
-        <path d="M0 112 C 220 70 420 86 600 104 C 800 124 980 76 1180 82 C 1300 86 1380 98 1440 94 V160 H0 Z" fill="hsl(var(--blush))" opacity=".6" />
-        <path d="M0 136 C 260 110 520 120 760 132 C 1000 144 1240 116 1440 124 V160 H0 Z" fill="hsl(var(--rose))" opacity=".55" />
-        <path d="M0 150 C 360 138 720 146 1080 150 C 1260 152 1360 146 1440 146 V160 H0 Z" fill="#fdf0e8" />
-      </svg>
     </section>
   );
 }
