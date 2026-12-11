@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
-import { Menu, X } from "lucide-react";
+import { Home, Menu, X } from "lucide-react";
 import { nav } from "@/content/site";
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
@@ -39,8 +39,8 @@ export function SiteHeader({ home = true, localIds = [] }: { home?: boolean; loc
       )}
     >
       <div className="container flex h-16 items-center justify-between gap-6 md:h-20">
-        <Link to="/" aria-label="Masha Harry – דף הבית" className="shrink-0">
-          <img src="/img/logo.svg" alt="Masha Harry – Fuel what matters | Therapy & Coaching" className="h-12 w-auto md:h-16" width={700} height={375} />
+        <Link to="/" aria-label="Masha Harry – דף הבית" className="grid h-11 w-11 shrink-0 place-items-center rounded-full border border-foreground/15 bg-background/70 text-rose-deep transition-colors hover:bg-peach md:h-12 md:w-12">
+          <Home className="h-5 w-5 md:h-6 md:w-6" strokeWidth={1.6} aria-hidden />
         </Link>
 
         <nav aria-label="ניווט ראשי" className="hidden lg:block">
