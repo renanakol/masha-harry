@@ -15,8 +15,6 @@ import { walkThrough } from "@/lib/walkThrough";
  * with its title; the explanation sits underneath. Hovering opens the door a
  * little; clicking swings it open and then goes to that service's page.
  */
-// the first paragraph names two entry points ("לפעמים… לפעמים…"): one per door
-const entryPoints = doors.paragraphs[0].split(/(?<=\.) (?=לפעמים)/);
 
 export function DoorsSection() {
   const navigate = useNavigate();
@@ -40,21 +38,9 @@ export function DoorsSection() {
           {doors.title}
         </SectionTitle>
 
-        {/* intro: the two entry points (each with its door's color) beside the shared direction */}
-        <div className="mx-auto mt-10 grid max-w-5xl gap-8 text-[17px] leading-relaxed md:mt-14 md:grid-cols-2 md:gap-14 md:text-lg lg:gap-20">
-          <ul className="space-y-5">
-            {entryPoints.map((t, i) => (
-              <li key={t} className="reveal flex gap-4">
-                <span aria-hidden className={`mt-2.5 h-3 w-3 shrink-0 rounded-full ${i === 0 ? "bg-blush" : "bg-sage"}`} />
-                <span className="text-pretty text-foreground/85">{noOrphan(t)}</span>
-              </li>
-            ))}
-          </ul>
-          <div className="space-y-5 md:border-r-2 md:border-foreground/10 md:pr-10 lg:pr-14">
-            <p className="reveal text-xl font-semibold leading-snug text-foreground md:text-[1.375rem]">{noOrphan(doors.paragraphs[1])}</p>
-            <p className="reveal text-pretty text-foreground/80">{noOrphan(doors.paragraphs[2])}</p>
-          </div>
-        </div>
+        <p className="reveal mx-auto mt-6 max-w-2xl text-pretty text-center text-lg leading-relaxed text-foreground/85 md:mt-8 md:text-xl md:leading-relaxed">
+          {noOrphan(doors.intro)}
+        </p>
 
         <ul className="mx-auto mt-16 grid max-w-5xl gap-16 md:grid-cols-2 md:gap-12 lg:gap-20">
           {doors.items.map((d) => (

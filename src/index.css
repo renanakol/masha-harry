@@ -114,3 +114,12 @@
   main > section > * { width: 100%; }
 }
 
+
+/* hero testimonials: a slow sideways run, paused on hover */
+@keyframes marquee { to { transform: translateX(-50%); } }
+.marquee-track { animation: marquee 90s linear infinite; }
+.marquee:hover .marquee-track { animation-play-state: paused; }
+@media (prefers-reduced-motion: reduce) {
+  .marquee { overflow-x: auto; }
+  .marquee-track { animation: none; }
+}

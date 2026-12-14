@@ -1,6 +1,6 @@
 import { SiteHeader } from "@/components/site/SiteHeader";
 import { Hero } from "@/components/site/Hero";
-import { VoicesSection } from "@/components/site/VoicesSection";
+import { IntroSection } from "@/components/site/IntroSection";
 import { CredoSection } from "@/components/site/CredoSection";
 import { DoorsSection } from "@/components/site/DoorsSection";
 import { PrinciplesSection } from "@/components/site/PrinciplesSection";
@@ -19,7 +19,7 @@ export default function Index() {
       <SiteHeader />
       <main id="main">
         <Hero />
-        <VoicesSection />
+        <IntroSection />
         <CredoSection />
         <DoorsSection />
         <PrinciplesSection />

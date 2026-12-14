@@ -1,19 +1,22 @@
-import { BriefcaseBusiness, GraduationCap } from "lucide-react";
-import { brand, hero } from "@/content/site";
+import { brand, hero, testimonials as general, therapyPage } from "@/content/site";
 import { noOrphan } from "@/lib/typography";
+import { cn } from "@/lib/utils";
 import { Letters } from "./Letters";
 
-const credentialIcons = { degree: GraduationCap, experience: BriefcaseBusiness } as const;
+const testimonials = [
+  ...general,
+  ...therapyPage.testimonials.map((t) => ({ name: t.name, quote: Array.isArray(t.quote) ? t.quote.join(" ") : t.quote })),
+];
 
 /**
- * First screen: Masha's garden photo with the opening message on the light side –
- * name, what she does (incl. which therapy), "לא צריך לפתור הכל…" and the credentials.
+ * First screen, kept short: Masha's garden photo, her name, what she does,
+ * "לא צריך לפתור הכל…" and the testimonials running sideways underneath.
  * Phones: the photo on top, the text under it.
  */
 export function Hero() {
   const [t1, latin, t2] = brand.taglineParts;
   return (
-    <section id="top" aria-labelledby="brand-title" className="relative isolate overflow-hidden md:flex md:min-h-[100dvh] md:items-center">
+    <section id="top" aria-labelledby="brand-title" className="relative isolate overflow-hidden bg-[#fdf3ee] md:flex md:min-h-[100dvh] md:items-center">
       <div className="relative h-[52svh] min-h-[300px] md:absolute md:inset-0 md:-z-10 md:h-auto">
         <img
           src="/img/hero.webp"
@@ -24,12 +27,12 @@ export function Hero() {
           className="h-full w-full object-cover object-[22%_center] md:object-[left_center]"
         />
         {/* soft fade into the page */}
-        <div aria-hidden className="absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t from-background to-transparent md:hidden" />
+        <div aria-hidden className="absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t from-[#fdf3ee] to-transparent md:hidden" />
         <div aria-hidden className="absolute inset-y-0 right-0 hidden w-[55%] bg-gradient-to-l from-[#fdf3ee] via-[#fdf3ee]/85 to-transparent md:block" />
       </div>
 
       <div className="container -mt-10 pb-24 md:mt-0 md:pb-32 md:pt-36">
-        <div className="max-w-[36rem] md:mr-0 md:w-[50%] lg:w-[46%]">
+        <div className="max-w-[36rem] md:mr-0 md:w-[50%] lg:w-[46%] min-w-0">
           <h1 id="brand-title" className="animate-fade-up">
             <span className="animate-fade-up block text-[clamp(2.5rem,4.6vw,3.75rem)] font-medium leading-none tracking-normal text-foreground">{brand.name}</span>
             <span className="mt-3 block text-[clamp(1.0625rem,1.6vw,1.375rem)] font-medium tracking-[0.03em] text-sage-deep">
@@ -37,47 +40,35 @@ export function Hero() {
             </span>
           </h1>
 
-          <div className="mt-6 space-y-4 text-[17px] leading-relaxed md:mt-8 md:text-lg">
-            <h2 className="letters-load text-balance font-hand text-[clamp(2.5rem,4.6vw,3.875rem)] font-normal leading-[1.05] text-foreground">
-              <Letters text={noOrphan(hero.title)} />
-            </h2>
-            <p className="animate-fade-up text-pretty text-foreground/85 [animation-delay:250ms]">{noOrphan(hero.lead)}</p>
-            <p className="animate-fade-up text-foreground/85 [animation-delay:320ms]">
-              {hero.steps.map((s) => (
-                <span key={s} className="block">
-                  {noOrphan(s)}
-                </span>
-              ))}
-            </p>
-            <p className="animate-fade-up border-r-[3px] border-primary/70 pr-4 font-semibold [animation-delay:400ms]">{noOrphan(hero.note)}</p>
-          </div>
+          <h2 className="letters-load mt-6 text-balance font-hand text-[clamp(2.5rem,4.6vw,3.875rem)] font-normal leading-[1.05] text-foreground md:mt-8">
+            <Letters text={noOrphan(hero.title)} />
+          </h2>
 
-          {/* credentials: present but quiet */}
-          <ul
-            aria-label="השכלה וניסיון"
-            className="mt-8 flex animate-fade-up flex-wrap items-center gap-x-6 gap-y-2.5 border-t border-foreground/10 pt-5 text-[13px] text-muted-foreground [animation-delay:480ms] md:text-sm"
+          {/* testimonials, running sideways (pause on hover) */}
+          <div
+            aria-label="המלצות"
+            role="region"
+            dir="ltr"
+            className="marquee mt-10 animate-fade-up overflow-hidden [animation-delay:400ms] [mask-image:linear-gradient(to_left,transparent,#000_8%,#000_92%,transparent)] md:mt-14"
           >
-            {hero.credentials.map(({ icon, latin: l, label }) => {
-              const Icon = credentialIcons[icon];
-              return (
-                <li key={label} className="flex items-center gap-2">
-                  <Icon aria-hidden className="h-4 w-4 shrink-0 text-sage-deep/80" strokeWidth={1.6} />
-                  <span>
-                    {l && (
-                      <>
-                        <bdi dir="ltr">{l}</bdi>{" "}
-                      </>
-                    )}
-                    {noOrphan(label)}
-                  </span>
+            <ul className="marquee-track flex w-max items-stretch">
+              {[...testimonials, ...testimonials].map((t, idx) => (
+                <li
+                  key={idx}
+                  dir="rtl"
+                  aria-hidden={idx >= testimonials.length}
+                  className={cn("ml-4 shrink-0 rounded-sm bg-background/90 px-5 py-4 shadow-sm ring-1 ring-foreground/5", t.quote.length > 300 ? "w-[27rem]" : "w-[20rem]")}
+                >
+                  <figure className="flex h-full flex-col justify-between gap-3">
+                    <blockquote className="text-[14.5px] italic leading-relaxed text-foreground/85">"{noOrphan(t.quote)}"</blockquote>
+                    <figcaption className="text-sm font-semibold text-foreground">{t.name}</figcaption>
+                  </figure>
                 </li>
-              );
-            })}
-          </ul>
+              ))}
+            </ul>
+          </div>
         </div>
       </div>
-      {/* a touch of color: soft hills in the brand palette (like the path illustration),
-          flowing into the next section's cream */}
     </section>
   );
 }
