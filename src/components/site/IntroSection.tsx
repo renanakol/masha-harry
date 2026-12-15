@@ -16,7 +16,7 @@ const credentialIcons = { degree: GraduationCap, experience: BriefcaseBusiness }
 export function IntroSection() {
   return (
     <section id="intro" aria-labelledby="about-teaser-title" className="bg-background py-14 md:py-16">
-      <div className="container grid max-w-5xl items-center gap-12 md:grid-cols-[1fr_auto] md:gap-16 lg:gap-20">
+      <div className="container grid max-w-5xl items-center gap-12 md:items-stretch md:grid-cols-[1fr_auto] md:gap-16 lg:gap-20">
         <div className="min-w-0">
           <p className="reveal text-pretty text-xl leading-relaxed text-foreground md:text-[1.375rem] md:leading-relaxed">{noOrphan(hero.lead)}</p>
           <p className="reveal mt-4 text-lg leading-relaxed text-foreground/80">
@@ -65,7 +65,7 @@ export function IntroSection() {
         </div>
 
         {/* Masha's video – pass src="/video/…mp4" when it's ready */}
-        <VideoPlaceholder label="סרטון של מאשה" className="reveal mx-auto w-[15rem] md:w-[16rem]" />
+        <VideoPlaceholder fill label="סרטון של מאשה" className="reveal mx-auto w-[15rem] md:max-w-none md:w-[18rem]" />
       </div>
     </section>
   );

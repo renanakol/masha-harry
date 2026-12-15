@@ -11,16 +11,19 @@ export function VideoPlaceholder({
   poster = "/img/includes.webp",
   label,
   className,
+  fill = false,
 }: {
   src?: string;
   poster?: string;
   label: string;
   className?: string;
+  /** on desktop, stretch to the height of the column beside it */
+  fill?: boolean;
 }) {
   return (
     <div className={cn("relative mx-auto w-full max-w-[18rem]", className)}>
-      <div className="border-[3px] border-foreground/75">
-        <div className="relative aspect-[9/16] overflow-hidden bg-foreground/10">
+      <div className={cn("border-[3px] border-foreground/75", fill && "md:h-full")}>
+        <div className={cn("relative aspect-[9/16] overflow-hidden bg-foreground/10", fill && "md:aspect-auto md:h-full")}>
           {src ? (
             <video src={src} poster={poster} controls playsInline preload="none" aria-label={label} className="h-full w-full object-cover" />
           ) : (
