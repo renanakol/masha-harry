@@ -102,19 +102,6 @@
 }
 
 
-/* ---------- Every home-page section fills at least one screen ---------- */
-@layer components {
-  main > section:not(.fit-content) {
-    min-height: 100vh;
-    min-height: 100svh;
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-  }
-  main > section > * { width: 100%; }
-}
-
-
 /* hero testimonials: a slow sideways run, paused on hover */
 @keyframes marquee { to { transform: translateX(-50%); } }
 .marquee-track { animation: marquee 90s linear infinite; }

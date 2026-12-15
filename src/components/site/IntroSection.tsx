@@ -10,28 +10,25 @@ import { VideoPlaceholder } from "./VideoPlaceholder";
 const credentialIcons = { degree: GraduationCap, experience: BriefcaseBusiness } as const;
 
 /**
- * Second screen: what she does (the text that used to sit in the hero) with
- * her degrees, and under it a short "בואו נכיר" beside her video.
+ * Second screen, in one view: what she does (the text that used to sit in the
+ * hero), her degrees and a short "בואו נכיר", beside her video.
  */
 export function IntroSection() {
   return (
-    <section id="intro" aria-labelledby="about-teaser-title" className="bg-background py-20 md:py-28">
-      <div className="container max-w-5xl">
-        <div className="mx-auto max-w-2xl text-center">
-          <p className="reveal text-pretty text-xl leading-relaxed text-foreground md:text-2xl md:leading-relaxed">{noOrphan(hero.lead)}</p>
-          <p className="reveal mt-6 text-lg leading-relaxed text-foreground/80 md:text-xl">
+    <section id="intro" aria-labelledby="about-teaser-title" className="bg-background py-14 md:py-16">
+      <div className="container grid max-w-5xl items-center gap-12 md:grid-cols-[1fr_auto] md:gap-16 lg:gap-20">
+        <div className="min-w-0">
+          <p className="reveal text-pretty text-xl leading-relaxed text-foreground md:text-[1.375rem] md:leading-relaxed">{noOrphan(hero.lead)}</p>
+          <p className="reveal mt-4 text-lg leading-relaxed text-foreground/80">
             {hero.steps.map((s) => (
               <span key={s} className="block">
                 {noOrphan(s)}
               </span>
             ))}
           </p>
-          <p className="reveal mt-6 text-pretty text-lg font-semibold md:text-xl">{noOrphan(hero.note)}</p>
+          <p className="reveal mt-4 text-pretty text-lg font-semibold">{noOrphan(hero.note)}</p>
 
-          <ul
-            aria-label="השכלה וניסיון"
-            className="reveal mt-10 flex flex-wrap items-center justify-center gap-x-7 gap-y-3 border-t border-foreground/10 pt-7 text-sm text-foreground/70 md:text-[15px]"
-          >
+          <ul aria-label="השכלה וניסיון" className="reveal mt-6 flex flex-wrap gap-x-6 gap-y-2 text-sm text-foreground/70 md:text-[15px]">
             {hero.credentials.map(({ icon, latin: l, label }) => {
               const Icon = credentialIcons[icon];
               return (
@@ -49,18 +46,15 @@ export function IntroSection() {
               );
             })}
           </ul>
-        </div>
 
-        {/* "בואו נכיר" beside Masha's video – pass src="/video/…mp4" when it's ready */}
-        <div className="mt-20 grid items-center gap-12 md:mt-24 md:grid-cols-[0.8fr_1.2fr] md:gap-16">
-          <VideoPlaceholder label="סרטון של מאשה" className="reveal mx-auto max-w-[17rem] md:max-w-[19rem]" />
-          <div className="min-w-0 space-y-3">
-            <SectionTitle id="about-teaser-title" className="text-rose-deep">{aboutPage.title}</SectionTitle>
-            <p className="reveal text-pretty text-lg leading-relaxed text-foreground/80 md:text-xl md:leading-relaxed">
-              <Hello />
-            </p>
-            <div className="reveal !mt-6 flex justify-end">
-              <Button asChild className="gap-2 rounded-full px-6">
+          {/* a short "בואו נכיר", leading to the full page */}
+          <div className="mt-10 border-t border-foreground/10 pt-8">
+            <SectionTitle id="about-teaser-title" className="text-[clamp(2.25rem,4vw,3rem)] text-rose-deep">{aboutPage.title}</SectionTitle>
+            <div className="mt-2 flex flex-col gap-5 lg:flex-row lg:items-end lg:justify-between">
+              <p className="reveal max-w-[34rem] text-pretty text-lg leading-relaxed text-foreground/80">
+                <Hello />
+              </p>
+              <Button asChild className="reveal shrink-0 gap-2 self-end rounded-full px-6">
                 <Link to={aboutRoute}>
                   {aboutPage.title}
                   <ArrowLeft aria-hidden className="h-4 w-4" />
@@ -69,6 +63,9 @@ export function IntroSection() {
             </div>
           </div>
         </div>
+
+        {/* Masha's video – pass src="/video/…mp4" when it's ready */}
+        <VideoPlaceholder label="סרטון של מאשה" className="reveal mx-auto w-[15rem] md:w-[16rem]" />
       </div>
     </section>
   );

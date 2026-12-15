@@ -12,7 +12,7 @@ import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/
  */
 export function CredoSection() {
   return (
-    <section id="credo" aria-labelledby="credo-title" className="bg-background py-20 md:py-28">
+    <section id="credo" aria-labelledby="credo-title" className="bg-background pb-20 pt-10 md:pb-28 md:pt-14">
       <div className="container grid gap-10 md:grid-cols-[0.95fr_1.05fr] md:grid-rows-[auto_auto] md:gap-x-16 md:gap-y-12 lg:gap-x-24">
         {/* right: title, opening and the question */}
         <div className="space-y-6 md:col-start-1 md:row-start-1 md:self-end">

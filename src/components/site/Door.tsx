@@ -45,6 +45,10 @@ export function Door({
           {/* panels */}
           <span aria-hidden className="absolute inset-x-[14%] top-[9%] h-[40%] rounded-t-full border-2 border-foreground/10" />
           <span aria-hidden className="absolute inset-x-[14%] bottom-[7%] h-[36%] rounded-[6px] border-2 border-foreground/10" />
+          {/* an invitation on the lower panel */}
+          <span aria-hidden className="absolute inset-x-[14%] bottom-[7%] grid h-[36%] place-items-center font-hand text-[2.25rem] leading-none text-white drop-shadow-[0_1px_2px_hsl(20_30%_20%/0.25)]">
+            הכנסו
+          </span>
           {/* knob */}
           <span aria-hidden className="absolute left-[10%] top-[56%] h-4 w-4 rounded-full bg-[radial-gradient(circle_at_35%_30%,hsl(40_80%_92%),hsl(30_35%_62%))] shadow-[0_2px_3px_hsl(20_30%_20%/0.35)]" />
           {/* pinned paper sign */}

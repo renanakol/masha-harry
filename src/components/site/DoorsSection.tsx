@@ -32,7 +32,7 @@ export function DoorsSection() {
 
   return (
     <>
-    <section id="doors" aria-labelledby="doors-title" className="bg-sand/35 py-20 md:py-28">
+    <section id="doors" aria-labelledby="doors-title" className="bg-sand/35 pb-14 pt-20 md:pb-16 md:pt-28">
       <div className="container">
         <SectionTitle id="doors-title" className="text-center">
           {doors.title}
@@ -75,7 +75,7 @@ export function DoorsSection() {
     </section>
 
     {/* "מתלבטים בין טיפול לאימון?" – its own white band under the doors */}
-    <section id="undecided" aria-label={undecided.title} className="bg-background py-20 md:py-28">
+    <section id="undecided" aria-label={undecided.title} className="bg-background py-12 md:py-16">
       <div className="container">
         <div className="mx-auto max-w-3xl">
           <div className="reveal">
