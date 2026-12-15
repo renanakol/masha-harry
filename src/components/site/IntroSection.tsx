@@ -50,8 +50,8 @@ export function IntroSection() {
           {/* a short "בואו נכיר", leading to the full page */}
           <div className="mt-10 border-t border-foreground/10 pt-8">
             <SectionTitle id="about-teaser-title" className="text-[clamp(2.25rem,4vw,3rem)] text-rose-deep">{aboutPage.title}</SectionTitle>
-            <div className="mt-2 flex flex-col gap-5 lg:flex-row lg:items-end lg:justify-between">
-              <p className="reveal max-w-[34rem] text-pretty text-lg leading-relaxed text-foreground/80">
+            <div className="mt-2 flex flex-col gap-5">
+              <p className="reveal text-pretty text-lg leading-relaxed text-foreground/80">
                 <Hello />
               </p>
               <Button asChild className="reveal shrink-0 gap-2 self-end rounded-full px-6">
