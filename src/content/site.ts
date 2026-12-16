@@ -105,7 +105,7 @@ export const howRoute = "/איך-אני-עובדת";
 
 // "שתי דלתות. אותה מטרה" (new copy) – DoorsSection.tsx and the service pages
 export const doors = {
-  title: "שתי דלתות.\u2003 אותה מטרה",
+  title: "שתי דלתות. אותה מטרה",
   // the client's one-line intro (14.12)
   intro: "נקודת הכניסה עשויה להיות שונה, אבל הכיוון משותף: להרחיב את היכולת לבחור, להתמודד ולפעול בהתאם למה שחשוב לך.",
   items: [

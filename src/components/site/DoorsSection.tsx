@@ -79,7 +79,7 @@ export function DoorsSection() {
       <div className="container">
         <div className="mx-auto max-w-3xl">
           <div className="reveal">
-          <Note tilt={-0.8} className="bg-peach/60 px-6 pb-9 pt-12 md:px-12 md:pb-11 md:pt-14">
+          <Note tilt={-0.8} className="bg-peach/60 px-6 pb-9 pt-12 text-center md:px-12 md:pb-11 md:pt-14 md:text-right">
             <Pin className="left-1/2 top-4 -translate-x-1/2" />
             <h3 className="font-hand text-[clamp(2rem,4vw,3rem)] leading-tight text-rose-deep">{undecided.title}</h3>
             <p className="mt-1 text-xl font-semibold md:text-2xl">{undecided.subtitle}</p>
@@ -90,8 +90,8 @@ export function DoorsSection() {
                 </p>
               ))}
             </div>
-            <div className="mt-7 flex flex-col items-start gap-6 md:flex-row md:items-center md:justify-between">
-              <p className="border-r-4 border-primary pr-4 text-lg font-semibold md:text-xl">{noOrphan(undecided.closing)}</p>
+            <div className="mt-7 flex flex-col items-center gap-6 md:flex-row md:items-center md:justify-between">
+              <p className="text-balance text-lg md:border-r-4 md:border-primary md:pr-4 md:text-pretty font-semibold md:text-xl">{noOrphan(undecided.closing)}</p>
               <WhatsAppCta label={undecided.cta} className="px-7" />
             </div>
           </Note>

@@ -26,20 +26,20 @@ export function ContactSection() {
   return (
     <section id="contact" aria-labelledby="contact-title" className="relative overflow-hidden bg-tan py-14 md:py-28">
       <div className="container grid items-center gap-12 md:grid-cols-[1.2fr_0.8fr] md:gap-16">
-        <div>
+        <div className="text-center md:text-right">
           <SectionTitle id="contact-title" className="text-balance text-[clamp(2.25rem,4.4vw,3.75rem)]">{closing.title}</SectionTitle>
           <div className="reveal mt-6 space-y-1 text-[17px] leading-relaxed text-foreground/85 md:text-xl">
             {closing.paragraphs.map((p) => (
               <p key={p} className="text-pretty">{noOrphan(p)}</p>
             ))}
           </div>
-          <div className="reveal mt-6 flex flex-col items-start gap-4 sm:flex-row sm:items-center sm:gap-8">
+          <div className="reveal mt-6 flex flex-col items-center gap-4 md:items-start sm:flex-row sm:items-center sm:gap-8">
             <p className="font-hand text-[1.75rem] leading-snug md:text-[2rem]">{noOrphan(closing.invite)}</p>
             <WhatsAppCta label={closing.cta} size="lg" className="bg-cream px-10 text-lg text-black hover:bg-white" />
           </div>
 
           <div className="reveal mt-8 grid grid-cols-[1fr_auto] items-center gap-6 border-t-2 border-foreground/80 pt-8 md:grid-cols-2 md:gap-8">
-            <ul className="space-y-3 text-[15px] md:text-[16px]">
+            <ul className="space-y-3 text-right text-[15px] md:text-[16px]">
               {details.map(({ icon: Icon, label, href, ltr }) => (
                 <li key={label} className="flex items-center gap-3">
                   <Icon className="h-4 w-4 shrink-0 text-foreground" />

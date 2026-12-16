@@ -55,7 +55,7 @@ export function IntroSection() {
                 <p className="reveal text-pretty text-[17px] leading-relaxed text-foreground/80 md:text-lg">
                   <Hello />
                 </p>
-                <Button asChild className="reveal shrink-0 gap-2 self-end rounded-full px-6">
+                <Button asChild className="reveal shrink-0 gap-2 self-start rounded-full px-6 md:self-end">
                 <Link to={aboutRoute}>
                   {aboutPage.title}
                   <ArrowLeft aria-hidden className="h-4 w-4" />
