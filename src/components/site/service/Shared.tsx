@@ -23,10 +23,14 @@ export function ServiceHero({
   return (
     <section
       aria-labelledby="service-title"
-      className={cn(tone === "therapy" ? "bg-blush/20" : "bg-sage/20", "pb-20 pt-32 md:pb-24 md:pt-40")}
+      className={cn(tone === "therapy" ? "bg-blush/20" : "bg-sage/20", "pb-14 pt-24 md:pb-24 md:pt-40")}
     >
       <div className="container grid items-center gap-12 md:grid-cols-[1.2fr_0.8fr] md:gap-16">
         <div className="max-w-[60ch] text-[17px] leading-[1.8] md:text-lg">
+          {/* phones: the door small, beside the title */}
+          <div className="reveal float-left mb-2 mr-4 w-[7.5rem] md:hidden">
+            <Door title={title} latin={latin} tone={tone} open />
+          </div>
           <h1 id="service-title" className="letters-load flex flex-wrap items-baseline gap-x-4 font-hand text-[clamp(3rem,6.5vw,5.25rem)] leading-none">
             <Letters text={title} />
             {latin && (
@@ -37,7 +41,7 @@ export function ServiceHero({
           </h1>
           <div className="mt-6 space-y-4">{children}</div>
         </div>
-        <div className="reveal order-first md:order-none">
+        <div className="reveal hidden md:block">
           <Door title={title} latin={latin} tone={tone} open className="max-w-[14rem] md:max-w-[17rem]" />
         </div>
       </div>
@@ -79,10 +83,10 @@ export function OtherService({ current }: { current: "therapy" | "coaching" }) {
   const text = isTherapy ? crossLinks.toTherapy.text : crossLinks.toCoaching.text;
   const [l1, l2] = crossLinks.toTherapy.link;
   return (
-    <section aria-label={other.title} className={cn("fit-content py-14 md:py-16", isTherapy ? "bg-background" : "bg-peach/60")}>
+    <section aria-label={other.title} className={cn("fit-content py-10 md:py-16", isTherapy ? "bg-background" : "bg-peach/60")}>
       <div className="container">
-        <div className="reveal mx-auto flex max-w-3xl flex-col items-center gap-6 text-center md:flex-row md:gap-8 md:text-right">
-          <span aria-hidden className={cn("h-20 w-14 shrink-0 rounded-t-full border-4 border-background shadow-md ring-1 ring-foreground/10", isTherapy ? "bg-blush" : "bg-sage")} />
+        <div className="reveal mx-auto flex max-w-3xl flex-row items-center gap-5 text-right md:gap-8">
+          <span aria-hidden className={cn("h-16 w-11 shrink-0 rounded-t-full md:h-20 md:w-14 border-4 border-background shadow-md ring-1 ring-foreground/10", isTherapy ? "bg-blush" : "bg-sage")} />
           <div>
             <p className="text-pretty text-lg leading-relaxed md:text-xl">{noOrphan(text)}</p>
             <Link

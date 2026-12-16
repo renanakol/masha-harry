@@ -24,7 +24,7 @@ export function ContactSection() {
   ];
 
   return (
-    <section id="contact" aria-labelledby="contact-title" className="relative overflow-hidden bg-tan py-20 md:py-28">
+    <section id="contact" aria-labelledby="contact-title" className="relative overflow-hidden bg-tan py-14 md:py-28">
       <div className="container grid items-center gap-12 md:grid-cols-[1.2fr_0.8fr] md:gap-16">
         <div>
           <SectionTitle id="contact-title" className="text-balance text-[clamp(2.25rem,4.4vw,3.75rem)]">{closing.title}</SectionTitle>
@@ -33,13 +33,13 @@ export function ContactSection() {
               <p key={p} className="text-pretty">{noOrphan(p)}</p>
             ))}
           </div>
-          <div className="reveal mt-8 flex flex-col items-start gap-5 sm:flex-row sm:items-center sm:gap-8">
+          <div className="reveal mt-6 flex flex-col items-start gap-4 sm:flex-row sm:items-center sm:gap-8">
             <p className="font-hand text-[1.75rem] leading-snug md:text-[2rem]">{noOrphan(closing.invite)}</p>
             <WhatsAppCta label={closing.cta} size="lg" className="bg-cream px-10 text-lg text-black hover:bg-white" />
           </div>
 
-          <div className="reveal mt-8 grid gap-8 border-t-2 border-foreground/80 pt-8 sm:grid-cols-2">
-            <ul className="space-y-3 text-[16px]">
+          <div className="reveal mt-8 grid grid-cols-[1fr_auto] items-center gap-6 border-t-2 border-foreground/80 pt-8 md:grid-cols-2 md:gap-8">
+            <ul className="space-y-3 text-[15px] md:text-[16px]">
               {details.map(({ icon: Icon, label, href, ltr }) => (
                 <li key={label} className="flex items-center gap-3">
                   <Icon className="h-4 w-4 shrink-0 text-foreground" />
@@ -71,11 +71,13 @@ export function ContactSection() {
                 ))}
               </ul>
             </div>
+            {/* phones: her photo small, beside the details */}
+            <img src="/img/contact.webp" alt="" width={768} height={1152} loading="lazy" className="row-span-2 row-start-1 col-start-2 aspect-[3/4] w-28 border-[3px] border-foreground/75 object-cover md:hidden" />
           </div>
         </div>
 
         {/* Masha's photo as a taped print */}
-        <div className="reveal relative mx-auto w-full max-w-sm">
+        <div className="reveal relative mx-auto hidden w-full max-w-sm md:block">
           <Note tilt={0} className="border-[3px] border-foreground/75 bg-transparent p-0 shadow-none">
             <img src="/img/contact.webp" alt="מאשה מחייכת" width={768} height={1152} loading="lazy" className="aspect-[3/4] w-full object-cover" />
           </Note>

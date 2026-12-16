@@ -12,6 +12,7 @@ export function VideoPlaceholder({
   label,
   className,
   fill = false,
+  compact = false,
 }: {
   src?: string;
   poster?: string;
@@ -19,6 +20,8 @@ export function VideoPlaceholder({
   className?: string;
   /** on desktop, stretch to the height of the column beside it */
   fill?: boolean;
+  /** a small thumbnail (phones): smaller play button */
+  compact?: boolean;
 }) {
   return (
     <div className={cn("relative mx-auto w-full max-w-[18rem]", className)}>
@@ -33,12 +36,12 @@ export function VideoPlaceholder({
               <span
                 role="img"
                 aria-label={label}
-                className="absolute left-1/2 top-[64%] flex h-16 w-16 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full bg-primary/95 text-primary-foreground shadow-[0_10px_30px_-8px_hsl(6_60%_40%/0.6)] ring-8 ring-background/35"
+                className={cn("absolute left-1/2 top-[64%] flex -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full bg-primary/95 text-primary-foreground shadow-[0_10px_30px_-8px_hsl(6_60%_40%/0.6)]", compact ? "h-10 w-10 ring-4 ring-background/35" : "h-16 w-16 ring-8 ring-background/35")}
               >
-                <Play className="h-7 w-7 translate-x-[-2px] fill-current" />
+                <Play className={cn("translate-x-[-2px] fill-current", compact ? "h-4 w-4" : "h-7 w-7")} />
               </span>
               {/* fake progress bar, so it reads as a video */}
-              <span aria-hidden className="absolute inset-x-4 bottom-4 h-1 overflow-hidden rounded-full bg-background/40">
+              <span aria-hidden className="absolute inset-x-3 bottom-3 h-1 overflow-hidden rounded-full bg-background/40">
                 <span className="block h-full w-1/4 bg-background" />
               </span>
             </>

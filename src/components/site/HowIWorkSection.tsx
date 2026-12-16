@@ -21,7 +21,7 @@ function split(p: string) {
 
 export function HowIWorkSection({ page = false }: { page?: boolean }) {
   return (
-    <section id="how" aria-labelledby="how-title" className={page ? "bg-background pb-20 pt-32 md:pb-28 md:pt-40" : "bg-background py-20 md:py-28"}>
+    <section id="how" aria-labelledby="how-title" className={page ? "bg-background pb-14 pt-24 md:pb-28 md:pt-40" : "bg-background py-14 md:py-28"}>
       <div className="container">
         <div className="text-center">
           <SectionTitle id="how-title" as={page ? "h1" : "h2"}>{howIWork.title}</SectionTitle>
@@ -29,22 +29,22 @@ export function HowIWorkSection({ page = false }: { page?: boolean }) {
         </div>
 
         {/* the two experts: one card, two equal halves joined by a "+" */}
-        <div className="reveal relative mx-auto mt-14 grid max-w-4xl overflow-hidden rounded-[2rem] shadow-[0_18px_44px_-28px_hsl(20_30%_20%/0.45)] md:grid-cols-2">
-          <p className="flex items-center justify-center bg-blush/25 px-8 py-10 text-center text-lg font-medium leading-relaxed md:px-12 md:py-14 md:text-xl">
+        <div className="reveal relative mx-auto mt-10 grid max-w-4xl grid-cols-2 overflow-hidden rounded-[1.5rem] shadow-[0_18px_44px_-28px_hsl(20_30%_20%/0.45)] md:mt-14 md:rounded-[2rem]">
+          <p className="flex items-center justify-center bg-blush/25 px-4 py-7 text-center text-[14px] font-medium md:px-12 md:py-14 md:text-xl leading-relaxed">
             {noOrphan(howIWork.me)}
           </p>
-          <p className="flex items-center justify-center bg-sage/25 px-8 py-10 text-center text-lg font-semibold leading-relaxed md:px-12 md:py-14 md:text-xl">
+          <p className="flex items-center justify-center bg-sage/25 px-4 py-7 text-center text-[14px] font-semibold md:px-12 md:py-14 md:text-xl leading-relaxed">
             {noOrphan(howIWork.you)}
           </p>
           <span
             aria-hidden
-            className="absolute left-1/2 top-1/2 z-10 flex h-12 w-12 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full bg-background text-rose-deep shadow-md ring-4 ring-background/60"
+            className="absolute left-1/2 top-1/2 z-10 flex h-9 w-9 -translate-x-1/2 -translate-y-1/2 md:h-12 md:w-12 items-center justify-center rounded-full bg-background text-rose-deep shadow-md ring-4 ring-background/60"
           >
-            <Plus className="h-6 w-6" strokeWidth={2.5} />
+            <Plus className="h-4 w-4 md:h-6 md:w-6" strokeWidth={2.5} />
           </span>
         </div>
 
-        <Accordion type="single" collapsible defaultValue="p0" className="reveal mx-auto mt-16 max-w-3xl">
+        <Accordion type="single" collapsible defaultValue="p0" className="reveal mx-auto mt-10 max-w-3xl md:mt-16">
           {howIWork.paragraphs.map((p, i) => {
             const [head, rest] = split(p);
             return (

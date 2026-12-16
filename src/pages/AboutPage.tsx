@@ -51,17 +51,25 @@ export default function AboutPage() {
       <SiteHeader home={false} />
       <main id="main" className="flex-1">
         {/* hello + the story, right beside the photo (the photo stays in view while reading) */}
-        <section aria-labelledby="about-title" className="bg-background pb-20 pt-32 md:pb-28 md:pt-40">
+        <section aria-labelledby="about-title" className="bg-background pb-14 pt-24 md:pb-28 md:pt-40">
           <div className="container grid max-w-6xl items-start gap-12 md:grid-cols-[1.25fr_0.75fr] md:gap-16 lg:gap-20">
             <div className="max-w-[62ch]">
+              {/* phones: her photo small, beside the hello */}
+              <img
+                src="/img/about.webp"
+                alt=""
+                width={768}
+                height={1152}
+                className="reveal float-left mb-2 mr-4 aspect-[3/4] w-[8.5rem] border-[3px] border-foreground/75 object-cover object-[center_20%] md:hidden"
+              />
               <h1 id="about-title" className="letters-load font-hand text-[clamp(3rem,6.5vw,5rem)] leading-none text-rose-deep">
                 <Letters text={a.title} />
               </h1>
-              <p className="reveal mt-6 text-pretty text-xl leading-relaxed text-foreground/80 md:text-[1.5rem] md:leading-[1.6]">
+              <p className="reveal mt-4 text-pretty text-lg leading-relaxed md:mt-6 text-foreground/80 md:text-[1.5rem] md:leading-[1.6]">
                 <Hello />
               </p>
 
-              <div className="mt-10 space-y-6 border-t border-foreground/10 pt-10 text-[17px] leading-[1.85] text-foreground/80 md:text-[1.1875rem]">
+              <div className="clear-both mt-8 space-y-5 border-t border-foreground/10 pt-8 text-[17px] md:mt-10 md:space-y-6 md:pt-10 leading-[1.85] text-foreground/80 md:text-[1.1875rem]">
                 {a.story.map((s) =>
                   s.t === "note" ? (
                     <p key={s.text} className="reveal !my-12 text-center font-hand text-[clamp(2rem,3.6vw,2.75rem)] leading-tight text-rose-deep">
@@ -81,7 +89,7 @@ export default function AboutPage() {
               </div>
             </div>
 
-            <div className="reveal mx-auto w-full max-w-[20rem] md:sticky md:top-28 md:max-w-none">
+            <div className="reveal mx-auto hidden w-full max-w-[20rem] md:sticky md:block md:top-28 md:max-w-none">
               <img
                 src="/img/about.webp"
                 alt="מאשה הארי"
@@ -94,24 +102,24 @@ export default function AboutPage() {
         </section>
 
         {/* professional background */}
-        <section aria-labelledby="bg-title" className="fit-content bg-peach/50 py-20 md:py-24">
+        <section aria-labelledby="bg-title" className="fit-content bg-peach/50 py-12 md:py-24">
           <div className="container">
             <h2 id="bg-title" className="reveal text-center font-hand text-[clamp(2.25rem,4.5vw,3.25rem)] leading-tight">
               {a.backgroundTitle.replace(/:$/, "")}
             </h2>
-            <ul className="mx-auto mt-12 grid max-w-5xl gap-5 sm:grid-cols-2 lg:grid-cols-3">
+            <ul className="mx-auto mt-8 grid max-w-5xl grid-cols-2 gap-3 md:mt-12 md:gap-5 lg:grid-cols-3">
               {a.background.map((b, i) => {
                 const Icon = bgIcons[b.icon];
                 return (
                   <li
                     key={i}
-                    className="reveal flex items-start gap-4 rounded-[1.25rem] border border-foreground/[0.07] bg-background p-5 text-[16px] leading-relaxed md:text-[17px]"
+                    className="reveal flex flex-col items-start gap-2 rounded-[1.25rem] border border-foreground/[0.07] bg-background p-3.5 text-[13.5px] leading-relaxed md:flex-row md:gap-4 md:p-5 md:text-[17px]"
                     style={{ "--d": `${i * 70}ms` } as React.CSSProperties}
                   >
-                    <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-peach/70 text-rose-deep">
+                    <span className="flex h-8 w-8 shrink-0 items-center md:h-10 md:w-10 justify-center rounded-full bg-peach/70 text-rose-deep">
                       <Icon aria-hidden className="h-[18px] w-[18px]" strokeWidth={1.7} />
                     </span>
-                    <span className="pt-1.5">
+                    <span className="md:pt-1.5">
                       <Segs parts={b.text} />
                     </span>
                   </li>

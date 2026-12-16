@@ -9,7 +9,11 @@ export function Hello() {
     <>
       {aboutPage.hello} {intro.slice(0, at)}
       <strong className="font-semibold text-foreground">מאשה</strong>
-      {intro.slice(at + 4)}
+      {/* keep "LI-CBT" in one piece (no break at the hyphen) */}
+      {intro
+        .slice(at + 4)
+        .split(/(LI-CBT)/)
+        .map((part, i) => (part === "LI-CBT" ? <span key={i} className="whitespace-nowrap">{part}</span> : part))}
     </>
   );
 }

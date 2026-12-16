@@ -42,7 +42,7 @@ export function DoorsSection() {
           {noOrphan(doors.intro)}
         </p>
 
-        <ul className="mx-auto mt-16 grid max-w-5xl gap-16 md:grid-cols-2 md:gap-12 lg:gap-20">
+        <ul className="mx-auto mt-10 grid max-w-5xl grid-cols-2 gap-x-4 gap-y-12 md:mt-16 md:gap-12 lg:gap-20">
           {doors.items.map((d) => (
             <li key={d.key} data-door={d.key} className="reveal flex flex-col items-center text-center">
               <Link
@@ -54,13 +54,13 @@ export function DoorsSection() {
                 <Door title={d.title} latin={d.latin} tagline={d.tagline} tone={d.key} open={opening === d.key} titleAs="h3" />
               </Link>
 
-              <div className="mt-10 max-w-[34ch] flex-1 space-y-3 text-[17px] leading-relaxed">
+              <div className="mt-6 max-w-[34ch] flex-1 space-y-2 text-[13.5px] leading-relaxed md:mt-10 md:space-y-3 md:text-[17px]">
                 <p className="text-foreground/75">{noOrphan(d.topics)}</p>
                 <p>{noOrphan(d.text)}</p>
               </div>
               <Button
                 asChild
-                className={`mt-6 gap-2 rounded-full px-6 ${d.key === "coaching" ? "bg-sage text-white hover:bg-sage/85" : ""}`}
+                className={`mt-4 h-auto min-h-9 gap-1.5 whitespace-normal rounded-full px-3 py-2 text-[12.5px] leading-tight md:mt-6 md:h-10 md:gap-2 md:px-6 md:text-sm ${d.key === "coaching" ? "bg-sage text-white hover:bg-sage/85" : ""}`}
               >
                 <Link to={d.href} onClick={(e) => go(e, d.key, d.href)}>
                   {d.cta}
